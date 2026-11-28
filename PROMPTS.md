@@ -1,12 +1,12 @@
 # PROMPTS.md — paste these into Claude Code, one per session
 
-## Prompt 1 — Phase 0 (paste first, in a new empty repo `Foundry-` with the 5 .md files in the root)
+## Prompt 1 — Phase 0 (paste first, in a new empty repo `Foundry` with the 5 .md files in the root)
 
 ```
 Read CLAUDE.md, DESIGN.md, PRD.md, DATA_MODEL.md and PLAN.md fully before doing anything.
 
 Scope: PLAN.md Phase 0 only (shell + design sandbox).
-- Scaffold Vite + React + TS exactly as CLAUDE.md "Stack" says, with base '/Foundry-/'.
+- Scaffold Vite + React + TS exactly as CLAUDE.md "Stack" says, with base '/Foundry/'.
 - vite-plugin-pwa with registerType 'prompt' and an in-app "Update available, reload" banner.
 - Dexie database 'foundry' version 1 with every table and index from DATA_MODEL.md (empty).
 - Settings screen with Export backup, Import backup, Repair app (clears caches + service worker, keeps IndexedDB).

@@ -7,7 +7,7 @@ Each phase = one Claude Code session → gates → screenshots at 390x844 and 14
 ---
 
 ## Phase 0 — Shell + design sandbox
-- New repo `Foundry-`. Vite + React + TS, vite-plugin-pwa (prompt), Dexie v1 schema (all tables from DATA_MODEL.md, empty), base path build, update banner, Repair app, Export/Import.
+- New repo `Foundry`. Vite + React + TS, vite-plugin-pwa (prompt), Dexie v1 schema (all tables from DATA_MODEL.md, empty), base path build, update banner, Repair app, Export/Import.
 - `/design-system` route: color tokens (both themes), type scale, 3D button press, option select, FeedbackSheet, MachineNode in all 4 states, Meter, every spring with a replay button.
 - **Check in browser:** `/design-system` at both viewports and in both themes; install as PWA on phone; Repair app keeps a test row in IndexedDB.
 

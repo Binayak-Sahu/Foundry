@@ -12,7 +12,7 @@ An offline-first PWA that turns UPSC Prelims GS Paper I prep into a Factorio-sty
 - `ts-fsrs` for spaced repetition scheduling
 - `motion/react` for animation, `lucide-react` for icons, CSS variables for tokens (no Tailwind unless already present)
 - Vitest for unit tests, Playwright for viewport screenshots
-- Hosting: GitHub Pages. Vite `base: '/Foundry-/'`
+- Hosting: GitHub Pages. Vite `base: '/Foundry/'`
 
 ## Seeded from STRATA, not forked
 Copy **only** these from `Binayak-Sahu/Mining-2024` if Bink gives you access: the PWA update banner, the "Repair app" action, the vite-plugin-pwa config and the export/import backup code. Do **not** copy STRATA's content, map, lesson engine or design tokens. FOUNDRY has its own `DESIGN.md`.
@@ -58,7 +58,7 @@ sources/          RAW PDFs Bink uploads — GITIGNORED, never committed
 1. `npm run typecheck`
 2. `npm run lint`
 3. `npm run test`
-4. `npm run build` **and** `npm run build:pages` (base `/Foundry-/`) then `npm run preview:pages` loads with zero console errors
+4. `npm run build` **and** `npm run build:pages` (base `/Foundry/`) then `npm run preview:pages` loads with zero console errors
 5. `npm run validate:content` (when content changed)
 6. Playwright screenshots of touched screens at **390x844** and **1440x900**, light **and** dark. Look at them yourself before saying "done".
 
