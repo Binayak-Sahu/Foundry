@@ -71,6 +71,7 @@ sources/          RAW PDFs Bink uploads — GITIGNORED, never committed
 ## Working rules
 - One `PLAN.md` phase (or sub-phase) per session. Do not start the next one. Do not refactor unrelated code.
 - Commit at the end of each slice: `phase-N: <what>`. Then tell Bink to `/clear`.
+- **Always merge to `main` at the end of every slice** (after all gates pass), so Bink can see the changes on the live site (GitHub Pages deploys from `main`). Push the session branch, merge it into `main` (fast-forward when possible) and push `main`. Bink has authorised this for every session; no need to ask again. Never merge a slice whose gates failed.
 - If a phase needs a website (upsc.gov.in, ncert.nic.in), you are probably behind a network allowlist. Do not try workarounds. Ask Bink to put the file in `sources/`.
 - If you are unsure whether something is sourced, treat it as `origin: "ai"`.
 
