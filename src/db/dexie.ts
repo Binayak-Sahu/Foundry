@@ -3,10 +3,10 @@ import type {
   Attempt, CardState, Daily, LessonProgress, Machine, Meta, Module, Rating,
   ResearchUnlock, ScienceDay, Settings, TestRun, Wallet,
 } from './types';
-import { SCHEMA_V1 } from './migrations';
+import { clearSampleRows, SCHEMA_V1, SCHEMA_V2, upgradeCardStateV1, upgradeSettingsV1 } from './migrations';
 
 export const DB_NAME = 'foundry';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export class FoundryDB extends Dexie {
   settings!: EntityTable<Settings, 'id'>;
@@ -26,6 +26,18 @@ export class FoundryDB extends Dexie {
   constructor(name = DB_NAME) {
     super(name);
     this.version(1).stores(SCHEMA_V1);
+    // v2 (Phase 3A, real content): CardState gains card-progress fields, Settings gains dailyNewCards,
+    // and sample-question progress is cleared once (DATA_MODEL.md "Sample cleanup").
+    this.version(2).stores(SCHEMA_V2).upgrade(async (tx) => {
+      await tx.table('cardStates').toCollection().modify((r: Record<string, unknown>) => {
+        Object.assign(r, upgradeCardStateV1(r));
+      });
+      await tx.table('settings').toCollection().modify((r: Record<string, unknown>) => {
+        Object.assign(r, upgradeSettingsV1(r));
+      });
+      await clearSampleRows(tx.table('attempts'), tx.table('rating'));
+      await tx.table('meta').put({ key: 'schemaVersion', value: 2 });
+    });
     this.on('populate', (tx) => {
       void tx.table('meta').bulkAdd([
         { key: 'schemaVersion', value: SCHEMA_VERSION },
@@ -36,4 +48,4 @@ export class FoundryDB extends Dexie {
 }
 
 export const db = new FoundryDB();
-export const TABLE_NAMES = Object.keys(SCHEMA_V1) as (keyof typeof SCHEMA_V1)[];
+export const TABLE_NAMES = Object.keys(SCHEMA_V2) as (keyof typeof SCHEMA_V2)[];

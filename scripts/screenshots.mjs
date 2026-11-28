@@ -90,11 +90,12 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
 }
 
 
-// ---------- Match flow (Phase 2) ----------
-const SAMPLE = JSON.parse(readFileSync('public/content/sample/pyq-sample.json', 'utf8'));
-const words = (t) => t.trim().split(/\s+/).length;
-const LONG = SAMPLE.filter((q) => words(q.stem) > 80);
-const SHORT = SAMPLE.filter((q) => words(q.stem) <= 80);
+// ---------- The Run (Phase 3A) on real content ----------
+// The PYQ pool is narrowed by a route stub to a 4-statement PYQ (Q63), a match-the-list PYQ (Q41) and a quote PYQ (Q1),
+// so all three show up across 3 Runs. Cards are the real polity.json.
+const PYQ_ALL = JSON.parse(readFileSync('public/content/pyq/2026.json', 'utf8'));
+const CARDS = JSON.parse(readFileSync('public/content/cards/polity.json', 'utf8'));
+const PYQ_PICK = PYQ_ALL.filter((q) => [63, 41, 1].includes(q.qNo));
 
 async function axeCheck(page, label) {
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -104,83 +105,153 @@ async function overflow(page, label) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (over > 0) fail(`${label}: horizontal overflow ${over}px`);
 }
+const shot = async (page, name, full = false) => page.screenshot({ path: `${OUT}/${name}.png`, fullPage: full });
 
-for (const vp of VIEWPORTS) for (const theme of THEMES) for (const [kind, pool] of [['short', SHORT], ['long', LONG]]) {
-  const tag = `${vp.name}-${theme}`;
-  console.log(`== match ${kind} ${tag}`);
-  // Service workers blocked so the route stub (a 5-question pool) is what the app fetches.
-  const { ctx, page, errors } = await newPage(vp, theme, { serviceWorkers: 'block' });
-  await page.route('**/content/sample/pyq-sample.json', (r) => r.fulfill({ json: pool.slice(0, 5) }));
-  await page.goto(BASE + '#/match');
+/** Plays one item. Cards: right answer except every 3rd card (to exercise in-run relearning). */
+async function playItem(page, tag, seen, n) {
   await page.waitForSelector('.question');
-  await settle(page);
-  await page.screenshot({ path: `${OUT}/match-${kind}-${tag}.png` });
-  if (kind === 'long') await page.screenshot({ path: `${OUT}/match-long-full-${tag}.png`, fullPage: true });
-  await overflow(page, `match ${kind} ${tag}`);
-  if (vp.name === '390x844') {
-    const fits = await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight);
-    console.log(`  question fits without page scroll: ${fits}`);
-  }
-
-  // Q1: answer, tag, submit. Nothing may move while selecting or when the sheet opens.
+  await page.waitForTimeout(150);
+  const source = await page.locator('.stage-head .t-meta').first().innerText();
+  const isPyq = source.startsWith('UPSC');
   const watch = '.match-head, .stage-card, .option, .confidence';
   const b0 = await boxes(page, watch);
-  if (await page.getByRole('button', { name: 'Submit' }).isEnabled()) fail(`${tag}: Submit enabled before answer + confidence`);
-  await page.locator('.option').nth(1).click();
-  if (await page.getByRole('button', { name: 'Submit' }).isEnabled()) fail(`${tag}: Submit enabled without confidence`);
-  await page.getByRole('radio', { name: 'Sure' }).click();
-  await page.waitForTimeout(300);
-  const b1 = await boxes(page, watch);
-  if (JSON.stringify(b0) !== JSON.stringify(b1)) fail(`${tag} ${kind}: selecting moved layout`);
-  if (kind === 'short') await axeCheck(page, `match question ${tag}`);
-  await page.getByRole('button', { name: 'Submit' }).click();
-  await page.waitForSelector('.sheet');
-  await page.waitForTimeout(800);
-  const b2 = await boxes(page, watch);
-  if (JSON.stringify(b1) !== JSON.stringify(b2)) fail(`${tag} ${kind}: submit/sheet moved layout`);
-  if (kind === 'short') {
-    await page.screenshot({ path: `${OUT}/match-sheet-${tag}.png` });
-    await axeCheck(page, `match sheet ${tag}`);
-  }
-  // Q2 skip, Q3–Q5 answer with mixed confidence
-  const plan = [null, ['fifty', 0], ['guess', 2], ['sure', 3]];
-  for (const step of plan) {
-    await page.getByRole('button', { name: /Next question/ }).click();
-    await page.waitForSelector('.sheet', { state: 'detached' });
-    if (step === null) await page.getByRole('button', { name: 'Skip' }).click();
-    else {
-      await page.locator('.option').nth(step[1]).click();
-      await page.getByRole('radio', { name: { fifty: '50-50', guess: 'Guess', sure: 'Sure' }[step[0]] }).click();
+  if (isPyq) {
+    const qNo = Number(/Q(\d+)/.exec(source)[1]);
+    const key = qNo === 41 ? 'match' : qNo === 63 ? 'four' : 'quote';
+    if (!seen[key]) {
+      await settle(page);
+      await shot(page, `run-pyq-${key}-${tag}`);
+      await shot(page, `run-pyq-${key}-full-${tag}`, true);
+      if (key === 'match') {
+        const labels = await page.locator('.q-group-label').allInnerTexts();
+        if (labels.join('|') !== 'List I|List II') fail(`${tag}: match-the-list labels were ${labels.join('|')}`);
+        const mono = await page.locator('.option-code').count();
+        if (mono !== 4) fail(`${tag}: expected 4 match-code options, got ${mono}`);
+      }
+      if (key === 'four') {
+        const markers = await page.locator('.q-statements .q-marker').allInnerTexts();
+        if (markers.join(' ') !== '1. 2. 3. 4.') fail(`${tag}: 4-statement markers were ${markers.join(' ')}`);
+      }
+      if (key === 'quote' && (await page.locator('.q-quote em').count()) !== 1) fail(`${tag}: quote not rendered in italics`);
+      await axeCheck(page, `run pyq ${key} ${tag}`);
+    }
+    if (n % 2 === 0) {
+      await page.getByRole('button', { name: 'Skip' }).click();
+    } else {
+      await page.locator('.option').nth(1).click();
+      await page.getByRole('radio', { name: '50-50' }).click();
       await page.getByRole('button', { name: 'Submit' }).click();
     }
     await page.waitForSelector('.sheet');
-    if (step === null) {
-      const marks = await page.locator('.sheet-marks').innerText();
-      if (marks !== '0') fail(`${tag}: skip showed marks ${marks}`);
+    if (!seen[key]) {
+      await page.waitForTimeout(700);
+      await shot(page, `run-pyq-${key}-sheet-${tag}`);
+      const chips = await page.locator('.sheet-chips').innerText();
+      if (!chips.includes('2026')) fail(`${tag}: PYQ sheet has no year chip`);
+      seen[key] = true;
+    }
+    if (n % 2 === 0 && (await page.locator('.sheet-marks').innerText()) !== '0') fail(`${tag}: skip did not give 0`);
+  } else {
+    const prompt = await page.locator('.stage-card .q-stem').innerText();
+    const card = CARDS.find((c) => c.check.prompt === prompt);
+    if (!card) { fail(`${tag}: card prompt not found in polity.json: ${prompt.slice(0, 40)}`); return; }
+    if ((await page.locator('.stage-card .chip-ai').count()) !== 1) fail(`${tag}: card question lacks the AI chip`);
+    const texts = await page.locator('.option .option-text').allInnerTexts();
+    const right = texts.indexOf(card.check.options[card.check.answer]);
+    const retry = source.startsWith('Try again');
+    const wrong = !retry && seen.cards++ % 3 === 2;
+    const pick = wrong ? (right + 1) % 4 : right;
+    if (!seen.cardQ) { await settle(page); await shot(page, `run-card-q-${tag}`); await axeCheck(page, `run card q ${tag}`); seen.cardQ = true; }
+    await page.locator('.option').nth(pick).click();
+    if (await page.getByRole('button', { name: 'Submit' }).isEnabled()) fail(`${tag}: Submit enabled without confidence`);
+    await page.getByRole('radio', { name: wrong ? 'Sure' : 'Guess' }).click();
+    const b1 = await boxes(page, watch);
+    if (JSON.stringify(b0) !== JSON.stringify(b1)) fail(`${tag}: selecting moved layout`);
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await page.waitForSelector('.sheet');
+    await page.waitForTimeout(700);
+    const b2 = await boxes(page, watch);
+    if (JSON.stringify(b1) !== JSON.stringify(b2)) fail(`${tag}: reveal sheet moved layout`);
+    const sheet = await page.locator('.sheet').innerText();
+    const cite = `NCERT Class ${card.source.class}, Ch ${card.source.chapter}, p. ${card.source.page}`;
+    if (!sheet.includes(cite)) fail(`${tag}: reveal lacks "${cite}"`);
+    if (source.startsWith('New card') && !sheet.includes(card.text.slice(0, 40))) fail(`${tag}: Ore reveal does not show the card text`);
+    if (wrong && !sheet.includes('comes back later')) fail(`${tag}: wrong card has no relearning note`);
+    if (!seen.reveal && source.startsWith('New card') && !wrong) { await shot(page, `run-card-reveal-${tag}`); await axeCheck(page, `run reveal ${tag}`); seen.reveal = true; }
+    if (!seen.wrongReveal && wrong) { await shot(page, `run-card-wrong-${tag}`); seen.wrongReveal = true; }
+    if (retry) seen.retries++;
+    if (!seen.maint && source.startsWith('Review')) {
+      await shot(page, `run-card-maint-${tag}`);
+      const showCard = page.getByRole('button', { name: 'Show card' });
+      if (await showCard.count()) { await showCard.click(); await page.waitForTimeout(200); await shot(page, `run-card-maint-open-${tag}`); }
+      seen.maint = true;
     }
   }
-  await page.getByRole('button', { name: 'See results' }).click();
-  await page.waitForSelector('.result-hero');
+  await page.locator('.sheet .btn').last().click();
+}
+
+for (const theme of THEMES) for (const vp of VIEWPORTS) {
+  const tag = `${vp.name}-${theme}`;
+  const runs = vp.name === '390x844' ? 3 : 1;
+  console.log(`== run x${runs} ${tag}`);
+  const { ctx, page, errors } = await newPage(vp, theme, { serviceWorkers: 'block' });
+  await page.route('**/content/pyq/2026.json', (r) => r.fulfill({ json: PYQ_PICK }));
+  await page.goto(BASE + '#/');
+  await page.waitForSelector('.home-machines');
   await settle(page);
-  if (kind === 'short') {
-    await page.screenshot({ path: `${OUT}/match-results-${tag}.png` });
-    await page.screenshot({ path: `${OUT}/match-results-full-${tag}.png`, fullPage: true });
-    await axeCheck(page, `results ${tag}`);
-    await overflow(page, `results ${tag}`);
-    // Persistence: reload Home, Rating and XP must reflect the match.
-    const net = await page.locator('.result-hero .t-hero').innerText();
-    const ratingText = await page.locator('.result-stat .t-h2').first().innerText();
-    await page.goto(BASE + '#/');
-    await page.reload();
+  await shot(page, `home-${tag}`);
+  const homeText = await page.locator('main').innerText();
+  if (/sample/i.test(homeText)) fail(`${tag}: Home still mentions sample data`);
+  if (!/New cards today/.test(homeText) || !/(^|\D)0 \/ 50/.test(homeText)) fail(`${tag}: Home lacks "New cards today 0 / 50"`);
+  await page.getByRole('button', { name: 'Start shift' }).click();
+  const seen = { cards: 0, retries: 0 };
+  let total = 0;
+  for (let r = 1; r <= runs; r++) {
+    let n = 0;
+    while (!(await page.locator('.result-hero').count())) {
+      await playItem(page, tag, seen, n++);
+      await page.waitForFunction(() => document.querySelector('.result-hero') || (document.querySelector('.question') && !document.querySelector('.sheet')));
+      if (n > 30) { fail(`${tag}: Run ${r} never ended`); break; }
+    }
+    total += n;
     await settle(page);
-    const homeRating = await page.locator('.result-stat .t-h2').first().innerText();
-    const xpText = await page.locator('.meter-value').first().innerText();
-    console.log(`  net ${net}, rating ${ratingText}, home after reload: rating ${homeRating}, xp ${xpText}`);
-    if (homeRating !== ratingText) fail(`${tag}: Rating not persisted (${homeRating} vs ${ratingText})`);
-    if (!/^1\d|^2\d/.test(xpText)) fail(`${tag}: XP after one match looks wrong: ${xpText}`);
-    await page.screenshot({ path: `${OUT}/home-after-${tag}.png` });
+    const resultText = await page.locator('main').innerText();
+    console.log(`  run ${r}: ${n} items; ${resultText.split('\n').slice(0, 3).join(' ')}`);
+    if (!/Cards assembled/.test(resultText) || !/Rating/.test(resultText)) fail(`${tag}: Results lack cards assembled / Rating`);
+    if (r === 1) { await shot(page, `run-results-${tag}`); await shot(page, `run-results-full-${tag}`, true); await axeCheck(page, `results ${tag}`); await overflow(page, `results ${tag}`); }
+    if (r < runs) await page.getByRole('button', { name: 'Next run' }).click();
   }
-  if (errors.length) fail(`match ${tag}: console: ${errors.join(' || ')}`);
+  if (seen.retries < 1) fail(`${tag}: no in-run retry seen`);
+  if (vp.name === '390x844') for (const k of ['four', 'match', 'quote']) if (!seen[k]) fail(`${tag}: never saw the ${k} PYQ`);
+  await page.getByRole('button', { name: 'End shift' }).click();
+  await page.waitForSelector('.home-machines');
+  await page.reload();
+  await page.waitForSelector('.home-machines');
+  await settle(page);
+  const after = await page.locator('main').innerText();
+  console.log(`  ${total} items, ${seen.retries} retries; home after reload: ${after.replace(/\n+/g, ' · ').slice(0, 220)}`);
+  if (/(^|\D)0 \/ 50/.test(after)) fail(`${tag}: new-card count did not persist`);
+  await shot(page, `home-after-${tag}`);
+  await axeCheck(page, `home after ${tag}`);
+  await overflow(page, `home after ${tag}`);
+  if (vp.name === '390x844') {
+    // Next IST day (fake clock): the cards come back as Maintenance with the short reveal + "Show card".
+    await page.clock.install({ time: Date.now() + 26 * 3600_000 });
+    await page.reload();
+    await page.waitForSelector('.home-machines');
+    await settle(page);
+    const due = Number(await page.locator('.result-stat .t-h2').first().innerText());
+    if (!(due > 0)) fail(`${tag}: nothing due the next day`);
+    await shot(page, `home-nextday-${tag}`);
+    await page.getByRole('button', { name: 'Start shift' }).click();
+    await page.waitForSelector('.question');
+    const src = await page.locator('.stage-head .t-meta').first().innerText();
+    if (!src.startsWith('Review')) fail(`${tag}: next day's first item is not a Review (${src})`);
+    seen.maint = false;
+    await playItem(page, tag, seen, 1);
+    if (!seen.maint) fail(`${tag}: no Maintenance reveal captured`);
+  }
+  if (errors.length) fail(`run ${tag}: console: ${errors.join(' || ')}`);
   await ctx.close();
 }
 

@@ -12,7 +12,7 @@ Done: Phase 0 (shell), Phase 2 (Match on sample data). Real content is now in th
 | Order | Slice | What Bink sees after it |
 |---|---|---|
 | **3R** | Restyle to STRATA (DESIGN.md §0): fonts, themes, `.card`, `.btn-3d`, `.tile-3d`, verdict strips, sounds; update `/design-system`. No new features. | The app looks and sounds like STRATA. |
-| **3A** | Real content + the Run loop (PRD "v2 core loop"): load pyq/cards/topics, sample cleanup, Ore/Maintenance/QC items, reveal after guess, in-run relearning, card states, FSRS (`ts-fsrs`), WIP 3, daily new cap 50. Home: **Start shift**. | You learn Polity chapter 1 by answering questions, and real 2026 PYQs appear. |
+| **3A** (done 28 Nov) | Real content + the Run loop (PRD "v2 core loop"): load pyq/cards/topics, sample cleanup, Ore/Maintenance/QC items, reveal after guess, in-run relearning, card states, FSRS (`ts-fsrs`), WIP 3, daily new cap 50. Home: **Start shift**. | You learn Polity chapter 1 by answering questions, and real 2026 PYQs appear. |
 | **3B** | Factory v1: subjects → machines with states (ore/building/built/jammed), belts between `requires`, science packs per day + SPD + growth %, Bottleneck panel. | Your first machines appear and the factory starts to grow. |
 | **3C** | Shift polish: auto-chaining Runs, 25-minute shift report, Overtime mode, shift-over guard, streak with freezes. | Long sessions flow like a game. |
 | 4 | Research tree, sectional tests, modules. | — |

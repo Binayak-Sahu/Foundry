@@ -3,8 +3,6 @@ import { formatMarks, marksFor, netScore, outcomeOf } from './scoring';
 import { expected, updateRating, resultScore, START_RATING } from './rating';
 import { calibration } from './calibration';
 import { daysUntilExam, istDate, previousIstDate } from './time';
-import { pickMatch } from './match';
-import { isScorable, type Pyq } from './content';
 import { isSample } from './sample';
 
 describe('scoring', () => {
@@ -66,31 +64,6 @@ describe('time (IST)', () => {
     expect(istDate(Date.parse('2026-11-28T18:31:00Z'))).toBe('2026-11-29');
     expect(daysUntilExam(Date.parse('2027-05-23T09:30:00+05:30'))).toBe(0);
     expect(previousIstDate('2027-03-01')).toBe('2027-02-28');
-  });
-});
-
-const q = (id: string, extra: Partial<Pyq> = {}): Pyq => ({
-  id, year: null, paper: 'GS1', qNo: 1, stem: 's', statements: [], options: ['a', 'b', 'c', 'd'], answer: 0,
-  answerSource: 'sample', origin: 'sample', topicIds: [], tagOrigin: 'sample', retired: false, ...extra,
-});
-
-describe('match picking', () => {
-  it('never picks missing-key or retired questions', () => {
-    expect(isScorable(q('x', { answerSource: 'missing', answer: null }))).toBe(false);
-    expect(isScorable(q('x', { retired: true }))).toBe(false);
-    const pool = [q('a'), q('b', { answerSource: 'missing', answer: null }), q('c', { retired: true }), q('d')];
-    expect(pickMatch(pool, new Map()).map((p) => p.id).sort()).toEqual(['a', 'd']);
-  });
-  it('prefers unseen, then least recently seen', () => {
-    const pool = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'].map((id) => q(id));
-    const seen = new Map([['q1', 100], ['q2', 50], ['q3', 10]]);
-    const ids = pickMatch(pool, seen).map((p) => p.id).sort();
-    expect(ids).toEqual(['q3', 'q4', 'q5', 'q6', 'q7']);
-  });
-  it('picks 5 distinct questions', () => {
-    const pool = Array.from({ length: 25 }, (_, i) => q(`sample-q${i}`));
-    const ids = pickMatch(pool, new Map()).map((p) => p.id);
-    expect(new Set(ids).size).toBe(5);
   });
 });
 

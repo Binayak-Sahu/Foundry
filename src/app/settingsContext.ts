@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Settings } from '../db/types';
 
-export const DEFAULT_SETTINGS: Settings = { id: 'me', targetScore: 110, dailyGoalXp: 40, theme: 'system', reducedMotion: false };
+export const DEFAULT_SETTINGS: Settings = { id: 'me', targetScore: 110, dailyGoalXp: 40, theme: 'system', reducedMotion: false, dailyNewCards: 50 };
 
 export type SettingsCtx = {
   settings: Settings;
