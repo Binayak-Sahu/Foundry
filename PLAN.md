@@ -19,6 +19,7 @@ Each phase = one Claude Code session → gates → screenshots at 390x844 and 14
 - **Check:** `npm run validate:content` prints counts per year, missing keys, untagged count.
 
 ## Phase 2 — Match (first usable day)
+> **28 Nov change:** Bink has no computer for a few days, so Phase 2 runs **before** Phase 1 using a small **sample** question set (`public/content/sample/`). Samples are placeholders that test the engine and UI, not study material. When real PYQs arrive (Phase 1), sample progress is cleared by a one-time migration.
 - `engine/scoring.ts` (+2 / −2/3 / 0), `engine/rating.ts` (Elo-style, K=24, question difficulty from historical accuracy or default 1000), tests.
 - Match screen: 5 scored PYQs, options + Skip, confidence tag, FeedbackSheet, results with Rating change and calibration.
 - Home: countdown to 23 May 2027, Match button, Rating, today's XP.
