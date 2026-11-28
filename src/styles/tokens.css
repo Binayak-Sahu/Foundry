@@ -1,0 +1,70 @@
+/* DESIGN.md §1–4. Light is the default; dark via [data-theme='dark'] (set by ThemeProvider) or the system preference before JS runs. */
+:root {
+  color-scheme: light;
+  --surface-canvas: #f6f4ef;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --border: #e3ded3;
+  --text-primary: #1a1c1f;
+  --text-secondary: #5c6068;
+  --accent: #e8590c;
+  --accent-press: #b8460a;
+  --running: #0c8a7b;
+  --running-press: #086b5f;
+  --jammed: #c2410c;
+  --wrong: #d6336c;
+  --building: #b08900;
+  --locked: #b9b4aa;
+  --sci-red: #d9480f;
+  --sci-green: #2b8a3e;
+  --sci-blue: #1864ab;
+  --ai-chip-bg: #fff4e0;
+  --on-color: #121417; /* ink on accent/running/state fills, both themes (DESIGN.md §1 contrast note) */
+  --sheet-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --t-hero: 40px; --lh-hero: 44px;
+  --t-h1: 28px; --lh-h1: 34px;
+  --t-h2: 22px; --lh-h2: 28px;
+  --t-body: 17px; --lh-body: 26px;
+  --t-option: 16px; --lh-option: 22px;
+  --t-meta: 13px; --lh-meta: 18px;
+  --t-button: 19px; --lh-button: 24px;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s12: 48px;
+
+  --r-card: 16px; --r-button: 14px; --r-chip: 999px; --r-node: 12px;
+  --content-max: 640px;
+  --card-pad: var(--s5);
+  --gutter: var(--s4);
+}
+
+@media (min-width: 768px) {
+  :root { --card-pad: var(--s6); --gutter: var(--s6); }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface-canvas: #121417;
+  --surface-card: #1b1e23;
+  --surface-elevated: #242830;
+  --border: #2e333b;
+  --text-primary: #f1efea;
+  --text-secondary: #a3a8b0;
+  --accent: #ff7a2e;
+  --accent-press: #c95a1c;
+  --running: #2cc4b0;
+  --running-press: #1e9284;
+  --jammed: #f0743a;
+  --wrong: #f06595;
+  --building: #f2c94c;
+  --locked: #4a4f58;
+  --sci-red: #ff8a5b;
+  --sci-green: #69db7c;
+  --sci-blue: #74c0fc;
+  --ai-chip-bg: #3a2e14;
+  --sheet-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+}

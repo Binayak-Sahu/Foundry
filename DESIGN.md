@@ -26,8 +26,10 @@ Every rule below is binding. If a screen needs something not listed, add it here
 | `--sci-green` | `#2B8A3E` | `#69DB7C` | Green science (NCERT 11–12) |
 | `--sci-blue` | `#1864AB` | `#74C0FC` | Blue science (PYQ-proven) |
 | `--ai-chip-bg` | `#FFF4E0` | `#3A2E14` | "AI-written · verify" chip |
+| `--on-color` | `#121417` | `#121417` | Text/icons on `--accent` and `--running` fills (added Phase 0) |
 
-Contrast: all text ≥ 4.5:1 on its surface in both themes; check with Playwright + axe. State is never shown by color alone: running = gear icon spinning, jammed = `AlertTriangle` + diagonal hatch, building = `Hammer` + dashed border, locked = `Lock`.
+Contrast: all text ≥ 4.5:1 on its surface in both themes; check with Playwright + axe.
+*Contrast notes (Phase 0, measured):* in light theme `--accent` (3.6:1), `--running` (4.3:1), `--building` (3.3:1), `--sci-red` and `--sci-green` (≈4.3:1) fail 4.5:1 as text on white, and white text on `--accent` is only 3.6:1. So state and science colours are used for **fills, icons, borders and bars only**, never as text colour; labels next to them use `--text-primary`/`--text-secondary`. Text on accent/running fills uses `--on-color` (≥ 4.3:1, and button labels are large text). `--locked` is a border/fill colour; the `Lock` icon itself uses `--text-secondary`. State is never shown by color alone: running = gear icon spinning, jammed = `AlertTriangle` + diagonal hatch, building = `Hammer` + dashed border, locked = `Lock`.
 
 ## 2. Type
 - Display: **Bricolage Grotesque** 700 (headings, big numbers)
@@ -42,6 +44,7 @@ Contrast: all text ≥ 4.5:1 on its surface in both themes; check with Playwrigh
 | `--t-body` | 17/26 | PYQ stem, NCERT card |
 | `--t-option` | 16/22 | Answer options |
 | `--t-meta` | 13/18 | Source citations, year chips |
+| `--t-button` | 19/24, 700 | Tactile button labels (≥ 18.66px bold = WCAG large text; added Phase 0) |
 
 ## 3. Spacing (4px grid)
 `--s1 4` `--s2 8` `--s3 12` `--s4 16` `--s5 20` `--s6 24` `--s8 32` `--s12 48`.
@@ -50,7 +53,7 @@ Card padding `--s5` on phone and `--s6` on desktop. Gap between options `--s3`. 
 ## 4. Shape and depth
 - Radius: cards `16px`, buttons `14px`, chips `999px`, machine nodes `12px`.
 - Cards: `1px var(--border)` with **no shadow**. Elevated sheets get exactly one shadow: `0 8px 24px rgb(0 0 0 / .12)` light, `/ .4` dark.
-- **Tactile 3D buttons (Duolingo):** `border-bottom: 4px solid var(--accent-press)`. On press, `translateY(2px)` and the bottom border goes to `2px`. Height `52px`, minimum width `44px`.
+- **Tactile 3D buttons (Duolingo):** `border-bottom: 4px solid var(--accent-press)`. On press, `translateY(2px)` and the bottom border goes to `2px`. Height `52px`, minimum width `44px`. The button sits in a fixed 52px wrapper; on press the face is 50px tall and moves down 2px, so the bottom edge stays put and nothing around it moves.
 - Option buttons: `1px` border; on select, a `2px var(--accent)` border and `--surface-elevated` background. **Do not change size on select** (no layout shift).
 
 ## 5. Motion (`motion/react`)
@@ -70,13 +73,13 @@ export const scoreTick     = { duration: 0.6, ease: [0.22, 1, 0.36, 1] };       
 - `<StageCard>`: the one card used for NCERT cards and PYQs. Header row: source chip (`--t-meta`) on the left, AI chip if any on the right. Body. Footer slot for the action.
 - `<FeedbackSheet>`: a fixed bottom sheet that **overlays** the screen; content underneath never moves. Shows the verdict, marks (`+2`, `−0.67`, `0` in mono), PYQ year chip, explanation, Continue.
 - `<Meter value max tone>`: XP, machine output, timer.
-- `<MachineNode status>`: 72×72 on phone, 88×88 on desktop. Icon + 2-line title + output bar.
+- `<MachineNode status>`: 72×72 on phone, 88×88 on desktop. Icon + 2-line title + output bar. The tile holds the icon and output bar; the 2-line title is an HTML label under it, clamped to 2 lines. Icons: locked `Lock`, available `Plus`, building `Hammer` + dashed border, built `Cog` (spinning), jammed `AlertTriangle` + hatch. The hatch is an SVG mask, not a CSS gradient.
 
 ## 7. Mobile rules
 - Primary actions sit in the bottom 1/3 (thumb zone). The Match button is fixed at the bottom on Home.
 - Touch targets ≥ 44×44 px. Options are full-width.
 - The PYQ stem scrolls inside `<StageCard>` only if over 60% of the viewport height; options stay visible.
-- Factory map on phone: a vertical list of subjects with horizontal scroll of machines inside each, not a giant pan/zoom canvas. Desktop: a grid with `requires` **belts** drawn as 2px lines (SVG, text never inside SVG). Belts animate (dashes move) while the input is running and stop when it's jammed. Starved downstream machines drop to 50% opacity, plus a `Unplug` icon.
+- Factory map on phone: a vertical list of subjects with horizontal scroll of machines inside each, not a giant pan/zoom canvas. Desktop: a grid with `requires` **belts** drawn as 2px lines (SVG, text never inside SVG). Belts animate (dashes move) while the input is running and stop when it's jammed. Starved downstream machines drop to 50% opacity, plus a `Unplug` icon. The 50% applies to the machine tile (icon, bar, border); its text label and the `Unplug` badge stay at full contrast.
 
 ## 8. Never List
 - No purple/indigo gradients; no gradients on surfaces at all
