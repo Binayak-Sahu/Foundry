@@ -157,6 +157,7 @@
   background: var(--surface); box-shadow: var(--shadow-pop);
   border-top: 1px solid var(--hairline-strong); border-radius: var(--r-card) var(--r-card) 0 0;
   padding: var(--s5) var(--gutter) calc(env(safe-area-inset-bottom) + var(--s4));
+  max-height: 88dvh; overflow-y: auto;
 }
 .verdict-ok { background: color-mix(in oklab, #10b981 var(--verdict-ok-mix), var(--surface)); }
 .verdict-no { background: color-mix(in oklab, #f59e0b var(--verdict-no-mix), var(--surface)); }
@@ -246,7 +247,6 @@
 .ds-banner-slot { min-height: 62px; }
 
 /* ---------- Phase 2: sample chip, action bar, match ---------- */
-.chip-sample { border-color: var(--text-secondary); color: var(--text-primary); font-weight: 700; letter-spacing: 0.04em; }
 .stage-badges { display: inline-flex; gap: var(--s2); flex-wrap: wrap; }
 .screen-has-bar { padding-bottom: calc(env(safe-area-inset-bottom) + 150px); }
 .action-bar {
@@ -263,7 +263,13 @@
 .question { display: flex; flex-direction: column; gap: var(--s4); }
 .q-scroll { max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s3); }
 .q-statements { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
-.q-statements li { padding-left: var(--s3); border-left: 3px solid var(--hairline-strong); }
+.q-statements li { display: flex; gap: var(--s2); padding-left: var(--s3); border-left: 3px solid var(--hairline-strong); }
+.q-marker { flex: none; min-width: 2.2ch; font-weight: 700; color: var(--text-secondary); }
+.q-text { flex: 1; min-width: 0; }
+.q-group { display: flex; flex-direction: column; gap: var(--s2); }
+.q-group-label { font-weight: 700; color: var(--text-secondary); }
+.q-quote { margin: 0; padding: var(--s3) var(--s4); border-radius: 12px; background: var(--n-100); color: var(--text-primary); }
+.option-code { letter-spacing: 0.02em; }
 .q-ask { font-weight: 650; }
 .confidence { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--s2); }
 .confidence-legend { padding: 0; margin-bottom: var(--s2); }
@@ -284,7 +290,6 @@
 .result-correct .result-icon { color: var(--running); }
 .result-wrong .result-icon { color: var(--wrong); }
 .result-skipped .result-icon { color: var(--text-secondary); }
-.home-sample { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
 .countdown { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s1); }
 .countdown-label, .home-stat-label { display: inline-flex; align-items: center; gap: var(--s1); }
 .home-goal { margin-top: var(--s2); }
@@ -311,3 +316,29 @@
 .ds-sound { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 64px; padding: var(--s3) var(--s4); text-align: left; cursor: pointer; color: var(--text-primary); }
 .ds-sound-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .ds-sound-text strong { font-size: var(--t-button); }
+
+/* ---------- Phase 3A: the Run, reveal, Home machines, cap stepper ---------- */
+.stack-tight { display: flex; flex-direction: column; gap: var(--s2); }
+.reveal { display: flex; flex-direction: column; gap: var(--s2); }
+.reveal-text { margin: 0; }
+.reveal-answer { margin: 0; }
+.reveal-note { display: inline-flex; align-items: center; gap: var(--s1); margin: 0; }
+.reveal-linked { padding-left: var(--s3); border-left: 3px solid var(--hairline-strong); }
+.link-btn {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; padding: 0 var(--s3);
+  border: 1px solid var(--hairline-strong); border-radius: var(--r-chip); background: var(--surface); color: var(--text-primary);
+  font-weight: 700; cursor: pointer;
+}
+.result-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result-built { display: flex; align-items: center; gap: var(--s3); }
+.result-built-icon { color: var(--running); flex: none; }
+.home-machines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.home-machine { display: flex; align-items: center; gap: var(--s3); min-height: 52px; border-top: 1px solid var(--hairline); padding: var(--s2) 0; }
+.home-machine:first-child { border-top: 0; }
+.home-machine-icon { flex: none; color: var(--building); }
+.home-machine-text { display: flex; flex-direction: column; min-width: 0; }
+.cap-row { cursor: default; }
+.cap-stepper { display: inline-flex; align-items: center; gap: var(--s2); padding-bottom: 3px; }
+.cap-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; cursor: pointer; color: var(--text-primary); }
+.cap-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+.cap-value { min-width: 3ch; text-align: center; font-size: var(--t-h2); font-weight: 700; }

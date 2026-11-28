@@ -44,3 +44,20 @@ export function SoundToggle() {
     </label>
   );
 }
+
+/** Daily new-card cap, 20–100 in steps of 10 (PRD "Shift structure"). − / + steppers, 44 px targets. */
+export function NewCardCap() {
+  const { settings, update } = useSettings();
+  const v = settings.dailyNewCards;
+  const set = (n: number) => void update({ dailyNewCards: Math.max(20, Math.min(100, n)) });
+  return (
+    <div className="switch-row cap-row">
+      <span id="cap-label">New cards per day</span>
+      <span className="cap-stepper" role="group" aria-labelledby="cap-label">
+        <button type="button" className="tile-3d cap-btn" aria-label="Fewer new cards" disabled={v <= 20} onClick={() => set(v - 10)}>−</button>
+        <output className="num cap-value" aria-live="polite">{v}</output>
+        <button type="button" className="tile-3d cap-btn" aria-label="More new cards" disabled={v >= 100} onClick={() => set(v + 10)}>+</button>
+      </span>
+    </div>
+  );
+}

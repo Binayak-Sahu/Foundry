@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronsDown } from 'lucide-react';
 import type { Pyq } from '../../engine/content';
+import { groupStatements, isMatchCode, splitStemAroundQuote } from '../../engine/statements';
 import { StageCard } from '../../ui/Card';
 import { Option, type OptionState } from '../../ui/Option';
-import { SampleChip } from '../../ui/Chip';
 
-type Props = { q: Pyq; chosen: number | null; revealed: boolean; onChoose: (i: number) => void };
+type Props = { q: Pyq; chosen: number | null; revealed: boolean; onChoose: (i: number) => void; badge?: ReactNode };
 
-export function QuestionView({ q, chosen, revealed, onChoose }: Props) {
-  const sample = q.origin === 'sample';
+/** A real PYQ: stem → optional italic quote → statements (1. / I. / A., List I + List II) → ask → options. */
+export function QuestionView({ q, chosen, revealed, onChoose, badge }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState(false);
   useEffect(() => {
@@ -25,24 +25,36 @@ export function QuestionView({ q, chosen, revealed, onChoose }: Props) {
       el.removeEventListener('scroll', check);
     };
   }, [q.id]);
-  const source = sample ? <>Sample question · Q<span className="num">{String(q.qNo).padStart(2, '0')}</span></> : <>UPSC GS-I <span className="num">{q.year}</span> · Q<span className="num">{q.qNo}</span></>;
+  const source = <>UPSC GS-I <span className="num">{q.year}</span> · Q<span className="num">{q.qNo}</span></>;
   const stateFor = (i: number): OptionState => {
     if (!revealed) return chosen === i ? 'selected' : 'idle';
     if (i === q.answer) return 'correct';
     if (i === chosen) return 'wrong';
     return 'idle';
   };
+  const { lead, after } = splitStemAroundQuote(q.stem, Boolean(q.quote));
+  const groups = groupStatements(q.statements);
   return (
     <div className="question">
-      <StageCard source={source} badge={sample ? <SampleChip /> : undefined}>
+      <StageCard source={source} badge={badge}>
         <div className="q-scroll-wrap">
         <div className="q-scroll" ref={scroller} tabIndex={0} aria-label="Question">
-          <p className="q-stem flow-q">{q.stem}</p>
-          {q.statements.length > 0 && (
-            <ol className="q-statements flow-body">
-              {q.statements.map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
-          )}
+          <p className="q-stem flow-q">{lead}</p>
+          {q.quote && <blockquote className="q-quote flow-body"><em>{q.quote}</em></blockquote>}
+          {after && <p className="q-stem flow-q">{after}</p>}
+          {groups.map((g, gi) => (
+            <div key={gi} className="q-group">
+              {g.label && <p className="q-group-label t-meta">{g.label}</p>}
+              <ol className={`q-statements flow-body q-${g.kind}`}>
+                {g.items.map((s, i) => (
+                  <li key={i}>
+                    {s.marker && <span className="q-marker num" aria-hidden="true">{s.marker}</span>}
+                    <span className="q-text">{s.marker && <span className="sr-only">{s.marker} </span>}{s.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
           {q.ask && <p className="q-ask">{q.ask}</p>}
         </div>
         {more && (
@@ -54,7 +66,7 @@ export function QuestionView({ q, chosen, revealed, onChoose }: Props) {
       </StageCard>
       <div className="ds-options" role="group" aria-label="Options">
         {q.options.map((text, i) => (
-          <Option key={i} letter={'abcd'[i] ?? '?'} text={text} state={stateFor(i)} disabled={revealed} onSelect={() => onChoose(i)} />
+          <Option key={i} letter={'abcd'[i] ?? '?'} text={text} mono={isMatchCode(text)} state={stateFor(i)} disabled={revealed} onSelect={() => onChoose(i)} />
         ))}
       </div>
     </div>

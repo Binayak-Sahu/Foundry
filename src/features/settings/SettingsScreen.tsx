@@ -6,7 +6,7 @@ import { Button } from '../../ui/Button';
 import { useSettings } from '../../app/settingsContext';
 import { downloadBackup, exportBackup, importBackup } from '../../db/backup';
 import { repairApp } from '../../app/repair';
-import { ThemeSegment, ReducedMotionToggle, SoundToggle } from '../../ui/Controls';
+import { NewCardCap, ThemeSegment, ReducedMotionToggle, SoundToggle } from '../../ui/Controls';
 
 export function SettingsScreen() {
   const { reload } = useSettings();
@@ -46,6 +46,11 @@ export function SettingsScreen() {
   return (
     <Screen title="Settings" back="/">
       <div className="stack">
+        <Card className="stack">
+          <h2 className="t-h2">Study</h2>
+          <NewCardCap />
+          <p className="t-meta">Default 50. Past the cap, new cards are forgotten faster than they are learned, so Runs switch to Overtime: PYQs and review-ahead.</p>
+        </Card>
         <Card className="stack">
           <h2 className="t-h2">Look and sound</h2>
           <ThemeSegment />

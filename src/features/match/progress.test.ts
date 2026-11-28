@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import { FoundryDB } from '../../db/dexie';
-import { getRating, lastSeenMap, recordAnswer, recordMatchComplete } from './progress';
+import { getRating, lastSeenMap, recordAnswer, recordRunComplete } from './progress';
 import { clearSampleProgress } from '../../engine/sample';
 
 let n = 0;
@@ -24,16 +24,16 @@ describe('recordAnswer', () => {
     expect(r.value).toBeCloseTo(1012 + 24 * (0.25 - 1 / (1 + 10 ** ((1000 - 1012) / 400))), 2);
     expect(r.history).toHaveLength(2);
     expect((await db.daily.get('2026-11-28'))?.xp).toBe(2);
-    await recordMatchComplete(db, T + 2);
+    await recordRunComplete(db, T + 2);
     expect((await db.daily.get('2026-11-28'))?.xp).toBe(12);
   });
 
   it('streak continues from yesterday, resets after a gap', async () => {
     const db = fresh();
     await db.daily.put({ date: '2026-11-27', xp: 20, streak: 4, freezesUsedThisMonth: 1 });
-    await recordMatchComplete(db, T);
+    await recordRunComplete(db, T);
     expect(await db.daily.get('2026-11-28')).toEqual({ date: '2026-11-28', xp: 10, streak: 5, freezesUsedThisMonth: 1 });
-    await recordMatchComplete(db, T + 3 * 86_400_000);
+    await recordRunComplete(db, T + 3 * 86_400_000);
     expect((await db.daily.get('2026-12-01'))?.streak).toBe(1);
   });
 

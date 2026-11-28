@@ -1,11 +1,11 @@
 import type { FoundryDB } from '../../db/dexie';
-import type { Confidence, Daily, Rating } from '../../db/types';
+import type { Attempt, Confidence, Daily, Rating } from '../../db/types';
 import { marksFor, type Outcome } from '../../engine/scoring';
 import { START_RATING, updateRating } from '../../engine/rating';
-import { XP_MATCH_COMPLETE, XP_PER_CORRECT } from '../../engine/xp';
+import { XP_PER_CORRECT, XP_RUN_COMPLETE } from '../../engine/xp';
 import { istDate, previousIstDate } from '../../engine/time';
 
-async function addXp(db: FoundryDB, xp: number, now: number): Promise<Daily> {
+export async function addXp(db: FoundryDB, xp: number, now: number): Promise<Daily> {
   const date = istDate(now);
   const today = await db.daily.get(date);
   if (today) {
@@ -24,10 +24,10 @@ export async function getRating(db: FoundryDB): Promise<Rating> {
   return (await db.rating.get('me')) ?? { id: 'me', value: START_RATING, history: [] };
 }
 
-/** Saves one answered or skipped question: attempt + Rating + XP, atomically. */
+/** Saves one answered or skipped PYQ: attempt + Rating + XP, atomically. */
 export async function recordAnswer(
   db: FoundryDB,
-  a: { pyqId: string; chosen: number | null; confidence: Confidence | null; outcome: Outcome; ms: number; now: number },
+  a: { pyqId: string; chosen: number | null; confidence: Confidence | null; outcome: Outcome; ms: number; now: number; mode?: Attempt['mode'] },
 ): Promise<{ rating: number }> {
   return db.transaction('rw', db.attempts, db.rating, db.daily, async () => {
     await db.attempts.add({
@@ -38,7 +38,7 @@ export async function recordAnswer(
       marks: marksFor(a.outcome),
       ms: a.ms,
       at: a.now,
-      mode: 'match',
+      mode: a.mode ?? 'run',
     });
     const r = await getRating(db);
     const value = updateRating(r.value, a.outcome);
@@ -48,8 +48,8 @@ export async function recordAnswer(
   });
 }
 
-export async function recordMatchComplete(db: FoundryDB, now: number): Promise<void> {
-  await db.transaction('rw', db.daily, () => addXp(db, XP_MATCH_COMPLETE, now));
+export async function recordRunComplete(db: FoundryDB, now: number): Promise<void> {
+  await db.transaction('rw', db.daily, () => addXp(db, XP_RUN_COMPLETE, now));
 }
 
 export async function lastSeenMap(db: FoundryDB): Promise<Map<string, number>> {

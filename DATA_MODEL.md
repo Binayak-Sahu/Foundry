@@ -65,6 +65,7 @@ Placeholder text only (no real facts). Sample questions **are** scored in Matche
 
 ### Card progress (v2 loop): add to `cardStates` in a new Dexie version with a migration
 `status: 'ore'|'assembled'|'running'|'hardened'`, `correctDays: string[]` (distinct IST dates with a correct answer, newest last, max 10), `lapses: number`, `lastConfidence`. A missing row means `ore`. Status rules are in PRD.md "Card and topic states".
+**Done in Phase 3A as Dexie version 2** (no table or index changes): CardState also gets `introducedOn` (IST date first shown; counts toward the daily new-card cap). `lapses` counts wrong answers after the card was once right. Settings gets `dailyNewCards` (20–100, default 50). `Attempt.mode` gains `'run'` (a PYQ answered inside a Run; rated). The v2 upgrade fills defaults on old rows and runs the sample cleanup once; v1 backup files are migrated the same way on import.
 
 ### Sample cleanup
 When real content loads for the first time (`meta.lastContentVersion` absent or < 1), call `clearSampleProgress()` once, remove sample questions from every pool, and stop showing the SAMPLE DATA chip. Sample files may stay in the repo for tests.
@@ -74,7 +75,7 @@ When real content loads for the first time (`meta.lastContentVersion` absent or 
 
 ---
 
-## User state (Dexie `foundry`, version 1)
+## User state (Dexie `foundry`, version 2 since Phase 3A)
 
 | Table | Primary key | Indexes | What it is (plain English) |
 |---|---|---|---|
@@ -94,17 +95,19 @@ When real content loads for the first time (`meta.lastContentVersion` absent or 
 
 ### Shapes
 ```ts
-type Settings = { id: 'me'; targetScore: number; dailyGoalXp: 20|40|80; theme: 'system'|'light'|'dark'; reducedMotion: boolean };
+type Settings = { id: 'me'; targetScore: number; dailyGoalXp: 20|40|80; theme: 'system'|'light'|'dark'; reducedMotion: boolean; dailyNewCards: number /* v2 */ };
 
 type MachineStatus = 'locked'|'available'|'building'|'built';
 type Machine = { topicId: string; status: MachineStatus; startedAt?: number; builtAt?: number };
 // WIP rule (engine/wip.ts): count(status==='building') <= 3
 
-type CardState = { cardId: string; topicId: string; fsrs: import('ts-fsrs').Card; due: number; lastReview?: number };
+type CardState = { cardId: string; topicId: string; fsrs: import('ts-fsrs').Card; due: number; lastReview?: number;
+                   /* v2 */ status: 'ore'|'assembled'|'running'|'hardened'; correctDays: string[]; lapses: number;
+                   lastConfidence: Confidence|null; introducedOn: string };
 
 type Confidence = 'sure'|'fifty'|'guess';
 type Attempt = { id?: number; pyqId: string; chosen: number|null /* null = skipped */; confidence: Confidence|null;
-                 correct: boolean|null; marks: 2|-0.6667|0; ms: number; at: number; mode: 'match'|'sectional'|'rocket'|'drill' };
+                 correct: boolean|null; marks: 2|-0.6667|0; ms: number; at: number; mode: 'match'|'run'|'sectional'|'rocket'|'drill' };
 
 type LessonProgress = { topicId: string; cardIndex: number; correct: number; seen: number; updatedAt: number };
 type TestRun = { id?: number; kind: 'sectional'|'rocket'; subject?: string; startedAt: number; endsAt: number; pausedOnce: boolean; net: number; won: boolean; at: number };

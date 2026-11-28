@@ -1,4 +1,5 @@
 import { DB_NAME, FoundryDB, SCHEMA_VERSION, TABLE_NAMES, db as defaultDb } from './dexie';
+import { clearSampleFromTables, upgradeCardStateV1, upgradeSettingsV1 } from './migrations';
 
 export type Backup = {
   app: 'foundry';
@@ -34,8 +35,23 @@ export function parseBackup(raw: unknown): Backup {
   for (const [name, rows] of Object.entries(b.tables)) {
     if (!Array.isArray(rows)) throw new BackupError(`Table "${name}" is damaged in this backup.`);
   }
-  // Older schemaVersions would be migrated here once version 2 exists.
-  return b as Backup;
+  return migrateBackup(b as Backup);
+}
+
+/** Brings an older backup up to SCHEMA_VERSION with the same row transforms as the Dexie upgrades. */
+export function migrateBackup(b: Backup): Backup {
+  if (b.schemaVersion >= SCHEMA_VERSION) return b;
+  const tables: Record<string, unknown[]> = { ...b.tables };
+  if (b.schemaVersion < 2) {
+    tables.cardStates = (tables.cardStates ?? []).map((r) => upgradeCardStateV1(r as Record<string, unknown>));
+    tables.settings = (tables.settings ?? []).map((r) => upgradeSettingsV1(r as Record<string, unknown>));
+    clearSampleFromTables(tables);
+  }
+  tables.meta = [
+    ...(tables.meta ?? []).filter((r) => (r as { key?: string }).key !== 'schemaVersion'),
+    { key: 'schemaVersion', value: SCHEMA_VERSION },
+  ];
+  return { ...b, schemaVersion: SCHEMA_VERSION, tables };
 }
 
 /** Replaces all user state with the backup's contents, atomically. */

@@ -1,4 +1,4 @@
-import { FlaskConical, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 export function Chip({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
@@ -11,16 +11,6 @@ export function AiChip() {
     <span className="chip chip-ai t-meta">
       <Sparkles size={14} aria-hidden="true" />
       AI-written · verify
-    </span>
-  );
-}
-
-/** Marks placeholder sample questions (Phase 2 before real PYQs). */
-export function SampleChip() {
-  return (
-    <span className="chip chip-sample t-meta">
-      <FlaskConical size={14} aria-hidden="true" />
-      SAMPLE DATA
     </span>
   );
 }

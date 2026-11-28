@@ -1,29 +1,17 @@
-// Sample questions (Phase 2 before Phase 1). Their progress must be removable once real PYQs arrive.
+// Sample questions (Phase 2 placeholders). Their progress is removed once real content loads.
 import type { FoundryDB } from '../db/dexie';
-import { START_RATING } from './rating';
+import { clearSampleRows, SAMPLE_PREFIX } from '../db/migrations';
 
-export const SAMPLE_PREFIX = 'sample-';
+export { SAMPLE_PREFIX };
 export function isSample(id: string): boolean {
   return id.startsWith(SAMPLE_PREFIX);
 }
 
-const RATED_MODES = new Set(['match', 'sectional', 'rocket']);
-
 /**
- * Deletes every sample- attempt. Rating history entries don't record their source, but Rating only
- * moves on rated attempts, so if no non-sample rated attempt remains, all of Rating's history came
- * from samples and it is reset to 1000 with empty history. Otherwise Rating is left alone.
- * Nothing else is touched. NOT called anywhere yet (Phase 1 migration will).
+ * Deletes every sample- attempt and resets Rating to 1000 if no real rated attempt remains.
+ * Called once by the v2 migration and once more by syncContent() on the first load of real content
+ * (meta.lastContentVersion absent or < 1). Idempotent.
  */
 export async function clearSampleProgress(db: FoundryDB): Promise<{ deleted: number; ratingReset: boolean }> {
-  return db.transaction('rw', db.attempts, db.rating, async () => {
-    const deleted = await db.attempts.where('pyqId').startsWith(SAMPLE_PREFIX).delete();
-    const realRated = await db.attempts.filter((a) => RATED_MODES.has(a.mode)).count();
-    let ratingReset = false;
-    if (realRated === 0 && (await db.rating.get('me'))) {
-      await db.rating.put({ id: 'me', value: START_RATING, history: [] });
-      ratingReset = true;
-    }
-    return { deleted, ratingReset };
-  });
+  return db.transaction('rw', db.attempts, db.rating, () => clearSampleRows(db.attempts as never, db.rating as never));
 }

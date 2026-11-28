@@ -3,7 +3,7 @@ import { CircleCheck, CircleMinus, CircleX } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { useSettings } from '../app/settingsContext';
 import { feedbackSheet, reducedFade } from './motion';
-import { AiChip, Chip, SampleChip } from './Chip';
+import { AiChip, Chip } from './Chip';
 import { Button } from './Button';
 import { sfx } from './sfx';
 
@@ -11,11 +11,12 @@ export type Verdict = 'correct' | 'wrong' | 'skipped';
 type Props = {
   open: boolean;
   verdict: Verdict;
-  marks: string; // '+2' | '−0.67' | '0'
+  marks?: string; // '+2' | '−0.67' | '0' (PYQs only; card checks are not marked)
   year?: number;
   explanation: ReactNode;
   ai?: boolean;
-  sample?: boolean;
+  /** Extra chips, e.g. the NCERT page citation. */
+  chips?: ReactNode;
   continueLabel?: string;
   onContinue: () => void;
 };
@@ -27,7 +28,7 @@ const HEAD: Record<Verdict, { label: string; Icon: typeof CircleCheck }> = {
 };
 
 /** Fixed bottom bar with a STRATA verdict strip; it overlays the screen and nothing underneath moves (DESIGN.md §0, §6). */
-export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, sample, continueLabel = 'Continue', onContinue }: Props) {
+export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, chips, continueLabel = 'Continue', onContinue }: Props) {
   const { reduced } = useSettings();
   // Correct = marimba rising fifth, wrong = muted thump (both also vibrate; all off when Sounds is off).
   useEffect(() => {
@@ -43,7 +44,7 @@ export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, sam
           key="sheet"
           role="dialog"
           aria-modal="false"
-          aria-label={`${label}, ${marks} marks`}
+          aria-label={marks !== undefined ? `${label}, ${marks} marks` : label}
           className={`sheet sheet-${verdict}${verdict === 'correct' ? ' verdict-ok' : verdict === 'wrong' ? ' verdict-no' : ''}`}
           initial={reduced ? { opacity: 0 } : { y: '110%' }}
           animate={reduced ? { opacity: 1 } : { y: 0 }}
@@ -56,11 +57,11 @@ export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, sam
                 <Icon className="sheet-icon" size={28} strokeWidth={2.5} aria-hidden="true" />
                 <span className="t-h2">{label}</span>
               </span>
-              <span className="num sheet-marks">{marks}</span>
+              {marks !== undefined && <span className="num sheet-marks">{marks}</span>}
             </div>
             <div className="sheet-chips">
               {year != null && <Chip>PYQ <span className="num">{year}</span></Chip>}
-              {sample && <SampleChip />}
+              {chips}
               {ai && <AiChip />}
             </div>
             <div className="t-body sheet-expl">{explanation}</div>
