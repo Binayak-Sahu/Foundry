@@ -1,10 +1,7 @@
-import { motion } from 'motion/react';
 import type { ComponentProps, ReactNode } from 'react';
-import { useSettings } from '../app/settingsContext';
-import { reducedFade, tactilePress } from './motion';
+import type { Tone } from './tones';
 
-type Tone = 'accent' | 'running' | 'neutral';
-type Props = Omit<ComponentProps<typeof motion.button>, 'children'> & {
+type Props = Omit<ComponentProps<'button'>, 'children'> & {
   tone?: Tone;
   icon?: ReactNode;
   block?: boolean;
@@ -12,21 +9,17 @@ type Props = Omit<ComponentProps<typeof motion.button>, 'children'> & {
   children?: ReactNode;
 };
 
-/** Tactile 3D button (DESIGN.md §4). The 52px wrapper keeps layout fixed while the face sinks 2px. */
-export function Button({ tone = 'accent', icon, block, wrapClassName, children, className, ...rest }: Props) {
-  const { reduced } = useSettings();
+/**
+ * Tactile 3D button. The 4px lip is a box-shadow and the wrapper reserves it, so on press the face
+ * sinks 4px into the lip (CSS, 70 ms, as in STRATA) and nothing around it moves.
+ */
+export function Button({ tone = 'ink', icon, block, wrapClassName, children, className, type = 'button', ...rest }: Props) {
   return (
     <span className={`btn-wrap${block ? ' btn-block' : ''}${wrapClassName ? ` ${wrapClassName}` : ''}`}>
-      <motion.button
-        type="button"
-        className={`btn btn-${tone}${className ? ` ${className}` : ''}`}
-        whileTap={reduced ? { opacity: 0.8 } : { y: 2, height: 50, borderBottomWidth: 2 }}
-        transition={reduced ? reducedFade : tactilePress}
-        {...rest}
-      >
+      <button type={type} className={`btn btn-3d tone-${tone}${className ? ` ${className}` : ''}`} {...rest}>
         {icon}
         {children != null && <span>{children}</span>}
-      </motion.button>
+      </button>
     </span>
   );
 }

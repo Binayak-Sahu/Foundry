@@ -29,6 +29,14 @@ Bink asked for FOUNDRY to follow STRATA's design. Source of truth: `reference/st
 
 The motion springs (§5), wrappers (§6), mobile rules (§7) and Never List (§8) still apply. The AI chip keeps its own amber tint.
 
+**Port decisions (slice 3R, 28 Nov 2026):**
+- **Sticky bars are solid, no blur** (Bink's choice): STRATA's `surface-sticky` is 78% opacity + 18 px blur, which the Never List bans. FOUNDRY's header bar and bottom action bar use `--sticky-bg` = `--bg`, opaque, with a 1 px `--hairline` edge. STRATA's `.studio-bg` (radial gradients) and `.plate` grid are not ported.
+- `--building` (not in the table above) = violet `--vi-600`, so it stays distinct from amber `--jammed`; state is still shown by the hammer icon + dashed border. `--locked` = `--n-300`. `--accent` = `--am-600`.
+- Button and tile presses use STRATA's 70 ms CSS transition (face sinks into its box-shadow lip; the wrapper reserves the lip so nothing moves). This replaces the `tactilePress` spring for buttons and options. With reduced motion the press is a brightness dip, no movement.
+- Button tones in use: Match = `hazard`, Submit / Play again / Export = `ink`, Continue after correct = `safe`, Skip / Home / Import / Repair = `ghost`. Confidence and theme pickers are `.tile-3d` segmented picks.
+- FeedbackSheet = a `verdict-ok` (correct) or `verdict-no` (wrong) strip in a fixed bottom bar; skipped stays on `--surface`. The verdict icon uses `--em-600` / `--rd-600`.
+- Sound: Settings → "Sounds" (default on) is stored as `meta` row `soundOn` (no schema change) and also mutes vibration. Taps sound on every button and link; correct/wrong play when the verdict opens. STRATA's "heart" sound is not ported.
+
 ## 1. Color tokens (semantic, both themes)
 
 | Token | Light | Dark | Use |

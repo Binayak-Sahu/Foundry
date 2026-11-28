@@ -123,8 +123,8 @@ export function MatchScreen() {
             <ConfidencePicker value={confidence} onChange={setConfidence} disabled={revealed !== null} />
           </div>
           <ActionBar hint={hint}>
-            <Button tone="neutral" wrapClassName="btn-narrow" disabled={revealed !== null || saving} onClick={() => void submit(true)}>Skip</Button>
-            <Button tone="accent" disabled={!ready || revealed !== null || saving} onClick={() => void submit(false)}>Submit</Button>
+            <Button tone="ghost" wrapClassName="btn-narrow" disabled={revealed !== null || saving} onClick={() => void submit(true)}>Skip</Button>
+            <Button tone="ink" disabled={!ready || revealed !== null || saving} onClick={() => void submit(false)}>Submit</Button>
           </ActionBar>
           <FeedbackSheet
             open={revealed !== null}

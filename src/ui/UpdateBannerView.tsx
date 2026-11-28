@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { RefreshCw, X } from 'lucide-react';
 import { useSettings } from '../app/settingsContext';
 import { feedbackSheet, reducedFade } from './motion';
+import { Button } from './Button';
 
 type Props = { open: boolean; onReload: () => void; onDismiss: () => void; inline?: boolean };
 
@@ -21,7 +22,7 @@ export function UpdateBannerView({ open, onReload, onDismiss, inline }: Props) {
         >
           <RefreshCw size={20} aria-hidden="true" />
           <span className="update-text">Update available</span>
-          <button type="button" className="update-reload" onClick={onReload}>Reload</button>
+          <Button tone="ink" className="update-reload" onClick={onReload}>Reload</Button>
           <button type="button" className="icon-btn" aria-label="Dismiss" onClick={onDismiss}><X size={20} aria-hidden="true" /></button>
         </motion.div>
       )}

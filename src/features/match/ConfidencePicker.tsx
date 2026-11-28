@@ -8,7 +8,7 @@ export function ConfidencePicker({ value, onChange, disabled }: { value: Confide
       <div className="segment" role="radiogroup" aria-label="How sure are you?">
         {(['sure', 'fifty', 'guess'] as const).map((c) => (
           <button key={c} type="button" role="radio" aria-checked={value === c}
-            className={`segment-btn${value === c ? ' is-on' : ''}`} onClick={() => onChange(c)}>
+            className="segment-btn tile-3d" data-on={value === c} onClick={() => onChange(c)}>
             {CONFIDENCE_LABEL[c]}
           </button>
         ))}

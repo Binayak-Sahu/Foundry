@@ -1,70 +1,200 @@
-/* DESIGN.md §1–4. Light is the default; dark via [data-theme='dark'] (set by ThemeProvider) or the system preference before JS runs. */
+/*
+ * DESIGN.md §0: STRATA base. Ramps copied exactly from reference/strata/globals.css
+ * (light "Crisp Daylight", dark "Underground Shift Mode"); FOUNDRY's semantic tokens map onto them.
+ * Light is the default; dark via [data-theme='dark'] (set by SettingsProvider, pre-painted in index.html).
+ */
 :root {
   color-scheme: light;
-  --surface-canvas: #f6f4ef;
-  --surface-card: #ffffff;
-  --surface-elevated: #ffffff;
-  --border: #e3ded3;
-  --text-primary: #1a1c1f;
-  --text-secondary: #5c6068;
-  --accent: #e8590c;
-  --accent-press: #b8460a;
-  --running: #0c8a7b;
-  --running-press: #086b5f;
-  --jammed: #c2410c;
-  --wrong: #d6336c;
-  --building: #b08900;
-  --locked: #b9b4aa;
-  --sci-red: #d9480f;
-  --sci-green: #2b8a3e;
-  --sci-blue: #1864ab;
-  --ai-chip-bg: #fff4e0;
-  --on-color: #121417; /* ink on accent/running/state fills, both themes (DESIGN.md §1 contrast note) */
-  --sheet-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  /* ---- STRATA surfaces ---- */
+  --bg: #f7f7f5;
+  --bg-deep: #efeee9;
+  --surface: #ffffff;
+  --surface-2: #fbfbf9;
+  --hair: rgba(15, 23, 42, 0.07);
+  --shadow-card:
+    0 0 0 1px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -6px rgba(15, 23, 42, 0.08),
+    0 22px 44px -22px rgba(15, 23, 42, 0.14);
+  --shadow-pop: 0 0 0 1px rgba(15, 23, 42, 0.06), 0 12px 32px -8px rgba(15, 23, 42, 0.2), 0 32px 64px -32px rgba(15, 23, 42, 0.25);
+  --edge-neutral: #d9dde3;
+  --hairline: rgba(15, 23, 42, 0.09);
+  --hairline-strong: rgba(15, 23, 42, 0.16);
+  /* STRATA's sticky bar is translucent + blurred; FOUNDRY's Never List bans blur, so bars are solid (Bink, 28 Nov 2026). */
+  --sticky-bg: var(--bg);
 
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* ---- STRATA neutral ramp ---- */
+  --n-50: #f8fafc;
+  --n-100: #f1f5f9;
+  --n-200: #e2e8f0;
+  --n-300: #cbd5e1;
+  --n-400: #657083;
+  --n-500: #536074;
+  --n-600: #475569;
+  --n-700: #334155;
+  --n-800: #1e293b;
+  --n-900: #0f172a;
+  --n-950: #020617;
+
+  /* ---- STRATA tint ramps ---- */
+  --em-50: #ecfdf5;
+  --em-100: #d1fae5;
+  --em-200: #a7f3d0;
+  --em-300: #6ee7b7;
+  --em-600: #059669;
+  --em-700: #047857;
+  --em-800: #065f46;
+  --em-900: #064e3b;
+
+  --rd-50: #fef2f2;
+  --rd-100: #fee2e2;
+  --rd-200: #fecaca;
+  --rd-300: #fca5a5;
+  --rd-600: #dc2626;
+  --rd-700: #b91c1c;
+  --rd-800: #991b1b;
+  --rd-900: #7f1d1d;
+
+  --am-50: #fffbeb;
+  --am-100: #fef3c7;
+  --am-300: #fcd34d;
+  --am-600: #d97706;
+  --am-700: #b45309;
+  --am-800: #92400e;
+
+  --bl-50: #eff6ff;
+  --bl-100: #dbeafe;
+  --bl-300: #93c5fd;
+  --bl-600: #2563eb;
+  --bl-700: #1d4ed8;
+  --bl-800: #1e40af;
+  --bl-900: #1e3a8a;
+
+  --vi-50: #f5f3ff;
+  --vi-600: #7c3aed;
+
+  /* ---- Fixed STRATA accents (same in both themes) ---- */
+  --select: #3b82f6; /* selected tile ring */
+  --focus-ring: rgba(59, 130, 246, 0.55);
+  --verdict-ok-mix: 12%;
+  --verdict-no-mix: 13%;
+
+  /* ---- FOUNDRY semantic tokens → STRATA (DESIGN.md §0 table) ---- */
+  --surface-canvas: var(--bg);
+  --surface-card: var(--surface);
+  --surface-elevated: var(--surface-2);
+  --border: var(--hairline);
+  --border-strong: var(--hairline-strong);
+  --text-primary: var(--n-900);
+  --text-secondary: var(--n-500);
+  --accent: var(--am-600); /* hazard amber: the start action */
+  --accent-press: var(--am-700);
+  --running: var(--em-600);
+  --running-press: var(--em-700);
+  --jammed: var(--am-600);
+  --wrong: var(--rd-600);
+  --building: var(--vi-600);
+  --locked: var(--n-300);
+  --sci-red: var(--rd-600);
+  --sci-green: var(--em-600);
+  --sci-blue: var(--bl-600);
+  --ai-chip-bg: #fff4e0; /* the AI chip keeps its own amber tint (§0) */
+  --sheet-shadow: var(--shadow-pop);
+
+  /* ---- Type (§0) ---- */
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
 
   --t-hero: 40px; --lh-hero: 44px;
   --t-h1: 28px; --lh-h1: 34px;
-  --t-h2: 22px; --lh-h2: 28px;
-  --t-body: 17px; --lh-body: 26px;
+  --t-h2: 24px; --lh-h2: 30px; /* card titles; 30px ≥ 640px wide */
+  --t-q: 19px; --lh-q: 1.4; /* .flow-q question stems */
+  --t-body: 17px; --lh-body: 1.55; /* .flow-body */
   --t-option: 16px; --lh-option: 22px;
   --t-meta: 13px; --lh-meta: 18px;
-  --t-button: 19px; --lh-button: 24px;
+  --t-button: 15px; --lh-button: 20px;
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s12: 48px;
 
-  --r-card: 16px; --r-button: 14px; --r-chip: 999px; --r-node: 12px;
+  --r-card: 1.25rem; --r-button: 0.95rem; --r-tile: 1rem; --r-chip: 999px; --r-node: 12px;
   --content-max: 640px;
   --card-pad: var(--s5);
   --gutter: var(--s4);
 }
 
+@media (min-width: 640px) {
+  :root { --t-h2: 30px; --lh-h2: 36px; }
+}
 @media (min-width: 768px) {
   :root { --card-pad: var(--s6); --gutter: var(--s6); }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --surface-canvas: #121417;
-  --surface-card: #1b1e23;
-  --surface-elevated: #242830;
-  --border: #2e333b;
-  --text-primary: #f1efea;
-  --text-secondary: #a3a8b0;
-  --accent: #ff7a2e;
-  --accent-press: #c95a1c;
-  --running: #2cc4b0;
-  --running-press: #1e9284;
-  --jammed: #f0743a;
-  --wrong: #f06595;
-  --building: #f2c94c;
-  --locked: #4a4f58;
-  --sci-red: #ff8a5b;
-  --sci-green: #69db7c;
-  --sci-blue: #74c0fc;
+  --bg: #0b0f19;
+  --bg-deep: #070a12;
+  --surface: #121826;
+  --surface-2: #161d2d;
+  --hair: rgba(148, 163, 184, 0.1);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(148, 163, 184, 0.1), 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-pop: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(148, 163, 184, 0.14), 0 24px 64px -16px rgba(0, 0, 0, 0.8);
+  --edge-neutral: #070a12;
+  --hairline: rgba(148, 163, 184, 0.14);
+  --hairline-strong: rgba(148, 163, 184, 0.26);
+
+  --n-50: #161d2d;
+  --n-100: #1b2336;
+  --n-200: #263049;
+  --n-300: #344262;
+  --n-400: #94a3b8;
+  --n-500: #a7b2c5;
+  --n-600: #bcc5d4;
+  --n-700: #d2d9e4;
+  --n-800: #e3e8ef;
+  --n-900: #f1f5f9;
+  --n-950: #f8fafc;
+
+  --em-50: #0e2a22;
+  --em-100: #113629;
+  --em-200: #145a43;
+  --em-300: #1d7a59;
+  --em-600: #34d399;
+  --em-700: #6ee7b7;
+  --em-800: #a7f3d0;
+  --em-900: #d1fae5;
+
+  --rd-50: #2b1418;
+  --rd-100: #3b191e;
+  --rd-200: #5c2329;
+  --rd-300: #b4404a;
+  --rd-600: #f87171;
+  --rd-700: #fca5a5;
+  --rd-800: #fecaca;
+  --rd-900: #fee2e2;
+
+  --am-50: #2a2111;
+  --am-100: #3a2c12;
+  --am-300: #b45309;
+  --am-600: #fbbf24;
+  --am-700: #fcd34d;
+  --am-800: #fde68a;
+
+  --bl-50: #111e3a;
+  --bl-100: #16284d;
+  --bl-300: #2f5fc4;
+  --bl-600: #60a5fa;
+  --bl-700: #93c5fd;
+  --bl-800: #bfdbfe;
+  --bl-900: #dbeafe;
+
+  --vi-50: #1f1836;
+  --vi-600: #a78bfa;
+
+  --verdict-ok-mix: 22%;
+  --verdict-no-mix: 22%;
+  --accent-press: var(--am-300);
+  --running-press: var(--em-300);
   --ai-chip-bg: #3a2e14;
-  --sheet-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
 }

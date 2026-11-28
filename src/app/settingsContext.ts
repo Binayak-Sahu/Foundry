@@ -9,6 +9,9 @@ export type SettingsCtx = {
   resolvedTheme: 'light' | 'dark';
   reduced: boolean;
   reload: () => Promise<void>;
+  /** Sounds (and vibration) on; stored in meta 'soundOn', default on. */
+  soundOn: boolean;
+  setSoundOn: (on: boolean) => Promise<void>;
 };
 export const SettingsContext = createContext<SettingsCtx | null>(null);
 
