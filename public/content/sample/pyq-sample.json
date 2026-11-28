@@ -1,0 +1,712 @@
+[
+  {
+    "id": "sample-q01",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 1,
+    "stem": "This is a deliberately long sample stem used only to test how the Match screen lays out lengthy questions on a phone. It describes Sample Topic X in neutral placeholder words so that nobody mistakes it for study material. A real question of this length usually sets up a scenario, quotes a passage, or lists several conditions before asking anything. Here every clause is filler: sample clause one, sample clause two, sample clause three, and sample clause four, followed by a closing remark that still carries no information at all about any real subject. Which one of the following best describes Sample Term A?",
+    "statements": [],
+    "options": [
+      "Sample description 1",
+      "Sample description 2",
+      "Sample description 3",
+      "Sample description 4"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q02",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 2,
+    "stem": "Which one of the following best describes Sample Term B?",
+    "statements": [],
+    "options": [
+      "Sample description 1",
+      "Sample description 2",
+      "Sample description 3",
+      "Sample description 4"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q03",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 3,
+    "stem": "Which one of the following best describes Sample Term C?",
+    "statements": [],
+    "options": [
+      "Sample description 1",
+      "Sample description 2",
+      "Sample description 3",
+      "Sample description 4"
+    ],
+    "answer": 2,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (c). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q04",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 4,
+    "stem": "Which one of the following best describes Sample Term D?",
+    "statements": [],
+    "options": [
+      "Sample description 1",
+      "Sample description 2",
+      "Sample description 3",
+      "Sample description 4"
+    ],
+    "answer": 3,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (d). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q05",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 5,
+    "stem": "Which one of the following best describes Sample Term E?",
+    "statements": [],
+    "options": [
+      "Sample description 1",
+      "Sample description 2",
+      "Sample description 3",
+      "Sample description 4"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q06",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 6,
+    "stem": "Which one of the following best describes Sample Term F?",
+    "statements": [],
+    "options": [
+      "Sample description 1",
+      "Sample description 2",
+      "Sample description 3",
+      "Sample description 4"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q07",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 7,
+    "stem": "This is a deliberately long sample stem used only to test how the Match screen lays out lengthy questions on a phone. It describes Sample Topic X in neutral placeholder words so that nobody mistakes it for study material. A real question of this length usually sets up a scenario, quotes a passage, or lists several conditions before asking anything. Here every clause is filler: sample clause one, sample clause two, sample clause three, and sample clause four, followed by a closing remark that still carries no information at all about any real subject. Consider the following statements about Sample Topic A:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two."
+    ],
+    "ask": "Which of the statements given above is/are correct?",
+    "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Neither 1 nor 2"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q08",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 8,
+    "stem": "Consider the following statements about Sample Topic B:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two."
+    ],
+    "ask": "Which of the statements given above is/are correct?",
+    "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Neither 1 nor 2"
+    ],
+    "answer": 2,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (c). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q09",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 9,
+    "stem": "Consider the following statements about Sample Topic C:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two."
+    ],
+    "ask": "Which of the statements given above is/are correct?",
+    "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Neither 1 nor 2"
+    ],
+    "answer": 3,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (d). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q10",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 10,
+    "stem": "Consider the following statements about Sample Topic D:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two."
+    ],
+    "ask": "Which of the statements given above is/are correct?",
+    "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Neither 1 nor 2"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q11",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 11,
+    "stem": "Consider the following statements about Sample Topic E:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two."
+    ],
+    "ask": "Which of the statements given above is/are correct?",
+    "options": [
+      "1 only",
+      "2 only",
+      "Both 1 and 2",
+      "Neither 1 nor 2"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q12",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 12,
+    "stem": "This is a deliberately long sample stem used only to test how the Match screen lays out lengthy questions on a phone. It describes Sample Topic X in neutral placeholder words so that nobody mistakes it for study material. A real question of this length usually sets up a scenario, quotes a passage, or lists several conditions before asking anything. Here every clause is filler: sample clause one, sample clause two, sample clause three, and sample clause four, followed by a closing remark that still carries no information at all about any real subject. Consider the following statements regarding Sample Topic C:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two.",
+      "3. Sample statement three."
+    ],
+    "ask": "How many of the above statements are correct?",
+    "options": [
+      "Only one",
+      "Only two",
+      "All three",
+      "None"
+    ],
+    "answer": 2,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (c). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q13",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 13,
+    "stem": "Consider the following statements regarding Sample Topic D:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two.",
+      "3. Sample statement three."
+    ],
+    "ask": "How many of the above statements are correct?",
+    "options": [
+      "Only one",
+      "Only two",
+      "All three",
+      "None"
+    ],
+    "answer": 3,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (d). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q14",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 14,
+    "stem": "Consider the following statements regarding Sample Topic E:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two.",
+      "3. Sample statement three."
+    ],
+    "ask": "How many of the above statements are correct?",
+    "options": [
+      "Only one",
+      "Only two",
+      "All three",
+      "None"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q15",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 15,
+    "stem": "Consider the following statements regarding Sample Topic F:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two.",
+      "3. Sample statement three."
+    ],
+    "ask": "How many of the above statements are correct?",
+    "options": [
+      "Only one",
+      "Only two",
+      "All three",
+      "None"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q16",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 16,
+    "stem": "Consider the following statements regarding Sample Topic G:",
+    "statements": [
+      "1. Sample statement one.",
+      "2. Sample statement two.",
+      "3. Sample statement three."
+    ],
+    "ask": "How many of the above statements are correct?",
+    "options": [
+      "Only one",
+      "Only two",
+      "All three",
+      "None"
+    ],
+    "answer": 2,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (c). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q17",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 17,
+    "stem": "This is a deliberately long sample stem used only to test how the Match screen lays out lengthy questions on a phone. It describes Sample Topic X in neutral placeholder words so that nobody mistakes it for study material. A real question of this length usually sets up a scenario, quotes a passage, or lists several conditions before asking anything. Here every clause is filler: sample clause one, sample clause two, sample clause three, and sample clause four, followed by a closing remark that still carries no information at all about any real subject. Consider the following pairs:",
+    "statements": [
+      "1. Sample item P : Sample match P",
+      "2. Sample item Q : Sample match Q",
+      "3. Sample item R : Sample match R"
+    ],
+    "ask": "How many of the pairs given above are correctly matched?",
+    "options": [
+      "Only one pair",
+      "Only two pairs",
+      "All three pairs",
+      "None of the pairs"
+    ],
+    "answer": 3,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (d). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q18",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 18,
+    "stem": "Consider the following pairs:",
+    "statements": [
+      "1. Sample item P : Sample match P",
+      "2. Sample item Q : Sample match Q",
+      "3. Sample item R : Sample match R"
+    ],
+    "ask": "How many of the pairs given above are correctly matched?",
+    "options": [
+      "Only one pair",
+      "Only two pairs",
+      "All three pairs",
+      "None of the pairs"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q19",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 19,
+    "stem": "Consider the following pairs:",
+    "statements": [
+      "1. Sample item P : Sample match P",
+      "2. Sample item Q : Sample match Q",
+      "3. Sample item R : Sample match R"
+    ],
+    "ask": "How many of the pairs given above are correctly matched?",
+    "options": [
+      "Only one pair",
+      "Only two pairs",
+      "All three pairs",
+      "None of the pairs"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q20",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 20,
+    "stem": "Consider the following pairs:",
+    "statements": [
+      "1. Sample item P : Sample match P",
+      "2. Sample item Q : Sample match Q",
+      "3. Sample item R : Sample match R"
+    ],
+    "ask": "How many of the pairs given above are correctly matched?",
+    "options": [
+      "Only one pair",
+      "Only two pairs",
+      "All three pairs",
+      "None of the pairs"
+    ],
+    "answer": 2,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (c). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q21",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 21,
+    "stem": "This is a deliberately long sample stem used only to test how the Match screen lays out lengthy questions on a phone. It describes Sample Topic X in neutral placeholder words so that nobody mistakes it for study material. A real question of this length usually sets up a scenario, quotes a passage, or lists several conditions before asking anything. Here every clause is filler: sample clause one, sample clause two, sample clause three, and sample clause four, followed by a closing remark that still carries no information at all about any real subject. Consider the following statements:",
+    "statements": [
+      "Statement-I: Sample assertion about Sample Topic A.",
+      "Statement-II: Sample reason about Sample Topic A."
+    ],
+    "ask": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+      "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+      "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+      "Statement-I is correct, but Statement-II is incorrect",
+      "Statement-I is incorrect, but Statement-II is correct"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q22",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 22,
+    "stem": "Consider the following statements:",
+    "statements": [
+      "Statement-I: Sample assertion about Sample Topic B.",
+      "Statement-II: Sample reason about Sample Topic B."
+    ],
+    "ask": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+      "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+      "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+      "Statement-I is correct, but Statement-II is incorrect",
+      "Statement-I is incorrect, but Statement-II is correct"
+    ],
+    "answer": 1,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (b). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q23",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 23,
+    "stem": "Consider the following statements:",
+    "statements": [
+      "Statement-I: Sample assertion about Sample Topic C.",
+      "Statement-II: Sample reason about Sample Topic C."
+    ],
+    "ask": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+      "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+      "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+      "Statement-I is correct, but Statement-II is incorrect",
+      "Statement-I is incorrect, but Statement-II is correct"
+    ],
+    "answer": 2,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (c). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q24",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 24,
+    "stem": "Consider the following statements:",
+    "statements": [
+      "Statement-I: Sample assertion about Sample Topic D.",
+      "Statement-II: Sample reason about Sample Topic D."
+    ],
+    "ask": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+      "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+      "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+      "Statement-I is correct, but Statement-II is incorrect",
+      "Statement-I is incorrect, but Statement-II is correct"
+    ],
+    "answer": 3,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (d). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  },
+  {
+    "id": "sample-q25",
+    "year": null,
+    "paper": "GS1",
+    "qNo": 25,
+    "stem": "Consider the following statements:",
+    "statements": [
+      "Statement-I: Sample assertion about Sample Topic E.",
+      "Statement-II: Sample reason about Sample Topic E."
+    ],
+    "ask": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+      "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+      "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+      "Statement-I is correct, but Statement-II is incorrect",
+      "Statement-I is incorrect, but Statement-II is correct"
+    ],
+    "answer": 0,
+    "answerSource": "sample",
+    "origin": "sample",
+    "topicIds": [],
+    "tagOrigin": "sample",
+    "explanation": {
+      "text": "Sample explanation. The keyed answer for this placeholder is (a). Sample questions test the app, not your knowledge.",
+      "origin": "sample",
+      "cardIds": []
+    },
+    "retired": false
+  }
+]

@@ -3,7 +3,7 @@ import { CircleCheck, CircleMinus, CircleX } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { useSettings } from '../app/settingsContext';
 import { feedbackSheet, reducedFade } from './motion';
-import { AiChip, Chip } from './Chip';
+import { AiChip, Chip, SampleChip } from './Chip';
 import { Button } from './Button';
 
 export type Verdict = 'correct' | 'wrong' | 'skipped';
@@ -14,6 +14,8 @@ type Props = {
   year?: number;
   explanation: ReactNode;
   ai?: boolean;
+  sample?: boolean;
+  continueLabel?: string;
   onContinue: () => void;
 };
 
@@ -24,7 +26,7 @@ const HEAD: Record<Verdict, { label: string; Icon: typeof CircleCheck }> = {
 };
 
 /** Fixed bottom sheet that overlays the screen; nothing underneath moves (DESIGN.md §6). */
-export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, onContinue }: Props) {
+export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, sample, continueLabel = 'Continue', onContinue }: Props) {
   const { reduced } = useSettings();
   useEffect(() => {
     if (open && verdict === 'correct' && 'vibrate' in navigator) navigator.vibrate(15);
@@ -54,10 +56,11 @@ export function FeedbackSheet({ open, verdict, marks, year, explanation, ai, onC
             </div>
             <div className="sheet-chips">
               {year != null && <Chip>PYQ <span className="num">{year}</span></Chip>}
+              {sample && <SampleChip />}
               {ai && <AiChip />}
             </div>
             <div className="t-body sheet-expl">{explanation}</div>
-            <Button tone={verdict === 'correct' ? 'running' : 'accent'} block onClick={onContinue}>Continue</Button>
+            <Button tone={verdict === 'correct' ? 'running' : 'accent'} block onClick={onContinue} autoFocus>{continueLabel}</Button>
           </div>
         </motion.div>
       )}

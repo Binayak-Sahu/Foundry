@@ -5,7 +5,7 @@ import { Screen } from '../ui/Screen';
 import { Card, StageCard } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Option, type OptionState } from '../ui/Option';
-import { AiChip, Chip } from '../ui/Chip';
+import { AiChip, Chip, SampleChip } from '../ui/Chip';
 import { Meter, type MeterTone } from '../ui/Meter';
 import { MachineNode, type NodeView } from '../ui/MachineNode';
 import { FeedbackSheet, type Verdict } from '../ui/FeedbackSheet';
@@ -219,6 +219,7 @@ export function DesignSystem() {
             <Chip>NCERT Class 11 · Ch 2 · p. <span className="num">31</span></Chip>
             <Chip>PYQ <span className="num">2019</span></Chip>
             <AiChip />
+            <SampleChip />
           </div>
         </Section>
 
