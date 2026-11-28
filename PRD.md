@@ -3,6 +3,43 @@
 ## The problem
 Bink has 176 days (28 Nov 2026 → 23 May 2027) and a full-time job. He gets hooked by games and loses interest in plain study plans. His self-assessment: he starts fast, doesn't finish, has little patience for long reading, rushes, and is overconfident under pressure ("Am I right, or just loud?"). FOUNDRY puts Prelims prep inside the mechanics that actually hook him.
 
+## v2 core loop: question-first (28 Nov 2026, supersedes J2 Match and J3 lessons)
+
+Bink is a complete beginner who will not read books. Every bit of knowledge enters through a question. Evidence behind this design:
+- **Practice testing + spaced practice** are the two highest-utility learning techniques (Dunlosky et al., 2013, *Psychological Science in the Public Interest*); rereading and highlighting are low-utility.
+- **Pretesting effect:** guessing before learning, even wrongly, improves later recall, *if the answer follows immediately* (Kornell, Hays & Bjork 2009; Richland, Kornell & Kao 2009; Grimaldi & Karpicke 2012 found the benefit vanishes after a delay).
+- **Successive relearning:** get it right in a session, then right again in later spaced sessions (Rawson & Dunlosky).
+- **Gamification** has a real but small effect; game fiction and social interaction help (Sailer & Homner 2020).
+
+### The Run (the only learning mode)
+A **Run** is 10 items, about 5–7 minutes. Items are interleaved:
+- **Ore** (new): a card's check question from an active topic. Guess + confidence → the card's text appears immediately as the reveal, with its NCERT page → Continue.
+- **Maintenance** (due): a card whose FSRS review is due. Same flow; the reveal is shorter (just the key line, with "Show card" to expand).
+- **Quality control**: a real PYQ. Guess + confidence → correct answer, +2/−0.67/0 marks, year and source. If the PYQ has linked cards, show them as the reveal.
+
+Mix per Run: due Maintenance first (up to 5), then Ore from up to 3 active topics (WIP 3), then 1–2 PYQs (scored ones only, preferring topics already built). If nothing is due, Ore fills the gap.
+
+**In-run relearning:** a card answered wrong comes back once more later in the same Run, with options reshuffled. Right on that retry = "assembled".
+
+### Card and topic states (replaces "build at 80%")
+- Card: `ore` (never seen) → `assembled` (correct once) → `running` (correct on 2 different IST days) → `hardened` (correct on 3+ different days, FSRS interval ≥ 7 days).
+- Topic machine: **built** when ≥ 80% of its cards are `running` or better. **Jammed** when its mean FSRS retrievability is < 70%. This keeps the 80% rule and the factory, but "built" now means remembered across days, not just seen once.
+
+### Shift structure (how long the app should hold you)
+- Home's main button is **Start shift**. Runs chain automatically: after each Run's results, a 3-second countdown into the next, with a big **End shift** button.
+- **Daily new-card cap**, default **50** (Settings: 20–100). This limit protects memory, not engagement: past it, new cards are forgotten faster than they are learned. After the cap, the app switches to **Overtime**: PYQ-only Runs and review-ahead.
+- **Shift report** every 25 minutes, and when you end: cards assembled, machines built, SPD, mistakes to revisit.
+- Shift-over guard (J9) still applies at 90 minutes.
+
+### Honest time budget (estimate, tune from real data after week 1)
+- New card ≈ 40 s (question, reveal, follow-up). 50 new a day ≈ 35 min.
+- Reviews grow as the factory grows: roughly 2–3× the new-card count per day after a few weeks (≈ 30–60 min).
+- PYQ practice ≈ 30–45 min.
+- **Weekday target: about 2–2.5 hours. Weekend: 4–5 hours.** Beyond about 5 hours a day, extra time mostly goes to Overtime practice, with diminishing returns. Sleep is when new memories are replayed and consolidated, so late-night marathons work against the goal.
+
+### Content coverage needed (rough)
+NCERT core for Prelims GS is roughly 30–40 books. At ~25 cards per chapter, that is several thousand cards. At 50 a day, about 150 days, which just fits before 23 May 2027 if started in early December. PYQs: 2013–2026 ≈ 1,400 questions (2026 is in).
+
 ## Factorio is the spine: "the factory must grow"
 
 Bink is most hooked by Factorio. Everything else is a supporting part. What actually makes Factorio addictive:

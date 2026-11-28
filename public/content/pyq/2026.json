@@ -1,0 +1,3233 @@
+[
+ {
+  "id": "pyq-2026-gs1-q001",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 1,
+  "stem": "Consider the following assertion : Which of the following is/are the basis of the above assertion ?",
+  "quote": "In the Pleistocene period either the Yamuna once flowed into the Indus, or the Sutlej flowed into the Yamuna and one major tributary of either had shifted from the Ganga to the Indus or vice versa.",
+  "statements": [
+   "1. The Nadi-Sukta of the Rigveda",
+   "2. The explorations of the Sutlej and the Yamuna by Robert Bruce Foote",
+   "3. The presence of the same species of dolphins in both the Indus and the Ganga river systems"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "1 and 2",
+   "3"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q002",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 2,
+  "stem": "What does an empty seat represent in early Buddhist iconography ?",
+  "statements": [],
+  "options": [
+   "The meditation of the Buddha",
+   "The Buddha's First Sermon",
+   "The Buddha's Mahaparinibbana",
+   "The Buddha's Mahabhinishkramana"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q003",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 3,
+  "stem": "Which of the following pairs of ancient and modern names of rivers is/are correctly matched ?",
+  "statements": [
+   "1. Vitasta : Chenab",
+   "2. Asikni : Jhelum",
+   "3. Parushni : Ravi",
+   "4. Yavyavati : Beas"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "3 and 4",
+   "3 only",
+   "4 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q004",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 4,
+  "stem": "Which of the following statements on the Amaravati Stupa and its relief sculpture is/are correct ?",
+  "statements": [
+   "1. It was located in the lower Krishna valley.",
+   "2. In India, it was next only to the Sanchi Stupa in size.",
+   "3. The Amaravati school of sculpture made a lasting impact on the later South Indian sculpture, and its products were carried to Sri Lanka and South-east Asia."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 3 only",
+   "2 and 3 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q005",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 5,
+  "stem": "Which of the following pairs of the king and his dynasty in early historical Tamilakam is/are not correctly matched ?",
+  "statements": [
+   "1. Senguttuvan : Chera",
+   "2. Udiyanjeral : Chola",
+   "3. Nedunjeliyan : Pandya"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "2 only",
+   "1 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q006",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 6,
+  "stem": "Which of the following factors contributed to the formation of the Forward Bloc by Subhas Chandra Bose in 1939 ?",
+  "statements": [
+   "1. Bose failed to win the confidence of Mahatma Gandhi.",
+   "2. The Congress Left was disunited and failed to support Bose.",
+   "3. The Communists did not support Bose in his endeavours.",
+   "4. The supporters of M.N. Roy and socialist leaders like Jayaprakash Narayan preferred Congress unity to supporting Bose."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 3",
+   "1, 2 and 4",
+   "1, 3 and 4",
+   "2 and 4 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-modern",
+  "topicIds": [
+   "history-modern.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q007",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 7,
+  "stem": "Consider the following statements regarding the British policy in Awadh immediately after its annexation in 1856 :",
+  "statements": [
+   "1. The taluqdars were dispossessed of their estates but allowed to retain their arms and forts.",
+   "2. A Summary Revenue Settlement was made in 1856 assuming that the taluqdars were outsiders.",
+   "3. The British believed in taking revenue directly from the peasants by removing the taluqdars."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "2 and 3 only",
+   "1 and 3 only",
+   "1, 2 and 3",
+   "2 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-modern",
+  "topicIds": [
+   "history-modern.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q008",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 8,
+  "stem": "Consider the following assertion : Which of the following statements support/supports the above assertion ?",
+  "quote": "The genesis of political alliances based on community lay in the very nature of the Montague-Chelmsford Reforms, 1919.",
+  "statements": [
+   "1. Reforms retained and extended the principle of separate electorates.",
+   "2. Separate electorates were supposed to counter Indian nationalism, which was growing stronger.",
+   "3. Deprived classes rallied around the favours inherent in separate electorates."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-modern",
+  "topicIds": [
+   "history-modern.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q009",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 9,
+  "stem": "Pandit Mallikarjun Mansur, the famous classical singer from Karnataka, represented the :",
+  "statements": [],
+  "options": [
+   "Agra Gharana",
+   "Gwalior Gharana",
+   "Patiala Gharana",
+   "Jaipur-Atrauli Gharana"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q010",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 10,
+  "stem": "In which one among the following texts does the term kshetra-patni ('mistress of the field') originate ?",
+  "statements": [],
+  "options": [
+   "Rigveda",
+   "Atharvaveda",
+   "Ashtadhyayi",
+   "Arthashastra"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q011",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 11,
+  "stem": "Which one of the following Carnatic music ragas is similar to Raga Bilawal in Hindustani music ?",
+  "statements": [],
+  "options": [
+   "Nat Bhairavi",
+   "Kamavardhini",
+   "Hanumatodi",
+   "Dheera Shankarabharanam"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q012",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 12,
+  "stem": "The artificially fixed rupee-sterling exchange rate prescribed by the Hilton-Young Commission (1926) was adopted by the British Government for which one of the following reasons ?",
+  "statements": [],
+  "options": [
+   "Aiding the flow of remittances from India and maintaining India's creditworthiness",
+   "Providing support to Indian importers",
+   "Encouraging export of cotton produce from India",
+   "Preventing depreciation of the Rupee in terms of gold"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-modern",
+  "topicIds": [
+   "history-modern.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q013",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 13,
+  "stem": "Consider the following statements :",
+  "statements": [
+   "I. Pali texts contain the first definite references to coins, e.g., kahapana, nikkha, kamsa, and kakanika.",
+   "II. The literary evidence from Pali texts is corroborated by archaeological evidence of punch-marked coins from many sites, most of them made of silver.",
+   "1. Emergence of urban life",
+   "2. Transition to money economy"
+  ],
+  "ask": "The above statements have been associated with which of the following ? Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q014",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 14,
+  "stem": "Which of the following temples has/have a Nagara-style shikhara ?",
+  "statements": [
+   "1. Malegitti Shivalaya, Badami",
+   "2. Huchimalligudi Temple, Aihole",
+   "3. Dashavatara Temple, Deogarh",
+   "4. Virupaksha Temple, Pattadakal"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "2 and 3",
+   "3 only",
+   "3 and 4"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q015",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 15,
+  "stem": "Among the four main forms of existence of life recognized in Jainism, which one of the following is not included ?",
+  "statements": [],
+  "options": [
+   "Deva (gods)",
+   "Yaksha (demi-gods)",
+   "Manushya (humans)",
+   "Tiryancha (animals and plants)"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q016",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 16,
+  "stem": "The Hallisalasya painting in the Bagh Caves represents :",
+  "statements": [],
+  "options": [
+   "A joyous folk dance",
+   "Buddha in a meditative pose",
+   "The depiction of Shiva and Parvati on Kailasha",
+   "Samudramanthan (Churning of the Ocean)"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q017",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 17,
+  "stem": "Consider the following statements relating to the use of the place-value system in India :",
+  "statements": [
+   "1. The earliest epigraphic use of the place-value system in India is found in the Mankani plates from Gujarat (AD 595 – 596).",
+   "2. In the ninth century, place-values become general in inscriptions all over India.",
+   "3. The place-values have been found in Sanskrit inscriptions in South-east Asia as early as the seventh century."
+  ],
+  "ask": "Which of the statements given above are correct ?",
+  "options": [
+   "1 and 2 only",
+   "1 and 3 only",
+   "2 and 3 only",
+   "1, 2 and 3"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q018",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 18,
+  "stem": "Consider the following statements about the archaeological findings in Harappan towns :",
+  "statements": [
+   "I. There is wide occurrence of spindle-whorls in the houses but absence of spinning wheels.",
+   "II. Weights and measurement scales, complete with graduations have been discovered.",
+   "III. There are houses built in large part with baked bricks, around relatively spacious courtyards, with their own wells, bathing platforms, and large rooms.",
+   "1. Statement I suggests that spinning was a laborious activity done at home.",
+   "2. Statement II suggests the extent of the scientific knowledge that the Harappans possessed.",
+   "3. Statement III suggests the emergence of a common property system."
+  ],
+  "ask": "Which of the following inferences can be drawn from the above statements ? Select the answer using the code given below :",
+  "options": [
+   "1 and 2 only",
+   "2 and 3 only",
+   "1 and 3 only",
+   "1, 2 and 3"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q019",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 19,
+  "stem": "Which one of the following statements about the Eka Movement and Bardoli Satyagraha is correct ?",
+  "statements": [],
+  "options": [
+   "The Eka Movement was throughout supported and organized by the Congress while Bardoli Satyagraha was initially independent of Congress influence and was only in the last stages supported by the Congress.",
+   "The Eka Movement was provided leadership by the taluqdars of Awadh, whereas the Bardoli Satyagraha was a movement of the landless labourers.",
+   "The Bardoli Satyagraha was a campaign against the enhancement of land revenue, while the Eka Movement was a protest against excessive extraction of rents.",
+   "The Eka Movement was located in the Varanasi and Mirzapur districts of the present-day U.P., while the Bardoli Satyagraha took place in Saurashtra."
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-modern",
+  "topicIds": [
+   "history-modern.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q020",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 20,
+  "stem": "Consider the following statements about the Rigvedic period :",
+  "statements": [
+   "I. Irrigation from wells allowed agriculture to expand away from flood plains and strips on river margins into the present Punjab and Haryana plains having underground water levels reasonably close to the surface.",
+   "II. Draught-animal power was employed to draw up water out of the wells.",
+   "1. There is evidence in the Rigveda of the use of ashma chakra (stone pulley wheel) and ahava (strapped wooden pails) to draw up water.",
+   "2. Mention has been made in the Rigveda of the use of implements like parashu/kulisha (axe) and datra/sreni (sickle).",
+   "3. There is a history of the use of ox, even before the Rigveda, for ploughing the land and pulling the carts."
+  ],
+  "ask": "Which of the following information support/supports the above statements ? Select the answer using the code given below :",
+  "options": [
+   "1 and 2 only",
+   "1, 2 and 3",
+   "1 and 3 only",
+   "3 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "history-ancient",
+  "topicIds": [
+   "history-ancient.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q021",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 21,
+  "stem": "Tungurahua Volcano, which was declared a Global Geopark by UNESCO in 2025, is situated in which one among the following countries ?",
+  "statements": [],
+  "options": [
+   "Ecuador",
+   "Peru",
+   "Bolivia",
+   "Colombia"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q022",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 22,
+  "stem": "With reference to Madhav National Park, which of the following statements is/are correct ?",
+  "statements": [
+   "1. It was declared a Tiger Reserve in India in 2025.",
+   "2. Sakhya Sagar, which is designated as a Ramsar Site, is situated within this National Park.",
+   "3. Its area is shared between Madhya Pradesh and Rajasthan."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q023",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 23,
+  "stem": "With reference to the climate of Andaman and Nicobar Islands, which of the following statements is/are correct ?",
+  "statements": [
+   "1. The climate can be defined as a humid, tropical coastal climate.",
+   "2. It receives rainfall from both South-west monsoon and North-east monsoon.",
+   "3. Maximum precipitation is between December and May."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q024",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 24,
+  "stem": "Which of the following geographical features or phenomena is/are associated with the Peninsular Block of India ?",
+  "statements": [
+   "1. Submergence of parts of the western coast due to tectonic activity",
+   "2. Presence of residual mountain ranges such as the Veliconda hills and Mahendragiri hills",
+   "3. Deep, V-shaped river valleys formed by fast-flowing rivers"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q025",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 25,
+  "stem": "Consider the following statements with reference to the Sagarmala Programme of the Government of India :",
+  "statements": [
+   "I. The Sagarmala Programme seeks to achieve port-led economic growth through cost-effective and sustainable coastal infrastructure.",
+   "II. The success of the Sagarmala Programme is reflected in significant growth in coastal and inland waterway shipping, along with improved global port rankings.",
+   "III. Sagarmala 2.0 aims to position India as a global maritime innovation hub aligned with Atmanirbhar Bharat and Viksit Bharat 2047 visions.",
+   "1. Statement II validates the effectiveness of the strategies envisioned in statement I.",
+   "2. Statement III extends the objectives of statement I by embedding them into a future-oriented innovation framework.",
+   "3. Statement I contradicts statement III by focusing only on traditional infrastructure instead of modern innovation."
+  ],
+  "ask": "Which of the following relationships among the above statements is/are correct ? Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q026",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 26,
+  "stem": "Consider the following statements about Rhynchostylis retusa (Foxtail orchid) :",
+  "statements": [
+   "1. It is an epiphytic orchid.",
+   "2. The species is endemic to North-east India.",
+   "3. It is the State flower of Arunachal Pradesh and Assam."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1 only",
+   "1 and 3",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q027",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 27,
+  "stem": "Which one of the following statements with regard to the Moidams, built by the Tai-Ahom kingdom and inscribed as a World Heritage Site by UNESCO, is/are correct ?",
+  "statements": [
+   "1. They acted as army fortresses.",
+   "2. They were recreation centres of the Royals and Nobles.",
+   "3. They were burial grounds of the Royals and Nobles.",
+   "4. They were battle drill centres of the Royals and Nobles."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 3",
+   "3 only",
+   "2 and 4"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "art-culture",
+  "topicIds": [
+   "art-culture.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q028",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 28,
+  "stem": "At the United Nations Ocean Conference (UNOC) held in June, 2025 in France, the Food and Agricultural Organization (FAO) of the United Nations demonstrated its leading voice on marine and ocean issues, especially on sustainable fisheries and aquaculture for resilient livelihood and \"Blue Transformation\". Which of the following combinations about the \"Four Betters\" proposed by FAO for \"Blue Transformation\" is correct ?",
+  "statements": [],
+  "options": [
+   "Better production, better nutrition, better environment and better ocean",
+   "Better production, better nutrition, better environment and better life",
+   "Better coral reefs, better nutrition, better environment and better life",
+   "Better estuaries, better nutrition, better environment and better mangrove vegetation"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q029",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 29,
+  "stem": "Which of the following statements with reference to Lake Turkana is/are correct ?",
+  "statements": [
+   "1. It is the largest desert lake in the world.",
+   "2. The lake is situated in South Sudan along the eastern fringe of the Sahara desert.",
+   "3. The lake is listed as a UNESCO World Heritage Site and is also referred to as the 'Jade Sea'."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 3 only",
+   "2 and 3 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q030",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 30,
+  "stem": "Which one of the following is the first Plan Vivo certified Reducing Emissions from Deforestation and Forest Degradation (REDD+) project in India ?",
+  "statements": [],
+  "options": [
+   "Uttarakhand REDD+ project",
+   "ICFRE-ICIMOD Transboundary REDD+ project in North-Eastern Himalayas",
+   "Khasi Hills Community REDD+ project",
+   "Sikkim Mamley Kamrang Community REDD+ project"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q031",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 31,
+  "stem": "Consider the following statements with reference to India's response to climate change :",
+  "statements": [
+   "I. India's Long-Term Low Emission Development Strategy (LT-LEDS) is a crucial tool for achieving net-zero emissions by 2070.",
+   "II. India's 4th Biennial Update Report (BUR-4) submitted in December, 2024 recorded around 8% decrease in Greenhouse gas emissions in 2020 over 2019.",
+   "III. Climate-resilient development necessarily depends on quick and short-term achievement of emission reduction targets.",
+   "1. Statement I is empirically supported by statement II.",
+   "2. Statement III contradicts the approach implicit in statement I.",
+   "3. Statement I and statement III together establish the premise of long-term sustainability."
+  ],
+  "ask": "Which of the following relationships among the above statements is/are correct ? Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q032",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 32,
+  "stem": "With respect to the Western Hoolock Gibbons, which of the following statements is/are correct ?",
+  "statements": [
+   "1. A Sanctuary in North-east India is home to this ape species listed as Endangered in the International Union for Conservation of Nature (IUCN) Red List.",
+   "2. They have specialized brachiation and can easily swing between trees.",
+   "3. They possess a strong and heavy build like gorillas, yet are remarkably agile tree climbers."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q033",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 33,
+  "stem": "Which of the following best explain(s) the rationale for protecting mangrove ecosystems in the context of climate resilience ?",
+  "statements": [
+   "1. Mangroves reduce tidal energy and store freshwater, making them ideal sites for paddy cultivation in saline estuarine belts.",
+   "2. Their salt-sensitive roots filter seawater, making mangroves key to converting coastal land into freshwater aquaculture zones.",
+   "3. By withstanding tidal surges and offering biomass resources, mangroves function both as natural bio-shields and livelihood bases for rural communities."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q034",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 34,
+  "stem": "In what way(s) does the Vizhinjam International Seaport represent a structural shift in India's maritime trade and logistics policy ?",
+  "statements": [
+   "1. By functioning exclusively as a domestic cargo hub to reduce reliance on coastal shipping and eliminate the need for foreign collaborations.",
+   "2. By focusing primarily on passenger cruise tourism and heritage shipping to increase Kerala's profile as a maritime heritage destination.",
+   "3. By leveraging its natural deep draft and strategic location to reduce dependence on foreign trans-shipment ports, enhance revenue retention, and reposition India in regional maritime trade."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q035",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 35,
+  "stem": "Identify the river of the Indian sub-continent on the basis of the following information :",
+  "statements": [
+   "1. It has an antecedent drainage system.",
+   "2. It flows through three countries.",
+   "3. It originates in the Tibetan Plateau and is an important river for irrigation.",
+   "4. It does not form distributaries."
+  ],
+  "ask": "Select the answer from the following :",
+  "options": [
+   "Brahmaputra",
+   "Indus",
+   "Sutlej",
+   "Teesta"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q036",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 36,
+  "stem": "Which of the following with reference to Indian States is/are not correct ?",
+  "statements": [
+   "1. Uttar Pradesh shares its boundary with the highest number of other Indian States.",
+   "2. Rajasthan shares the longest international border among all Indian States.",
+   "3. Sikkim is the only State that shares its boundary with just one other Indian State."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q037",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 37,
+  "stem": "Which of the following statements with regard to the arrival of Amur Falcons at Doyang Lake in Nagaland each year from Mongolia is/are correct ?",
+  "statements": [
+   "1. It showcases how sustained local conservation efforts can contribute to the arrival and protection of international migratory birds.",
+   "2. It reflects the global success of advanced tracking technologies that guide migratory birds back to their stopover sites.",
+   "3. It confirms that Amur Falcons have adapted to permanent residency in India due to favourable habitat changes."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q038",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 38,
+  "stem": "Which among the following is/are the objective(s) of the Rainfed Area Development (RAD) initiative under the National Mission for Sustainable Agriculture (NMSA) ?",
+  "statements": [
+   "1. Encouraging monoculture in rainfed areas",
+   "2. Increasing rice cultivation in irrigated regions",
+   "3. Enhancing productivity and minimising climatic risks through Integrated Farming Systems (IFS)"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2",
+   "2 and 3",
+   "3 only"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q039",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 39,
+  "stem": "Which of the following is/are the most significant implication(s) of obtaining Oeko-Tex certification for Eri Silk in the global textile industry ?",
+  "statements": [
+   "1. It allows Indian exporters to compete in high-end markets that prioritise chemical-free products.",
+   "2. It confirms that Eri Silk meets international safety, environmental, and quality standards, enabling its entry into premium eco-conscious markets."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q040",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 40,
+  "stem": "Ships from which of the following countries have to cross the Strait of Hormuz to reach out to the Indian Ocean ?",
+  "statements": [
+   "1. Bahrain",
+   "2. Syria",
+   "3. Qatar",
+   "4. Egypt"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "1 and 3",
+   "2 and 3",
+   "3 and 4"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "geography",
+  "topicIds": [
+   "geography.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q041",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 41,
+  "stem": "Match List I with List II and select the answer using the code given below the Lists : List I (INTERPOL Notice) — List II (Description)",
+  "statements": [
+   "A. Silver Notice",
+   "B. Blue Notice",
+   "C. Black Notice",
+   "D. Green Notice",
+   "1. To seek information on unidentified bodies",
+   "2. To collect additional information about a person's identity, location, or activities in relation to a criminal investigation",
+   "3. To provide warning about a person's criminal activities, where the person is considered to be a possible threat to public safety",
+   "4. To identify and trace criminal assets"
+  ],
+  "options": [
+   "A-3, B-1, C-2, D-4",
+   "A-3, B-2, C-1, D-4",
+   "A-4, B-2, C-1, D-3",
+   "A-4, B-1, C-2, D-3"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q042",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 42,
+  "stem": "Which of the following statements in relation to NIRANTAR (National Institute for Research and Application of Natural Resources to Transform, Adapt and Build Resilience), a platform of institutions under the Ministry of Environment, Forest and Climate Change, is/are correct ?",
+  "statements": [
+   "1. Ecosystem Survey and Analysis is a vertical under this platform, the lead institute of which is Botanical Survey of India, Kolkata.",
+   "2. Research and Management of Ecosystem Service is a vertical under this platform, the lead institute of which is Central Zoo Authority, New Delhi.",
+   "3. Capacity Development Support is a vertical under this platform, the lead institute of which is Indian Institute of Forest Management, Bhopal."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 3",
+   "1 and 3 only",
+   "2 only",
+   "3 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "environment",
+  "topicIds": [
+   "environment.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q043",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 43,
+  "stem": "The Chancellor of the Federal Republic of Germany visited India in January, 2026. Which of the following is/are not correct in terms of outcomes of this visit ?",
+  "statements": [
+   "1. Signing of a Memorandum of Understanding between the All India Institute of Ayurveda and the University of Hamburg",
+   "2. Signing of a Memorandum of Understanding on Youth Hockey Development between Hockey India and the German Hockey Federation",
+   "3. Establishment of a bilateral dialogue mechanism on the Indo-Pacific",
+   "4. Opening of an Honorary Consul of Germany in Lucknow"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "2 and 3",
+   "1 and 4",
+   "3 and 4",
+   "1 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q044",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 44,
+  "stem": "Which of the following statements about DHRUV64 is/are correct ?",
+  "statements": [
+   "1. It is the third chip fabricated under the DIR-V Programme with an overall aim to enable the creation of microprocessors for India.",
+   "2. It is India's first homegrown 1.0 GHz, 64-bit dual-core microprocessor."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q045",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 45,
+  "stem": "The Bureau of Indian Standard (BIS) recently introduced a national standard to test and assess bomb disposal system. Which of the following statements with regard to this system is/are correct ?",
+  "statements": [
+   "1. The new standard is known as IS 19445 : 2025.",
+   "2. It will improve interoperability of equipment across agencies.",
+   "3. It was developed by TBRL, DRDO in collaboration with the 30th Central Scientific Research Institute, Russia."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 3",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q046",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 46,
+  "stem": "'X', born in the UK, was conferred the Nobel Prize in 2025. He was a professor in an American university when this prize was announced. Identify 'X' :",
+  "statements": [],
+  "options": [
+   "Michel H. Devoret",
+   "Richard Robson",
+   "John Clarke",
+   "Joel Mokyr"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q047",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 47,
+  "stem": "Which of the following statements with regard to the Grand Slam Tennis Tournaments is/are correct ?",
+  "statements": [
+   "1. The tournaments have a shared governance structure establishing the partnership among the four Grand Slam tournaments.",
+   "2. They are open for entry to all internationally ranked tennis players above the age of 14.",
+   "3. There is a limitation on the number of 'Wild Cards' a player may receive to compete in a Grand Slam Tournament."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2 only",
+   "2 and 3 only",
+   "1 only",
+   "1, 2 and 3"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q048",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 48,
+  "stem": "Which one of the following pairs of semiconductor plants in India and their locations is not correctly matched ?",
+  "statements": [],
+  "options": [
+   "CG Power and Industrial Solutions Pvt. Ltd. in partnership with Renesas Electronics and STARS Microelectronics : Gujarat",
+   "Tata Semiconductor Assembly and Test Pvt. Ltd. : Assam",
+   "HCL-Foxconn Joint Venture India Chip Ltd. : Madhya Pradesh",
+   "SicSem Pvt. Ltd. : Odisha"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q049",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 49,
+  "stem": "Which of the following statements with regard to India's indigenous new high resolution weather model, the 'Bharat Forecast System,' is/are correct ?",
+  "statements": [
+   "1. Its objective is to generate forecasts at the Panchayats cluster level.",
+   "2. It was developed by IIT Delhi."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q050",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 50,
+  "stem": "Consider the following statements with regard to the film 'Boong' :",
+  "statements": [
+   "1. The film has recently won the British Academy of Film and Television Arts (BAFTA) Award in the Children's and Family Film category.",
+   "2. The film is directed by Lakshmipriya Devi.",
+   "3. This is the first Indian film to win a BAFTA award in the Children's and Family Film category."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1, 2 and 3",
+   "2 and 3 only",
+   "1 and 2 only",
+   "3 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q051",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 51,
+  "stem": "Which of the following statements regarding the features of blockchain technology are correct ?",
+  "statements": [
+   "1. Records stored in the database may be made visible to relevant stakeholders without risk of alteration.",
+   "2. Copies of the entire database are stored on multiple computers on a network, syncing within seconds.",
+   "3. Consortium blockchain is a blend of public and private blockchains allowing selective data access.",
+   "4. Mathematical algorithms make it impossible to change or delete any data once recorded and accepted."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 3",
+   "2 and 4 only",
+   "1, 2 and 4",
+   "1 and 4 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q052",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 52,
+  "stem": "An e-commerce revenue model where the seller has control over pricing but doesn't keep products in stock and instead transfers customer orders and shipment details to a third-party supplier, who then ships the goods directly to the customer, is called :",
+  "statements": [],
+  "options": [
+   "Dropshipping Model",
+   "Affiliate Revenue Model",
+   "Transaction Fee Revenue Model",
+   "Agency Revenue Model"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q053",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 53,
+  "stem": "Which one of the following correctly represents the three key sub-indices of the Financial Inclusion Index (FI-Index) of the Reserve Bank of India (RBI) ?",
+  "statements": [],
+  "options": [
+   "Credit access, Insurance depth, and Pension coverage",
+   "Banking access, GDP contribution, and Financial literacy",
+   "Access, Usage, and Quality",
+   "Access, Affordability, and Transparency"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q054",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 54,
+  "stem": "Which one of the following best describes the key objective of India's 'Open Network for Digital Commerce' (ONDC) initiative ?",
+  "statements": [],
+  "options": [
+   "To allow government control over all digital commerce transactions",
+   "To replace private e-commerce players",
+   "To break the dominance of large e-commerce platforms by enabling interoperability across networks",
+   "To mandate UPI-based payments for all online transactions"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q055",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 55,
+  "stem": "Which one of the following statements about Unified Payments Interface (UPI) and Central Bank Digital Currency (Digital Rupee) is not correct ?",
+  "statements": [],
+  "options": [
+   "UPI is a real-time payment system but Digital Rupee is akin to sovereign paper currency.",
+   "In case of UPI, settlement for end users happens instantly as the money gets immediately debited or credited but in case of Digital Rupee, there is no settlement as the wallet balance gets transferred to another wallet.",
+   "UPI transactions are recorded by banks and reflected in bank statements but in case of Digital Rupee, no data is captured in bank statements as transactions are from one wallet to another.",
+   "In both the cases (UPI and Digital Rupee), the liability lies with the users and their respective banks."
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q056",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 56,
+  "stem": "Which of the following statements about Real-World Assets (RWA) Tokenization are correct ?",
+  "statements": [
+   "1. Tokenization is the process of turning real world assets into digital tokens using blockchain technology.",
+   "2. Tokenization of real world assets offers 24 x 7 access, promoting financial inclusion.",
+   "3. Tokenization of real world assets will allow the access to high growth investment opportunities for individuals in India."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 3",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1 and 3 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q057",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 57,
+  "stem": "A bond whose proceeds are used only to finance or refinance a combination of both environmental and social projects is called :",
+  "statements": [],
+  "options": [
+   "Green Bond",
+   "Social Bond",
+   "Sustainability Bond",
+   "Sovereign Bond"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q058",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 58,
+  "stem": "Which of the following statements about M1xchange's role in Micro, Small & Medium Enterprises (MSMEs) financing is/are correct ?",
+  "statements": [
+   "1. M1xchange provides collateral based loans to MSMEs.",
+   "2. M1xchange facilitates discounting of invoices and Bills of Exchange for MSMEs.",
+   "3. M1xchange functions as a credit rating agency for MSMEs."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 3",
+   "2 only",
+   "2 and 3 only",
+   "1 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q059",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 59,
+  "stem": "Which one of the following best describes the 'Crowding Out Effect' in the context of fiscal policy ?",
+  "statements": [],
+  "options": [
+   "A situation where private investment increases due to increased Government spending",
+   "A situation where Government borrowing leads to higher interest rates, which reduces private investment",
+   "A situation where an increase in taxes leads to increased private sector investment",
+   "A situation where Government spending has no impact on aggregate demand"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q060",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 60,
+  "stem": "Which of the following statements about Rare Earth Elements (REEs) and Critical Minerals is/are correct ?",
+  "statements": [
+   "1. Modern technological innovations including Artificial Intelligence, robotics and space exploration extensively utilise Rare Earth Elements (REEs).",
+   "2. China has the highest share in mining of REEs followed by India.",
+   "3. The Government of India launched the National Critical Mineral Mission (NCMM) in 2025 to establish a robust framework for self-reliance in the critical mineral sector.",
+   "4. Rare Earth Elements are a set of 13 metallic elements."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 3 only",
+   "3 only",
+   "1, 3 and 4",
+   "1, 2 and 4"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q061",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 61,
+  "stem": "Which of the following statements about insurance in aviation sector is/are correct ?",
+  "statements": [
+   "1. 'Aviation Hull Insurance' covers the physical aircraft, including the body, engine, and on-board equipment.",
+   "2. Under the Montreal Convention, adopted in 1999 by over 130 countries, including India, airlines are strictly liable to pay compensation to the family/nominee of every deceased passenger without requiring the family to prove fault."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q062",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 62,
+  "stem": "Which of the following statements about Crowdfunding is/are correct ?",
+  "statements": [
+   "1. Crowdfunding is solicitation of funds (small amount) from multiple investors through a web-based platform or social networking site for a specific project.",
+   "2. Small and Medium Enterprises (SMEs) are able to raise funds at lower cost of capital without undergoing rigorous procedures."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q063",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 63,
+  "stem": "With reference to different Committees in India, consider the following details (Committee — Objective — Organization under which it was formed) :",
+  "statements": [
+   "1. R.N. Malhotra Committee — Comprehensive reforms of Insurance sector in India — Insurance Regulatory and Development Authority of India",
+   "2. L.C. Gupta Committee — Preparing a roadmap for the introduction of derivatives trading in India — Securities and Exchange Board of India",
+   "3. Urjit R. Patel Committee — Preparing a roadmap for reforming bank lending to the Housing sector — Reserve Bank of India",
+   "4. Y.H. Malegam Committee — Preparing a roadmap for reforms in Microfinance sector in India — Reserve Bank of India"
+  ],
+  "ask": "In which of the above rows are all the details correctly matched ?",
+  "options": [
+   "2 only",
+   "2 and 3",
+   "1, 3 and 4",
+   "2 and 4"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q064",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 64,
+  "stem": "Consider the following statements about the Non-Banking Financial Companies (NBFCs) in India :",
+  "statements": [
+   "1. NBFCs cannot accept demand deposits.",
+   "2. All the NBFCs operating in India have to be registered with the RBI.",
+   "3. NBFCs form part of the payment and settlement system and can issue cheque drawn on itself.",
+   "4. Deposit insurance facility of Deposit Insurance and Credit Guarantee Corporation (DICGC) is not available to the depositors of deposit taking NBFCs."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1 and 4",
+   "1, 2 and 3",
+   "4 only",
+   "2, 3 and 4"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q065",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 65,
+  "stem": "Consider the following statements about Multidimensional Poverty Index (MPI) :",
+  "statements": [
+   "1. MPI is calculated using Alkire-Foster methodology.",
+   "2. MPI calculated by NITI Aayog has a total of twelve indicators.",
+   "3. Maternal Health and Bank Account are common indicators in the MPI of NITI Aayog and MPI of United Nations Development Programme (UNDP)."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1 and 2 only",
+   "1, 2 and 3",
+   "1 and 3 only",
+   "2 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "economy",
+  "topicIds": [
+   "economy.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q066",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 66,
+  "stem": "Which of the following statements with regard to genetic medicine is/are correct ?",
+  "statements": [
+   "1. Genetic medicines correct/compensate for the faulty genes responsible for disease.",
+   "2. Engineered viruses and lipid nanoparticles are used as carriers of the genetic medicine.",
+   "3. Genetic medicines alter the entire DNA sequence."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q067",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 67,
+  "stem": "Which of the following statements with regard to Large Language Models (LLMs) used in machine learning is/are correct ?",
+  "statements": [
+   "1. LLMs assign probabilities to the next possible words and then pick the one with the highest probability.",
+   "2. LLMs process data through mathematical optimization to minimise prediction errors.",
+   "3. LLMs produce unbiased outputs."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "1 and 2 only",
+   "2 and 3 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q068",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 68,
+  "stem": "Which of the following statements with regard to stealth technology is/are correct ?",
+  "statements": [
+   "1. Stealth objects have a very small radar cross-section and are coated with Radar Absorbing Material.",
+   "2. Stealth objects can be detected using specific frequencies.",
+   "3. Stealth objects are coated with metamaterials to increase the scattering of electromagnetic radiation."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q069",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 69,
+  "stem": "Which of the following statements with regard to Black Boxes used in modern aircrafts is/are correct ?",
+  "statements": [
+   "1. They carry a beacon emitting red light pulses to facilitate underwater detection.",
+   "2. They record both the cockpit voice and flight data.",
+   "3. Their memory units are made using either stainless steel or titanium."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q070",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 70,
+  "stem": "Which of the following statements with regard to Green Hydrogen is/are correct ?",
+  "statements": [
+   "1. It is decarbonized hydrogen obtained from natural gas reforming combined with carbon capture and storage (CCS).",
+   "2. It is produced using electrolysis of water with electricity generated by renewable energy.",
+   "3. National Green Hydrogen Mission of India aims for abatement of nearly 50 MMT of annual greenhouse gas emissions by 2030."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q071",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 71,
+  "stem": "Consider the following statements with regard to involvement of private entities in India's space programme :",
+  "statements": [
+   "1. The Indian National Space Promotion and Authorisation Centre (IN-SPACe) is an autonomous agency formed to facilitate participation of private entities.",
+   "2. Agnikul Cosmos launched the world's first flight using 3D-printed rocket engine.",
+   "3. Skyroot Aerospace has developed liquid fuel for GSLV."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q072",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 72,
+  "stem": "Which of the following statements with regard to drone swarms is/are correct ?",
+  "statements": [
+   "1. They use Terahertz band of frequency to communicate with the command centre.",
+   "2. Individual drones in the swarm can communicate with other drones in the swarm.",
+   "3. GPS Spoofing is a commonly used technique to counter drone swarm attack."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q073",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 73,
+  "stem": "Which of the following statements with regard to GenomeIndia Project is/are correct ?",
+  "statements": [
+   "1. It is a part of the Human Genome Project.",
+   "2. The project is funded by the Department of Biotechnology (DBT), Government of India.",
+   "3. Its primary aim is to build a catalogue of genetic diversity of the Indian population."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q074",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 74,
+  "stem": "Which of the following statements with regard to the National Quantum Mission (NQM) is/are correct ?",
+  "statements": [
+   "1. It aims at developing intermediate-scale quantum computers with 50 – 1000 physical qubits.",
+   "2. Its implementation includes setting up of four Thematic Hubs (T-Hubs) in academic and national R&D institutes across India."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 only",
+   "Both 1 and 2",
+   "Neither 1 nor 2"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q075",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 75,
+  "stem": "Which of the following statements with regard to India's Deep Ocean Mission is/are correct ?",
+  "statements": [
+   "1. It was launched by the Ministry of Ports, Shipping and Waterways, Government of India.",
+   "2. Matsya-6000 has been designed to carry 3 people for deep sea exploration.",
+   "3. Samudrayaan is a project under this mission."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 only",
+   "2 and 3 only",
+   "1 and 2 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "science-tech",
+  "topicIds": [
+   "science-tech.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q076",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 76,
+  "stem": "Mr. X, a senior officer, was overseeing a critical vaccination programme during a pandemic. He found that a private service provider responsible for vaccine distribution was compromising on quality to make profits. Despite immense pressure to manage the issue due to vested interests, he raised his voice based on the principles of public administration which he learnt during various training programmes attended across his career. He reported the issue to the appropriate vigilance authority and halted the contract to ensure citizen welfare. Which one among the following principles of public administration was most strongly demonstrated by Mr. X's actions ?",
+  "statements": [],
+  "options": [
+   "Esprit de corps",
+   "Equity",
+   "Accountability",
+   "Delegation"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ethics-governance",
+  "topicIds": [
+   "ethics-governance.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q077",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 77,
+  "stem": "In a multi-ethnic district where both economic competition and historical grievances frequently led to community tensions, a flashpoint has arisen with a Government decision to allocate land for a waste management facility near a tribal hamlet, sparking protests by the tribal community, which claimed that the land was sacred and critical to their cultural identity. At the same time, urban residents and local industries supported the project, citing severe solid waste challenges and health concerns due to lack of a proper disposal site. The conflict has escalated with road blockades, social media campaigns, and allegations of police excesses. As a responsible Government official, you are tasked with resolving the situation through mediation, ensuring a sustainable outcome that balances environmental needs, tribal rights, and urban public health. Consider the following statements with reference to the above :",
+  "statements": [
+   "1. A successful conflict resolution process must begin with acknowledging the cultural concerns of the protesting tribal community before discussing technical alternatives.",
+   "2. The Government should move ahead with the project without delay to address urban health concerns, which outweigh the sentiments of a small group.",
+   "3. Creating a multi-stakeholder dialogue platform — including tribal leaders, environmental experts, and municipal representatives — to build mutual understanding and help de-escalate tensions.",
+   "4. Conducting an independent Environmental and Social Impact Assessment (ESIA) and sharing findings transparently with both sides to facilitate evidence-based decision-making."
+  ],
+  "ask": "Which of the statements given above would contribute to the resolution process ?",
+  "options": [
+   "1, 3 and 4 only",
+   "2, 3 and 4 only",
+   "1 and 2 only",
+   "1, 2, 3 and 4"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ethics-governance",
+  "topicIds": [
+   "ethics-governance.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q078",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 78,
+  "stem": "Ms. X is a mid-level civil service official working in the urban development department of a major city. Recently, she was involved in approving a contract for a public infrastructure project — a new community park. During the approval process, she received a piece of confidential information indicating that one of the shortlisted contractors had a history of poor workmanship and allegations of corruption in other cities, though nothing had been legally proven. The Head of the Department, Mr. Y, advised her not to disclose this information to the project committee or the public because it could delay the project and damage the city's reputation. However, Ms. X believed that withholding such information compromised transparency and public trust. What amongst the following should Ms. X do now ?",
+  "statements": [
+   "1. Immediately disclose the information to the project committee and the public",
+   "2. Recommend removing the contractor from the shortlist to protect the project's integrity",
+   "3. Propose a 'limited disclosure' to an oversight committee, while keeping the information confidential from the public for the time being"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2 only",
+   "3 only",
+   "2 and 3 only",
+   "1, 2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ethics-governance",
+  "topicIds": [
+   "ethics-governance.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q079",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 79,
+  "stem": "'X' was addressing a seminar on the meaning of the term 'law' as provided under Article 13, Part III of the Constitution of India. 'X' explained that the meaning of the term 'law' in the Constitution of India was very comprehensive. It included ordinances, orders and even rules and regulations. 'Y' pointed out that the term 'law' in Article 13 also included custom or usage having in the territory of India the force of law, to which 'X' was not convinced. Based on the above, select the correct conclusion from the options given below :",
+  "statements": [],
+  "options": [
+   "'X' is correct in the interpretation of law, including the view on non-inclusion of custom.",
+   "The view of 'Y' that 'law' included custom is not correct.",
+   "The views of both 'X' and 'Y' are correct.",
+   "The view of only 'Y' is correct."
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.fundamental-rights"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q080",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 80,
+  "stem": "Consider the following statements with reference to the Constitution of India :",
+  "statements": [
+   "1. There is no Article in the Constitution of India that specifies that the Constitution of India will be officially called the 'Constitution of India'.",
+   "2. There is no Article in the Constitution of India that specifies that the Indian Independence Act, 1947 and the Government of India Act, 1935 stand repealed.",
+   "3. There is no Article in the Constitution of India that mentions 26th January, 1950 as the date of the commencement of the Constitution of India."
+  ],
+  "ask": "Which one of the following conclusions based on the above statements is correct ?",
+  "options": [
+   "All three statements are correct.",
+   "There is no correct statement.",
+   "There are two correct statements that include statement 3.",
+   "There is only one correct statement."
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.constituent-assembly"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q081",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 81,
+  "stem": "Which of the following statements with regard to the persons with disabilities in India is/are correct ?",
+  "statements": [
+   "1. The Rights of Persons with Disabilities Act, an Act passed by the Parliament of India in 2018, mandates reservation in education and employment, places a legal duty on Governments to ensure accessibility and non-discrimination.",
+   "2. The Sugamya Bharat Abhiyan focuses on achieving universal accessibility for Persons with Disabilities across three key domains — built infrastructure, transport systems and information and communication technology.",
+   "3. The National Divyangjan Finance and Development Corporation (NDFDC) is a public sector organisation set up by the Ministry of Corporate Affairs as a not-for-profit company to promote entrepreneurship among Persons with Disabilities (PwDs)."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "2 only",
+   "1 and 3",
+   "1 only"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.welfare-schemes"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q082",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 82,
+  "stem": "Consider the following statements about the provisions pertaining to the Scheduled Castes and the Scheduled Tribes in India :",
+  "statements": [
+   "1. Provisions regarding the administration of the Tribal Areas in the States of Assam, Meghalaya, Tripura and Mizoram are given in the Fifth Schedule of the Constitution of India.",
+   "2. Some tribes of India are entitled to exemption from paying Income Tax on certain incomes.",
+   "3. The Constitution of India provides for reservation of seats in Panchayats for women belonging to the Scheduled Castes and the Scheduled Tribes."
+  ],
+  "ask": "Which one of the following conclusions based on the above statements is correct ?",
+  "options": [
+   "There are two correct statements, that include statement 2.",
+   "There are two correct statements, that are statements 1 and 3.",
+   "There is only one correct statement.",
+   "All three statements are correct."
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.sc-st-provisions"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q083",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 83,
+  "stem": "Consider the following statements in respect of questions asked by the Members in the Parliament of India :",
+  "statements": [
+   "1. Unstarred questions are those to which a Member desires an oral answer in the House.",
+   "2. Starred questions are those to which a Member desires a written answer.",
+   "3. No supplementary question can be asked on an unstarred question."
+  ],
+  "ask": "Which one of the following conclusions based on the above statements is correct ?",
+  "options": [
+   "All the three statements are correct.",
+   "There are two correct statements, that include statement 2.",
+   "There is only one correct statement.",
+   "There is no correct statement."
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.parliament"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q084",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 84,
+  "stem": "Consider the following statements about the Committee on the Welfare of Scheduled Castes and Scheduled Tribes of the Parliament of India :",
+  "statements": [
+   "1. Although members of this Committee are elected from both Houses of Parliament, the Chairperson of this Committee is appointed by the Chairman of the Rajya Sabha.",
+   "2. Twenty members are elected by the Rajya Sabha and ten members by the Lok Sabha.",
+   "3. No Minister, except for the Union Minister of Social Justice and Empowerment, is eligible to be a member of this Committee.",
+   "4. Members are elected for a fixed term of two years from the date they enter their office."
+  ],
+  "ask": "Which one of the following conclusions based on the above statements is correct ?",
+  "options": [
+   "There are four correct statements.",
+   "There is only one correct statement, that is statement 2.",
+   "There are two correct statements, that include statement 1.",
+   "There is no correct statement."
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.parliament"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q085",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 85,
+  "stem": "Consider the following statements about Mission Sudarshan Chakra of India :",
+  "statements": [
+   "1. It aims to enhance India's air defence, ballistic missile defence and aerial offensive capabilities.",
+   "2. This Mission is being designed to enhance rapid, precise, and powerful defence responses, reinforcing India's strategic autonomy.",
+   "3. One of the aims of this Mission is to cover all public places of India by an expanded nationwide security shield by 2035."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1, 2 and 3",
+   "1 and 2 only",
+   "2 and 3 only",
+   "1 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q086",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 86,
+  "stem": "Consider the following statements about river bridges connecting India with neighbouring countries :",
+  "statements": [
+   "1. 'Maitri Setu', built over Feni river, connects Ramgarh in India with Sabroom in Bangladesh.",
+   "2. Jhulaghat suspension bridge connects India with Myanmar.",
+   "3. Mechi bridge and its approaches connect Panitanki Bypass in India with Kakarvitta in Nepal."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1 and 2",
+   "2 and 3",
+   "1 only",
+   "3 only"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q087",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 87,
+  "stem": "Which of the following statements about a Zero First Information Report (Zero FIR) under the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 is/are correct ?",
+  "statements": [
+   "1. A Zero FIR can be lodged at a police station, even though the place of commission of a cognizable/non-cognizable offence is outside the territorial jurisdiction of that police station.",
+   "2. The Officer-in-Charge of the police station where a Zero FIR has been lodged may, with the permission of the competent authority, initiate a preliminary enquiry.",
+   "3. Under Zero FIR, it is obligatory for the informant to furnish information electronically."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 3",
+   "2 and 3 only",
+   "1 only",
+   "2 only"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.criminal-law"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q088",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 88,
+  "stem": "With reference to the organisations under the Government of India, consider the following details (Organisation — Function — Controlling Union Ministry) :",
+  "statements": [
+   "1. Central Economic Intelligence Bureau (CEIB) — To coordinate between various law enforcement agencies — Ministry of Home Affairs",
+   "2. Serious Fraud Investigation Office (SFIO) — To investigate complex corporate frauds — Ministry of Finance",
+   "3. Central Bureau of Investigation (CBI) — To preserve values in public life and ensure the health of the national economy — Ministry of Personnel, Public Grievances and Pension"
+  ],
+  "ask": "In how many of the above rows are the given details correctly matched ?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "None"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.governance-bodies"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q089",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 89,
+  "stem": "Which of the following international conventions have not been ratified by India ?",
+  "statements": [
+   "1. Employment Policy Convention",
+   "2. Abolition of Forced Labour Convention",
+   "3. International Convention on the Protection of the Rights of All Migrant Workers and Members of Their Families",
+   "4. Geneva Convention Relative to the Protection of Civilian Persons in Time of War",
+   "5. Convention on Reduction of Statelessness"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "2 and 4",
+   "1 and 2",
+   "3 and 4 only",
+   "3, 4 and 5"
+  ],
+  "answer": null,
+  "answerSource": "missing",
+  "dropped": true,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q090",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 90,
+  "stem": "Consider the following statements with respect to the AI Impact Summit, 2026 held in New Delhi :",
+  "statements": [
+   "1. The Summit's intellectual framework was based on three foundational Sutras : People, Planning, and Progress.",
+   "2. The Preamble of the Summit stresses Democratising AI Resources, which acknowledges the Charter for Democratic Diffusion of AI as a binding framework to support locally relevant innovation and strengthen resilient AI ecosystems while respecting national laws.",
+   "3. The New Delhi Declaration on AI Impact was structured around seven Chakras (Pillars), which included Access for Social Empowerment, AI for Science, and Secure and Trusted AI."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1, 2 and 3",
+   "1 and 2 only",
+   "2 and 3 only",
+   "3 only"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q091",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 91,
+  "stem": "Which of the following connectivity projects is/are a part of cooperation between India and the ASEAN member countries ?",
+  "statements": [
+   "1. Kaladan Multi-Modal Transit Transport Project",
+   "2. IMT Trilateral Highway",
+   "3. Agartala-Akhaura Rail Line"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "2 and 3",
+   "1 and 3",
+   "2 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q092",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 92,
+  "stem": "Match List I with List II and select the answer using the code given below the Lists : List I (Project Supported by India) — List II (Country)",
+  "statements": [
+   "A. Mangdechhu Hydroelectric Project",
+   "B. Restoration of Stor Palace",
+   "C. District Hospital at Dickoya",
+   "D. Institute of Security and Law Enforcement Studies",
+   "1. Maldives",
+   "2. Afghanistan",
+   "3. Bhutan",
+   "4. Sri Lanka"
+  ],
+  "options": [
+   "A-1, B-4, C-2, D-3",
+   "A-3, B-2, C-4, D-1",
+   "A-3, B-4, C-2, D-1",
+   "A-1, B-2, C-4, D-3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q093",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 93,
+  "stem": "Which of the following items of defence hardware is/are manufactured in India ?",
+  "statements": [
+   "1. Su-30 MKI Fighter Jets",
+   "2. T-90 MK-III Tanks",
+   "3. Akula Class Submarine"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "1 and 3",
+   "1 only",
+   "2 only"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q094",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 94,
+  "stem": "Consider the following statements about platforms for multilateral co-operation :",
+  "statements": [
+   "1. The 'Colombo Process' is a regional consultative process in which member states take binding decisions by consensus.",
+   "2. The 'Abu Dhabi Dialogue' is a voluntary non-binding consultative process among Asian countries of labour origin and destination to facilitate regional cooperation on contractual labour mobility.",
+   "3. The 'Global Forum for Migration and Development', created upon the proposal of a former UN Secretary General, is a voluntary forum whose decisions are non-binding in nature."
+  ],
+  "ask": "Which of the statements given above is/are correct ?",
+  "options": [
+   "1, 2 and 3",
+   "1 and 3 only",
+   "2 and 3 only",
+   "2 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q095",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 95,
+  "stem": "Consider the following UN organisations/agencies :",
+  "statements": [
+   "1. World Food Programme",
+   "2. United Nations Children's Fund",
+   "3. United Nations High Commissioner for Refugees",
+   "4. International Labour Organisation"
+  ],
+  "ask": "How many of the above has/have been awarded the Nobel Prize twice ?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": 0,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q096",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 96,
+  "stem": "Match List I with List II and select the answer using the code given below the Lists : List I (UN Peacekeeping Operation) — List II (Period of Operation)",
+  "statements": [
+   "A. UNMIL",
+   "B. MINURCAT",
+   "C. MINUSTAH",
+   "D. UNMISET",
+   "1. 2007 – 2010",
+   "2. 2002 – 2005",
+   "3. 2003 – 2018",
+   "4. 2004 – 2017"
+  ],
+  "options": [
+   "A-3, B-4, C-1, D-2",
+   "A-3, B-1, C-4, D-2",
+   "A-2, B-1, C-4, D-3",
+   "A-2, B-4, C-1, D-3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q097",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 97,
+  "stem": "Match List I with List II and select the answer using the code given below the Lists : List I (BIMSTEC Centre/Establishment) — List II (Location)",
+  "statements": [
+   "A. BIMSTEC Cultural Industries Observatory",
+   "B. BIMSTEC Energy Centre",
+   "C. BIMSTEC Centre for Weather and Climate",
+   "D. BIMSTEC Technology Transfer Facility",
+   "1. NOIDA",
+   "2. Bengaluru",
+   "3. Colombo",
+   "4. Thimphu"
+  ],
+  "options": [
+   "A-3, B-2, C-1, D-4",
+   "A-3, B-1, C-2, D-4",
+   "A-4, B-2, C-1, D-3",
+   "A-4, B-1, C-2, D-3"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q098",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 98,
+  "stem": "Which one of the following pairs is not correctly matched ? (Indian Army Corps : Headquarters)",
+  "statements": [],
+  "options": [
+   "3 Corps : Dimapur",
+   "4 Corps : Tezpur",
+   "14 Corps : Leh",
+   "33 Corps : Srinagar"
+  ],
+  "answer": 3,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q099",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 99,
+  "stem": "Which of the following statements with respect to the Revamped Rashtriya Gram Swaraj Abhiyan (RGSA) is/are correct ?",
+  "statements": [
+   "1. The period of its implementation is 1st April, 2021 to 31st March, 2026.",
+   "2. The key objective of the Revamped RGSA is to develop the governance capabilities of the Panchayati Raj Institutions to deliver on the Sustainable Development Goals.",
+   "3. The share of the Central funding for the Revamped RGSA is 100% for all States and Union Territories."
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1 and 2",
+   "2 only",
+   "1 and 3",
+   "2 and 3"
+  ],
+  "answer": 1,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "polity",
+  "topicIds": [
+   "polity.panchayati-raj"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ },
+ {
+  "id": "pyq-2026-gs1-q100",
+  "year": 2026,
+  "paper": "GS1",
+  "series": "D",
+  "qNo": 100,
+  "stem": "Which of the following countries are members of the European Union ?",
+  "statements": [
+   "1. Belarus",
+   "2. Poland",
+   "3. Germany",
+   "4. Switzerland"
+  ],
+  "ask": "Select the answer using the code given below :",
+  "options": [
+   "1, 2 and 4",
+   "1 and 4 only",
+   "2 and 3",
+   "2 and 4 only"
+  ],
+  "answer": 2,
+  "answerSource": "upsc-official",
+  "dropped": false,
+  "subject": "ir-security-current",
+  "topicIds": [
+   "ir-security-current.general"
+  ],
+  "tagOrigin": "ai",
+  "retired": false,
+  "source": {
+   "paper": "UPSC CSE Prelims 2026, GS Paper I, Series D (exam 24 May 2026)",
+   "key": "UPSC official answer key, Set-D (as reprinted, last updated 27 May 2026)"
+  }
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "polity.constitution-functions",
+  "subject": "polity",
+  "tier": 1,
+  "title": "Why a constitution? Its functions",
+  "requires": [],
+  "sources": [
+   {
+    "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+    "class": 11,
+    "chapter": 1,
+    "chapterTitle": "Constitution: Why and How?",
+    "pages": "1-10"
+   }
+  ],
+  "pyqWeight": null,
+  "retired": false
+ },
+ {
+  "id": "polity.constitution-authority",
+  "subject": "polity",
+  "tier": 1,
+  "title": "What makes a constitution work",
+  "requires": [
+   "polity.constitution-functions"
+  ],
+  "sources": [
+   {
+    "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+    "class": 11,
+    "chapter": 1,
+    "chapterTitle": "Constitution: Why and How?",
+    "pages": "10-14"
+   }
+  ],
+  "pyqWeight": null,
+  "retired": false
+ },
+ {
+  "id": "polity.constituent-assembly",
+  "subject": "polity",
+  "tier": 1,
+  "title": "The Constituent Assembly",
+  "requires": [
+   "polity.constitution-authority"
+  ],
+  "sources": [
+   {
+    "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+    "class": 11,
+    "chapter": 1,
+    "chapterTitle": "Constitution: Why and How?",
+    "pages": "14-19"
+   }
+  ],
+  "pyqWeight": null,
+  "retired": false
+ },
+ {
+  "id": "polity.objectives-and-borrowings",
+  "subject": "polity",
+  "tier": 1,
+  "title": "Objectives Resolution and borrowed ideas",
+  "requires": [
+   "polity.constituent-assembly"
+  ],
+  "sources": [
+   {
+    "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+    "class": 11,
+    "chapter": 1,
+    "chapterTitle": "Constitution: Why and How?",
+    "pages": "19-23"
+   }
+  ],
+  "pyqWeight": null,
+  "retired": false
+ }
+]

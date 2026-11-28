@@ -14,6 +14,12 @@ An offline-first PWA that turns UPSC Prelims GS Paper I prep into a Factorio-sty
 - Vitest for unit tests, Playwright for viewport screenshots
 - Hosting: GitHub Pages. Vite `base: '/Foundry/'`
 
+## Design comes from STRATA (28 Nov 2026)
+Bink asked FOUNDRY to follow STRATA's design. `reference/strata/` holds STRATA's `globals.css` and `sfx.ts` (read-only). DESIGN.md §0 says how to port them. Never import or edit files in `reference/`.
+
+## Content comes from the Claude chat, not from Claude Code
+Bink uploads PDFs in a Claude chat on his phone. That chat transcribes and extracts them and commits `public/content/**`. A Claude Code web session cannot see a gitignored `sources/` folder, so **Claude Code never parses PDFs and never edits `public/content/`**. It only reads, validates and displays it. If content looks wrong, report it; don't fix it.
+
 ## Seeded from STRATA, not forked
 Copy **only** these from `Binayak-Sahu/Mining-2024` if Bink gives you access: the PWA update banner, the "Repair app" action, the vite-plugin-pwa config and the export/import backup code. Do **not** copy STRATA's content, map, lesson engine or design tokens. FOUNDRY has its own `DESIGN.md`.
 

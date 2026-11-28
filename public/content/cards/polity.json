@@ -1,0 +1,652 @@
+[
+ {
+  "id": "ncert-11-ica-ch01-c001",
+  "topicId": "polity.constitution-functions",
+  "text": "A constitution's first job is to give a society a set of basic rules so its members can coordinate. Those rules must be publicly known and also legally enforceable: enforceability assures everyone that others will follow them too, because breaking them is punished.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 3
+  },
+  "check": {
+   "prompt": "According to NCERT, what is the FIRST function of a constitution?",
+   "options": [
+    "To fix the salaries of public officials",
+    "To guarantee that good people come to power",
+    "To provide basic rules that allow minimal coordination among members of a society",
+    "To list the boundaries of every State"
+   ],
+   "answer": 2,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c002",
+  "topicId": "polity.constitution-functions",
+  "text": "Rules that are known but not enforceable fail. If citizens have no assurance that others will obey the rules, they have no reason to obey them either. Legal enforceability is what turns rules into an assurance.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 3
+  },
+  "check": {
+   "prompt": "Why must a constitution's basic rules be legally enforceable, not just known?",
+   "options": [
+    "So that courts can avoid hearing cases",
+    "So that the rules can never be changed",
+    "So that only Parliament can read them",
+    "So that everyone is assured others will also follow them"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c003",
+  "topicId": "polity.constitution-functions",
+  "text": "A constitution's second job is to decide who gets to decide: it allocates basic decision-making power and says how the government is constituted. In a monarchy the monarch decides; in the old Soviet Union a single party decided; in democratic constitutions, broadly, the people decide.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 4
+  },
+  "check": {
+   "prompt": "The 'who gets to decide?' question is answered by which function of a constitution?",
+   "options": [
+    "Expressing the aspirations of society",
+    "Specifying who has the power to make decisions",
+    "Creating a national identity",
+    "Limiting the powers of government"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c004",
+  "topicId": "polity.constitution-functions",
+  "text": "Even 'the people decide' leaves open how they decide: directly on every matter (as ancient Greeks did) or through elected representatives. In the Indian Constitution, Parliament decides laws and policies in most instances, and the Constitution itself specifies how Parliament is organised.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 4
+  },
+  "check": {
+   "prompt": "In the Indian Constitution, who decides laws and policies in most instances?",
+   "options": [
+    "State Governors",
+    "The Supreme Court",
+    "Parliament",
+    "The President alone"
+   ],
+   "answer": 2,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c005",
+  "topicId": "polity.constitution-functions",
+  "text": "The third job is to set limits on what a government may impose on citizens: limits it may never trespass. The most common way is a set of fundamental rights, such as protection from arbitrary arrest and freedoms of speech, conscience and association. These can be limited during a national emergency, under conditions the constitution itself specifies.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 6
+  },
+  "check": {
+   "prompt": "What is the most common way a constitution limits the power of government?",
+   "options": [
+    "By banning political parties",
+    "By specifying fundamental rights that no government may violate",
+    "By holding elections every year",
+    "By giving all power to the judiciary"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c006",
+  "topicId": "polity.constitution-functions",
+  "text": "Older constitutions mostly allocated power and limited it. Many 20th-century constitutions, with India's as the finest example, also enable government to do positive things that express a society's aspirations, such as taking measures to overcome deep inequalities.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 6
+  },
+  "check": {
+   "prompt": "What did many 20th-century constitutions, like India's, add beyond limiting government?",
+   "options": [
+    "Rule by a single party",
+    "Removal of fundamental rights",
+    "An enabling framework for government to pursue society's aspirations",
+    "A ban on all welfare spending"
+   ],
+   "answer": 2,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c007",
+  "topicId": "polity.constitution-functions",
+  "text": "The fourth function: enabling government to fulfil society's aspirations and create conditions for a just society. In India these enabling provisions are supported by the Preamble, found in the Fundamental Rights, and the Directive Principles of State Policy also enjoin government to fulfil people's aspirations.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 8
+  },
+  "check": {
+   "prompt": "Which part of the Constitution 'enjoins' government to fulfil certain aspirations of the people?",
+   "options": [
+    "Seventh Schedule",
+    "Article 1 only",
+    "Tenth Schedule",
+    "Directive Principles of State Policy"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c008",
+  "topicId": "polity.constitution-functions",
+  "text": "Other constitutions enable government too. South Africa's asks government to conserve nature, protect groups facing unfair discrimination, and progressively ensure housing and health care for all. Indonesia's makes government run a national education system and look after poor and destitute children.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 8
+  },
+  "check": {
+   "prompt": "Which country's constitution, per NCERT, requires government to look after poor and destitute children?",
+   "options": [
+    "Canada",
+    "Indonesia",
+    "Japan",
+    "United Kingdom"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c009",
+  "topicId": "polity.constitution-functions",
+  "text": "Perhaps most importantly, a constitution expresses the fundamental identity of a people. By agreeing to basic norms about how and by whom they are governed, people form a collective political identity. Its limits on what one may do also give a moral identity.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 8
+  },
+  "check": {
+   "prompt": "Besides rules and powers, what does NCERT call perhaps the most important thing a constitution expresses?",
+   "options": [
+    "The budget of the government",
+    "The list of national holidays",
+    "The fundamental identity of a people",
+    "The design of the national flag"
+   ],
+   "answer": 2,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c010",
+  "topicId": "polity.constitution-functions",
+  "text": "Constitutions embody different ideas of national identity. German identity was constituted by being ethnically German. The Indian Constitution, by contrast, does not make ethnic identity a criterion for citizenship.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 9
+  },
+  "check": {
+   "prompt": "How does NCERT contrast Indian and German constitutional identity?",
+   "options": [
+    "Both make ethnicity the basis of citizenship",
+    "Neither constitution mentions citizenship",
+    "India bases citizenship on religion; Germany on language",
+    "India does not make ethnic identity a criterion for citizenship; German identity was constituted by being ethnically German"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c011",
+  "topicId": "polity.constitution-authority",
+  "text": "In most countries 'the Constitution' is one compact document of articles. The United Kingdom has no single such document: a series of documents and decisions, taken together, is referred to as its constitution.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 11
+  },
+  "check": {
+   "prompt": "Which country does NCERT give as an example of having no single constitutional document?",
+   "options": [
+    "South Africa",
+    "United Kingdom",
+    "United States",
+    "India"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c012",
+  "topicId": "polity.constitution-authority",
+  "text": "Many constitutions exist only on paper. Mode of promulgation matters: constitutions crafted by military leaders or unpopular leaders often stay defunct. The most successful ones (India, South Africa, the United States) were created in the aftermath of popular national movements.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 11
+  },
+  "check": {
+   "prompt": "Which factor of effectiveness is about HOW a constitution comes into being and who crafted it?",
+   "options": [
+    "Universal suffrage",
+    "Residual powers",
+    "Judicial review",
+    "Mode of promulgation"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c013",
+  "topicId": "polity.constitution-authority",
+  "text": "India's Constitution was never put to a referendum (a vote of all people). It still carried enormous public authority because it had the backing of leaders who were themselves popular, and the people adopted it as their own by abiding by its provisions.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 12
+  },
+  "check": {
+   "prompt": "Was the Indian Constitution approved through a referendum?",
+   "options": [
+    "Yes, but only in the provinces",
+    "Yes, in 1950",
+    "No. It gained authority from popular leaders' backing and people abiding by it",
+    "Yes, in 1949"
+   ],
+   "answer": 2,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c014",
+  "topicId": "polity.constitution-authority",
+  "text": "A successful constitution gives everyone in society some reason to go along with it. One that let permanent majorities oppress minorities, or entrenched a small group's power, would lose allegiance. The more it preserves the freedom and equality of all, the more likely it is to succeed.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 13
+  },
+  "check": {
+   "prompt": "According to NCERT, what makes a constitution more likely to succeed?",
+   "options": [
+    "Giving permanent power to the majority",
+    "Being written by military leaders",
+    "Preserving the freedom and equality of all its members",
+    "Being impossible to amend"
+   ],
+   "answer": 2,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c015",
+  "topicId": "polity.constitution-authority",
+  "text": "Constitutions are often subverted by small groups, not by the people. India's Constitution fragments power horizontally across the Legislature, Executive and Judiciary, and even independent statutory bodies like the Election Commission, so that if one institution tries to subvert it, others can check it.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 13
+  },
+  "check": {
+   "prompt": "NCERT says the Indian Constitution 'horizontally fragments power'. Which body does it name as an independent statutory body in this context?",
+   "options": [
+    "NITI Aayog",
+    "Finance Commission",
+    "Planning Commission",
+    "Election Commission"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c016",
+  "topicId": "polity.constitution-authority",
+  "text": "A constitution must balance stability with flexibility. Too rigid, and it breaks under change; too flexible, and it gives no security or identity. By balancing the possibility of change with limits on change, India's is called 'a living document'.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 14
+  },
+  "check": {
+   "prompt": "Why does NCERT call the Indian Constitution 'a living document'?",
+   "options": [
+    "It balances the possibility of change with limits on such change",
+    "It can never be amended",
+    "It changes automatically every year",
+    "It has no written text"
+   ],
+   "answer": 0,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c017",
+  "topicId": "polity.constituent-assembly",
+  "text": "The Constituent Assembly, elected for undivided India, held its first sitting on 9 December 1946 and re-assembled for divided India on 14 August 1947. Its members were elected indirectly by members of the legislative assemblies set up in the provinces in 1935.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 15
+  },
+  "check": {
+   "prompt": "When did the Constituent Assembly hold its first sitting?",
+   "options": [
+    "9 December 1946",
+    "26 November 1949",
+    "26 January 1950",
+    "14 August 1947"
+   ],
+   "answer": 0,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c018",
+  "topicId": "polity.constituent-assembly",
+  "text": "The Assembly followed the Cabinet Mission plan: seats in rough proportion to population (about 1:10,00,000); Provinces were to elect 292 members, Princely States got at least 93. Provincial seats were split among Muslims, Sikhs and general, elected by proportional representation with single transferable vote.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 15
+  },
+  "check": {
+   "prompt": "Under the Cabinet Mission plan, how many members were the Provinces to elect?",
+   "options": [
+    "299",
+    "292",
+    "93",
+    "389"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c019",
+  "topicId": "polity.constituent-assembly",
+  "text": "After Partition (plan of 3 June 1947), members from areas that went to Pakistan ceased to be members. Numbers fell to 299, of whom 284 were present on 26 November 1949 and signed the Constitution as finally passed.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 16
+  },
+  "check": {
+   "prompt": "How many members signed the Constitution on 26 November 1949?",
+   "options": [
+    "292",
+    "284",
+    "389",
+    "299"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c020",
+  "topicId": "polity.constituent-assembly",
+  "text": "Members were not elected by universal suffrage, but the Assembly tried to be representative: all religions were represented, and it had 26 members from what were then called the Scheduled Classes. After Partition, the Congress held about 82% of seats, though it accommodated almost all shades of opinion.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 16
+  },
+  "check": {
+   "prompt": "Roughly what share of Constituent Assembly seats did the Congress hold after Partition?",
+   "options": [
+    "About 95%",
+    "About 50%",
+    "About 33%",
+    "About 82%"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c021",
+  "topicId": "polity.constituent-assembly",
+  "text": "Almost every foundational issue was debated with great sophistication: centralisation, Centre–State relations, the judiciary's powers, property rights. Only one provision passed with virtually no debate: universal suffrage, the right of every adult citizen to vote regardless of religion, caste, education, gender or income.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 17
+  },
+  "check": {
+   "prompt": "Which provision passed in the Constituent Assembly with virtually no debate?",
+   "options": [
+    "Universal adult suffrage",
+    "Powers of the judiciary",
+    "Protection of property rights",
+    "Centre–State relations"
+   ],
+   "answer": 0,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c022",
+  "topicId": "polity.constituent-assembly",
+  "text": "The Assembly had eight major Committees, usually chaired by Nehru, Rajendra Prasad, Patel, Maulana Azad or Ambedkar. They often disagreed but worked together. It met for 166 days over two years and eleven months, with sessions open to the press and the public.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 18
+  },
+  "check": {
+   "prompt": "For how many days did the Constituent Assembly meet?",
+   "options": [
+    "365 days",
+    "166 days",
+    "299 days",
+    "100 days"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c023",
+  "topicId": "polity.objectives-and-borrowings",
+  "text": "The Objectives Resolution, moved by Nehru in 1946, defined the Assembly's aims and summed up principles inherited from the nationalist movement. It led the Constitution to express equality, liberty, democracy, sovereignty and a cosmopolitan identity.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 19
+  },
+  "check": {
+   "prompt": "Who moved the Objectives Resolution in the Constituent Assembly?",
+   "options": [
+    "Sardar Patel",
+    "B.R. Ambedkar",
+    "Rajendra Prasad",
+    "Jawaharlal Nehru"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c024",
+  "topicId": "polity.objectives-and-borrowings",
+  "text": "Key points of the Objectives Resolution: India is an independent, sovereign republic; all power and authority flow from the people; all are guaranteed social, economic and political justice and fundamental freedoms; minorities, backward and tribal areas and depressed classes get adequate safeguards.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 20
+  },
+  "check": {
+   "prompt": "Per the Objectives Resolution, from where do all powers and authority of independent India flow?",
+   "options": [
+    "From the Constituent Assembly alone",
+    "From the people",
+    "From the States",
+    "From the British Crown"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c025",
+  "topicId": "polity.objectives-and-borrowings",
+  "text": "Borrowed from the British Constitution: first past the post, the parliamentary form of government, the idea of the rule of law, the institution of the Speaker, and the law-making procedure. From the Irish Constitution: the Directive Principles of State Policy.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 22
+  },
+  "check": {
+   "prompt": "From which constitution did India borrow the Directive Principles of State Policy?",
+   "options": [
+    "American",
+    "Irish",
+    "British",
+    "Canadian"
+   ],
+   "answer": 1,
+   "origin": "ai"
+  },
+  "retired": false
+ },
+ {
+  "id": "ncert-11-ica-ch01-c026",
+  "topicId": "polity.objectives-and-borrowings",
+  "text": "From the US: a charter of Fundamental Rights, judicial review and an independent judiciary. From France: liberty, equality and fraternity. From Canada: a quasi-federal form (federal with a strong Centre) and the idea of residual powers. Each borrowing had to be defended as suited to Indian needs.",
+  "textOrigin": "paraphrase",
+  "source": {
+   "book": "Indian Constitution at Work (NCERT Political Science, Class XI)",
+   "class": 11,
+   "chapter": 1,
+   "chapterTitle": "Constitution: Why and How?",
+   "page": 22
+  },
+  "check": {
+   "prompt": "The idea of 'residual powers' was borrowed from which constitution?",
+   "options": [
+    "British",
+    "French",
+    "Irish",
+    "Canadian"
+   ],
+   "answer": 3,
+   "origin": "ai"
+  },
+  "retired": false
+ }
+]

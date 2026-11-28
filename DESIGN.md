@@ -4,6 +4,31 @@
 
 Every rule below is binding. If a screen needs something not listed, add it here first (in the same commit).
 
+## 0. STRATA base (28 Nov 2026, supersedes §1 colours, §2 fonts and §4 shape where they differ)
+
+Bink asked for FOUNDRY to follow STRATA's design. Source of truth: `reference/strata/globals.css` and `reference/strata/sfx.ts` (copied from STRATA, read-only). Port values into FOUNDRY's CSS variables; FOUNDRY stays plain CSS (no Tailwind).
+
+**Themes:** light **Crisp Daylight** (canvas `#F7F7F5`, surface `#FFFFFF`) and dark **Underground Shift Mode** (canvas `#0B0F19`, surface `#121826`). Take the whole neutral ramp (`--n-50…950`) and tint ramps (`--em`, `--rd`, `--am`, `--bl`, `--vi`) for both themes exactly from `globals.css`. Map FOUNDRY tokens onto them:
+
+| FOUNDRY token | STRATA value |
+|---|---|
+| `--surface-canvas` / `--surface-card` / `--surface-elevated` | `--bg` / `--surface` / `--surface-2` |
+| `--border` / strong border | `--hairline` / `--hairline-strong` |
+| `--text-primary` / `--text-secondary` | `--n-900` / `--n-500` |
+| `--running` (healthy, correct) | emerald `--em-600`, verdict-ok strip |
+| `--jammed` (needs maintenance) | amber `--am-600`, verdict-no strip |
+| `--wrong` | red `--rd-600` |
+| `--accent` (primary action: Start shift) | `.btn-3d.tone-ink` for main actions; `.tone-hazard` amber for Start shift |
+| `--sci-red` / `--sci-green` / `--sci-blue` | `--rd-600` / `--em-600` / `--bl-600` |
+
+**Type:** Plus Jakarta Sans Variable (UI and body), JetBrains Mono Variable with tabular numbers (scores, timers, SPD, countdown). Use `@fontsource-variable/plus-jakarta-sans` and `@fontsource-variable/jetbrains-mono`, so the fonts work offline. Body 17/1.55 (`.flow-body`), questions 19 px weight 650 (`.flow-q`), card titles 24 px (30 px ≥ 640 px wide) weight 700. This replaces Bricolage Grotesque and Atkinson Hyperlegible.
+
+**Components to port:** `.card` (radius 1.25rem, layered `--shadow-card`, dark inset highlight), `.btn-3d` with tones ink/safe/crit/tech/hazard/violet/ghost (4 px lip, sinks 4 px on press, 52 px min height, 15 px weight 700, sentence case), `.tile-3d` answer tiles (3 px lip; selected = blue `#3B82F6` ring), `.verdict-ok` / `.verdict-no` strips inside a sticky bottom action bar, `surface-sticky` translucent bars, focus ring `3px rgba(59,130,246,.55)`.
+
+**Sound:** port `sfx.ts` (tap, tick, correct, wrong, unlock, fanfare) with a global mute in Settings. Correct = marimba rising fifth; machine built = unlock; shift report = fanfare.
+
+The motion springs (§5), wrappers (§6), mobile rules (§7) and Never List (§8) still apply. The AI chip keeps its own amber tint.
+
 ## 1. Color tokens (semantic, both themes)
 
 | Token | Light | Dark | Use |

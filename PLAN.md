@@ -6,6 +6,20 @@ Each phase = one Claude Code session → gates → screenshots at 390x844 and 14
 
 ---
 
+## Re-plan, 28 Nov 2026 (supersedes the order below; finished phases stay as history)
+Done: Phase 0 (shell), Phase 2 (Match on sample data). Real content is now in the repo (2026 PYQs + Polity chapter 1 cards), so Phase 1 (PDF parsing in Claude Code) is **cancelled**; content arrives from the chat.
+
+| Order | Slice | What Bink sees after it |
+|---|---|---|
+| **3R** | Restyle to STRATA (DESIGN.md §0): fonts, themes, `.card`, `.btn-3d`, `.tile-3d`, verdict strips, sounds; update `/design-system`. No new features. | The app looks and sounds like STRATA. |
+| **3A** | Real content + the Run loop (PRD "v2 core loop"): load pyq/cards/topics, sample cleanup, Ore/Maintenance/QC items, reveal after guess, in-run relearning, card states, FSRS (`ts-fsrs`), WIP 3, daily new cap 50. Home: **Start shift**. | You learn Polity chapter 1 by answering questions, and real 2026 PYQs appear. |
+| **3B** | Factory v1: subjects → machines with states (ore/building/built/jammed), belts between `requires`, science packs per day + SPD + growth %, Bottleneck panel. | Your first machines appear and the factory starts to grow. |
+| **3C** | Shift polish: auto-chaining Runs, 25-minute shift report, Overtime mode, shift-over guard, streak with freezes. | Long sessions flow like a game. |
+| 4 | Research tree, sectional tests, modules. | — |
+| 5 | Rocket (full 100-question mock: 2026 paper first), stats, calibration chart. | — |
+
+Content (in the chat, in parallel): Polity chapters 2–10 next, then more PYQ years, then other subjects. One NCERT book at a time.
+
 ## Phase 0 — Shell + design sandbox
 - New repo `Foundry`. Vite + React + TS, vite-plugin-pwa (prompt), Dexie v1 schema (all tables from DATA_MODEL.md, empty), base path build, update banner, Repair app, Export/Import.
 - `/design-system` route: color tokens (both themes), type scale, 3D button press, option select, FeedbackSheet, MachineNode in all 4 states, Meter, every spring with a replay button.
