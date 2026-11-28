@@ -1,0 +1,91 @@
+# DESIGN.md — FOUNDRY design system
+
+**Feel:** Brilliant's calm, clear cards, Duolingo's chunky tactile buttons and celebrations, and Factorio's sense of a living machine shown through state, not decoration. The look is industrial and warm: dark slate, molten amber for action, teal for "running", rust for "jammed".
+
+Every rule below is binding. If a screen needs something not listed, add it here first (in the same commit).
+
+## 1. Color tokens (semantic, both themes)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--surface-canvas` | `#F6F4EF` | `#121417` | App background |
+| `--surface-card` | `#FFFFFF` | `#1B1E23` | Cards, sheets |
+| `--surface-elevated` | `#FFFFFF` | `#242830` | Popovers, active card |
+| `--border` | `#E3DED3` | `#2E333B` | 1px structural borders |
+| `--text-primary` | `#1A1C1F` | `#F1EFEA` | Body, headings |
+| `--text-secondary` | `#5C6068` | `#A3A8B0` | Meta, captions |
+| `--accent` (molten) | `#E8590C` | `#FF7A2E` | Primary action, Match button |
+| `--accent-press` | `#B8460A` | `#C95A1C` | 3D button bottom edge |
+| `--running` (teal) | `#0C8A7B` | `#2CC4B0` | Built / healthy machine, correct |
+| `--running-press` | `#086B5F` | `#1E9284` | |
+| `--jammed` (rust) | `#C2410C` | `#F0743A` | Needs maintenance |
+| `--wrong` | `#D6336C` | `#F06595` | Incorrect answer |
+| `--building` | `#B08900` | `#F2C94C` | Under construction |
+| `--locked` | `#B9B4AA` | `#4A4F58` | Locked machine |
+| `--sci-red` | `#D9480F` | `#FF8A5B` | Red science (NCERT 6–10) |
+| `--sci-green` | `#2B8A3E` | `#69DB7C` | Green science (NCERT 11–12) |
+| `--sci-blue` | `#1864AB` | `#74C0FC` | Blue science (PYQ-proven) |
+| `--ai-chip-bg` | `#FFF4E0` | `#3A2E14` | "AI-written · verify" chip |
+
+Contrast: all text ≥ 4.5:1 on its surface in both themes; check with Playwright + axe. State is never shown by color alone: running = gear icon spinning, jammed = `AlertTriangle` + diagonal hatch, building = `Hammer` + dashed border, locked = `Lock`.
+
+## 2. Type
+- Display: **Bricolage Grotesque** 700 (headings, big numbers)
+- Body: **Atkinson Hyperlegible** 400/700 (built for readability; long PYQ stems)
+- Numbers: **JetBrains Mono** with `font-variant-numeric: tabular-nums` for score, timer, Rating, XP, countdown
+
+| Token | Size / line height | Use |
+|---|---|---|
+| `--t-hero` | 40/44 | Projected score, countdown |
+| `--t-h1` | 28/34 | Screen title |
+| `--t-h2` | 22/28 | Card title |
+| `--t-body` | 17/26 | PYQ stem, NCERT card |
+| `--t-option` | 16/22 | Answer options |
+| `--t-meta` | 13/18 | Source citations, year chips |
+
+## 3. Spacing (4px grid)
+`--s1 4` `--s2 8` `--s3 12` `--s4 16` `--s5 20` `--s6 24` `--s8 32` `--s12 48`.
+Card padding `--s5` on phone and `--s6` on desktop. Gap between options `--s3`. Screen gutter `--s4` on phone; content max-width `640px` centered on desktop (Brilliant-style single column), Factory map full width.
+
+## 4. Shape and depth
+- Radius: cards `16px`, buttons `14px`, chips `999px`, machine nodes `12px`.
+- Cards: `1px var(--border)` with **no shadow**. Elevated sheets get exactly one shadow: `0 8px 24px rgb(0 0 0 / .12)` light, `/ .4` dark.
+- **Tactile 3D buttons (Duolingo):** `border-bottom: 4px solid var(--accent-press)`. On press, `translateY(2px)` and the bottom border goes to `2px`. Height `52px`, minimum width `44px`.
+- Option buttons: `1px` border; on select, a `2px var(--accent)` border and `--surface-elevated` background. **Do not change size on select** (no layout shift).
+
+## 5. Motion (`motion/react`)
+```ts
+export const tactilePress  = { type: 'spring', stiffness: 500, damping: 30, mass: 0.6 }; // buttons, options, chips
+export const stageSlide    = { type: 'spring', stiffness: 300, damping: 32, mass: 1 };   // card → card, screen transitions
+export const feedbackSheet = { type: 'spring', stiffness: 400, damping: 36, mass: 0.9 }; // correct/incorrect sheet
+export const machineBuilt  = { type: 'spring', stiffness: 220, damping: 14, mass: 1 };   // the one big celebratory bounce
+export const scoreTick     = { duration: 0.6, ease: [0.22, 1, 0.36, 1] };                 // number count-up
+```
+- Celebrations are earned and rare: Machine built, research unlocked, sectional test passed, Rocket launched (the biggest), streak milestone. A correct answer gets a short teal pulse plus haptic (`navigator.vibrate(15)`), no confetti.
+- Running machines: their gear icon rotates slowly (8s per turn). Jammed ones stop.
+- `prefers-reduced-motion` or the Settings toggle → every spring becomes `{ duration: 0.15 }` opacity fades; gears stay still.
+
+## 6. Standard wrappers
+- `<Screen title back>`: canvas background, safe-area padding, max-width rule.
+- `<StageCard>`: the one card used for NCERT cards and PYQs. Header row: source chip (`--t-meta`) on the left, AI chip if any on the right. Body. Footer slot for the action.
+- `<FeedbackSheet>`: a fixed bottom sheet that **overlays** the screen; content underneath never moves. Shows the verdict, marks (`+2`, `−0.67`, `0` in mono), PYQ year chip, explanation, Continue.
+- `<Meter value max tone>`: XP, machine output, timer.
+- `<MachineNode status>`: 72×72 on phone, 88×88 on desktop. Icon + 2-line title + output bar.
+
+## 7. Mobile rules
+- Primary actions sit in the bottom 1/3 (thumb zone). The Match button is fixed at the bottom on Home.
+- Touch targets ≥ 44×44 px. Options are full-width.
+- The PYQ stem scrolls inside `<StageCard>` only if over 60% of the viewport height; options stay visible.
+- Factory map on phone: a vertical list of subjects with horizontal scroll of machines inside each, not a giant pan/zoom canvas. Desktop: a grid with `requires` **belts** drawn as 2px lines (SVG, text never inside SVG). Belts animate (dashes move) while the input is running and stop when it's jammed. Starved downstream machines drop to 50% opacity, plus a `Unplug` icon.
+
+## 8. Never List
+- No purple/indigo gradients; no gradients on surfaces at all
+- No emoji as icons (Lucide only)
+- No glassmorphism or blur backgrounds
+- No feedback banners that push content (overlay sheets only)
+- No text inside SVG that can overflow (use HTML labels)
+- No generic hero cards or stock illustrations
+- No reading screen over 90 words
+- No unsourced fact without the AI chip
+- No progress shown only by color
+- No modal that blocks the WIP rule being explained (the "Finish one first" sheet must list the 3 machines with buttons)
