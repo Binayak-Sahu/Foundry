@@ -1,50 +1,66 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { animate, motion, useMotionValue, useTransform, type TargetAndTransition } from 'motion/react';
-import { BookOpen, Play, RotateCcw, Zap } from 'lucide-react';
+import { BookOpen, CircleCheck, CircleX, Play, RotateCcw, Volume2, Zap } from 'lucide-react';
 import { Screen } from '../ui/Screen';
 import { Card, StageCard } from '../ui/Card';
 import { Button } from '../ui/Button';
+import { TONES, type Tone } from '../ui/tones';
 import { Option, type OptionState } from '../ui/Option';
 import { AiChip, Chip, SampleChip } from '../ui/Chip';
 import { Meter, type MeterTone } from '../ui/Meter';
 import { MachineNode, type NodeView } from '../ui/MachineNode';
 import { FeedbackSheet, type Verdict } from '../ui/FeedbackSheet';
 import { UpdateBannerView } from '../ui/UpdateBannerView';
-import { ReducedMotionToggle, ThemeSegment } from '../ui/Controls';
+import { ReducedMotionToggle, SoundToggle, ThemeSegment } from '../ui/Controls';
 import { reducedFade, springs, type SpringName } from '../ui/motion';
 import { useSettings } from '../app/settingsContext';
+import { SFX_PALETTE, sfx } from '../ui/sfx';
+import { ConfidencePicker } from '../features/match/ConfidencePicker';
+import type { Confidence } from '../db/types';
 
 // Everything on this page is SAMPLE text for the design sandbox, not study content.
 
 const COLORS: [string, string, string, string][] = [
-  ['--surface-canvas', '#F6F4EF', '#121417', 'App background'],
-  ['--surface-card', '#FFFFFF', '#1B1E23', 'Cards, sheets'],
-  ['--surface-elevated', '#FFFFFF', '#242830', 'Popovers, active card'],
-  ['--border', '#E3DED3', '#2E333B', '1px structural borders'],
-  ['--text-primary', '#1A1C1F', '#F1EFEA', 'Body, headings'],
-  ['--text-secondary', '#5C6068', '#A3A8B0', 'Meta, captions'],
-  ['--accent', '#E8590C', '#FF7A2E', 'Primary action, Match'],
-  ['--accent-press', '#B8460A', '#C95A1C', '3D button bottom edge'],
-  ['--running', '#0C8A7B', '#2CC4B0', 'Built / healthy, correct'],
-  ['--running-press', '#086B5F', '#1E9284', 'Running button edge'],
-  ['--jammed', '#C2410C', '#F0743A', 'Needs maintenance'],
-  ['--wrong', '#D6336C', '#F06595', 'Incorrect answer'],
-  ['--building', '#B08900', '#F2C94C', 'Under construction'],
-  ['--locked', '#B9B4AA', '#4A4F58', 'Locked machine'],
-  ['--sci-red', '#D9480F', '#FF8A5B', 'Red science (NCERT 6–10)'],
-  ['--sci-green', '#2B8A3E', '#69DB7C', 'Green science (NCERT 11–12)'],
-  ['--sci-blue', '#1864AB', '#74C0FC', 'Blue science (PYQ-proven)'],
-  ['--ai-chip-bg', '#FFF4E0', '#3A2E14', 'AI chip background'],
-  ['--on-color', '#121417', '#121417', 'Ink on accent / running fills'],
+  ['--surface-canvas', '--bg · #F7F7F5', '#0B0F19', 'App background'],
+  ['--surface-card', '--surface · #FFFFFF', '#121826', 'Cards, sheets'],
+  ['--surface-elevated', '--surface-2 · #FBFBF9', '#161D2D', 'Popovers, insets'],
+  ['--border', '--hairline', '9% / 14% alpha', '1px structural lines'],
+  ['--border-strong', '--hairline-strong', '16% / 26% alpha', 'Tile edges, strong lines'],
+  ['--text-primary', '--n-900 · #0F172A', '#F1F5F9', 'Body, headings'],
+  ['--text-secondary', '--n-500 · #536074', '#A7B2C5', 'Meta, captions'],
+  ['--accent', '--am-600 · #D97706', '#FBBF24', 'Start action (hazard)'],
+  ['--running', '--em-600 · #059669', '#34D399', 'Built / healthy, correct'],
+  ['--jammed', '--am-600 · #D97706', '#FBBF24', 'Needs maintenance'],
+  ['--wrong', '--rd-600 · #DC2626', '#F87171', 'Incorrect answer'],
+  ['--building', '--vi-600 · #7C3AED', '#A78BFA', 'Under construction'],
+  ['--locked', '--n-300 · #CBD5E1', '#344262', 'Locked machine'],
+  ['--sci-red', '--rd-600', '', 'Red science (NCERT 6–10)'],
+  ['--sci-green', '--em-600', '', 'Green science (NCERT 11–12)'],
+  ['--sci-blue', '--bl-600', '', 'Blue science (PYQ-proven)'],
+  ['--select', '#3B82F6', '#3B82F6', 'Selected tile ring'],
+  ['--ai-chip-bg', '#FFF4E0', '#3A2E14', 'AI chip background (own tint)'],
 ];
+const RAMPS: [string, string[]][] = [
+  ['Neutral', ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'].map((k) => `--n-${k}`)],
+  ['Emerald', ['50', '100', '200', '300', '600', '700', '800', '900'].map((k) => `--em-${k}`)],
+  ['Red', ['50', '100', '200', '300', '600', '700', '800', '900'].map((k) => `--rd-${k}`)],
+  ['Amber', ['50', '100', '300', '600', '700', '800'].map((k) => `--am-${k}`)],
+  ['Blue', ['50', '100', '300', '600', '700', '800', '900'].map((k) => `--bl-${k}`)],
+  ['Violet', ['50', '600'].map((k) => `--vi-${k}`)],
+];
+const TONE_USE: Record<Tone, string> = {
+  ink: 'Main action', hazard: 'Start (Match, Start shift)', safe: 'Continue after correct', tech: 'Info / tech',
+  crit: 'Destructive', violet: 'Research', ghost: 'Secondary',
+};
 
 const TYPE: [string, string, string][] = [
-  ['t-hero', '40/44 · Bricolage 700', '112.67'],
-  ['t-h1', '28/34 · Bricolage 700', 'Screen title'],
-  ['t-h2', '22/28 · Bricolage 700', 'Card title'],
-  ['t-body', '17/26 · Atkinson 400', 'Body text for question stems and lesson cards. Sample copy only.'],
-  ['t-option', '16/22 · Atkinson 400', 'Answer option text'],
-  ['t-meta', '13/18 · Atkinson 400', 'Source citation · year chip'],
+  ['t-hero', '40/44 · Jakarta 700', '112.67'],
+  ['t-h1', '28/34 · Jakarta 700', 'Screen title'],
+  ['t-h2', '24/30 (30/36 ≥ 640px) · Jakarta 700', 'Card title'],
+  ['flow-q', '19/1.4 · Jakarta 650', 'Question stem. Sample copy only, not study content.'],
+  ['flow-body', '17/1.55 · Jakarta 400', 'Body text for statements and lesson cards. Sample copy only.'],
+  ['t-option', '16/22 · Jakarta 400', 'Answer option text'],
+  ['t-meta', '13/18 · Jakarta 400', 'Source citation · year chip'],
 ];
 const SPACE = [['--s1', 4], ['--s2', 8], ['--s3', 12], ['--s4', 16], ['--s5', 20], ['--s6', 24], ['--s8', 32], ['--s12', 48]] as const;
 
@@ -76,7 +92,7 @@ function SpringDemo({ name }: { name: SpringName }) {
           <code className="num">{name}</code>
           <span className="t-meta num ds-spring-spec">{JSON.stringify(spec).replace(/"/g, '').replace(/,/g, ', ')}</span>
         </div>
-        <button type="button" className="ds-replay" onClick={() => setRun((r) => r + 1)} aria-label={`Replay ${name}`}>
+        <button type="button" className="ds-replay tile-3d" onClick={() => setRun((r) => r + 1)} aria-label={`Replay ${name}`}>
           <RotateCcw size={18} aria-hidden="true" /> Replay
         </button>
       </div>
@@ -117,6 +133,7 @@ export function DesignSystem() {
   const [banner, setBanner] = useState(true);
   const [nodeKey, setNodeKey] = useState(0);
   const { reduced } = useSettings();
+  const [conf, setConf] = useState<Confidence | null>('fifty');
 
   const optionStates: OptionState[] = [0, 1, 2, 3].map((i) => (i === selected ? 'selected' : 'idle'));
   const nodes: { status: NodeView; title: string; output: number; starved?: boolean; note: string }[] = [
@@ -135,16 +152,17 @@ export function DesignSystem() {
         <Card className="stack ds-controls">
           <ThemeSegment />
           <ReducedMotionToggle />
+          <SoundToggle />
         </Card>
 
-        <Section id="ds-colors" title="Colour tokens" note="Swatch shows the current theme. Both hex values listed: light / dark.">
+        <Section id="ds-colors" title="Colour tokens" note="STRATA base (DESIGN.md §0). Swatch shows the current theme; the FOUNDRY token, the STRATA value it maps to, and the dark value.">
           <ul className="ds-swatches">
             {COLORS.map(([name, light, dark, use]) => (
               <li key={name} className="ds-swatch">
                 <span className="ds-chip" style={{ background: `var(${name})` }} aria-hidden="true" />
                 <span className="ds-swatch-text">
                   <code className="num ds-token">{name}</code>
-                  <span className="t-meta num">{light} / {dark}</span>
+                  <span className="t-meta num">{light}{dark ? ` / ${dark}` : ''}</span>
                   <span className="t-meta">{use}</span>
                 </span>
               </li>
@@ -152,7 +170,25 @@ export function DesignSystem() {
           </ul>
         </Section>
 
-        <Section id="ds-type" title="Type">
+        <Section id="ds-ramps" title="STRATA ramps" note="Copied exactly from STRATA. Light is Crisp Daylight, dark is Underground Shift Mode.">
+          <div className="stack">
+            {RAMPS.map(([name, vars]) => (
+              <div key={name} className="stack">
+                <span className="t-meta">{name}</span>
+                <ul className="ds-ramp">
+                  {vars.map((v) => (
+                    <li key={v}>
+                      <span className="ds-ramp-chip" style={{ background: `var(${v})` }} aria-hidden="true" />
+                      <code className="t-meta num">{v.replace('--', '')}</code>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="ds-type" title="Type" note="Plus Jakarta Sans Variable for UI and body; JetBrains Mono Variable with tabular numbers. Both bundled for offline.">
           <div className="stack">
             {TYPE.map(([cls, spec, sample]) => (
               <div key={cls} className="ds-type-row">
@@ -161,13 +197,13 @@ export function DesignSystem() {
               </div>
             ))}
             <div className="ds-type-row">
-              <span className="t-meta num">num · JetBrains Mono, tabular-nums</span>
+              <span className="t-meta num">num · JetBrains Mono Variable, tabular-nums</span>
               <span className="num t-h2">+2 · −0.67 · 0 · 01:42 · 1024</span>
             </div>
           </div>
         </Section>
 
-        <Section id="ds-space" title="Spacing and shape" note="4px grid. Radius: card 16, button 14, chip 999, node 12.">
+        <Section id="ds-space" title="Spacing and shape" note="4px grid. Radius: card 20, button 15, tile 16, node 12, chip 999. Cards carry the layered STRATA card shadow.">
           <div className="stack">
             {SPACE.map(([t, px]) => (
               <div key={t} className="ds-space-row">
@@ -176,31 +212,41 @@ export function DesignSystem() {
               </div>
             ))}
             <div className="row">
+              <span className="ds-radius" style={{ borderRadius: 20 }}>20</span>
+              <span className="ds-radius" style={{ borderRadius: 15 }}>15</span>
               <span className="ds-radius" style={{ borderRadius: 16 }}>16</span>
-              <span className="ds-radius" style={{ borderRadius: 14 }}>14</span>
               <span className="ds-radius" style={{ borderRadius: 12 }}>12</span>
               <span className="ds-radius" style={{ borderRadius: 999 }}>999</span>
-              <span className="ds-radius ds-elevated">shadow</span>
+              <span className="ds-radius ds-elevated">pop</span>
+              <span className="ds-radius card">card</span>
             </div>
           </div>
         </Section>
 
-        <Section id="ds-buttons" title="Buttons" note="Tactile 3D: 4px bottom edge; on press the face sinks 2px and the edge drops to 2px. Height 52, no layout shift.">
+        <Section id="ds-buttons" title="Buttons" note="STRATA .btn-3d: 52px face, 4px lip, 15px bold, sentence case. On press the face sinks 4px into its lip; the wrapper reserves the lip, so nothing moves.">
           <div className="stack">
-            <Button tone="accent" block icon={<Zap size={20} aria-hidden="true" />}>Match</Button>
-            <Button tone="running" block>Continue</Button>
-            <div className="ds-btn-grid">
-              <Button tone="neutral" block icon={<BookOpen size={20} aria-hidden="true" />}>Secondary</Button>
-              <Button tone="accent" block disabled>Disabled</Button>
+            <Button tone="hazard" block icon={<Zap size={20} aria-hidden="true" />}>Match</Button>
+            <Button tone="ink" block>Submit</Button>
+            <div className="ds-tone-grid">
+              {TONES.map((t) => (
+                <div key={t} className="stack ds-tone-cell">
+                  <Button tone={t} block icon={t === 'ghost' ? <BookOpen size={20} aria-hidden="true" /> : undefined}>{t}</Button>
+                  <span className="t-meta">{TONE_USE[t]}</span>
+                </div>
+              ))}
+              <div className="stack ds-tone-cell">
+                <Button tone="ink" block disabled>Disabled</Button>
+                <span className="t-meta">Any tone, disabled</span>
+              </div>
             </div>
             <div className="row">
-              <Button tone="accent" aria-label="Play" icon={<Play size={20} aria-hidden="true" />} />
-              <span className="t-meta">Icon-only, 44px minimum width</span>
+              <Button tone="ink" aria-label="Play" icon={<Play size={20} aria-hidden="true" />} />
+              <span className="t-meta">Icon-only, 52px minimum width</span>
             </div>
           </div>
         </Section>
 
-        <Section id="ds-options" title="Options" note="Tap to select. Selection adds an inset ring; the box never changes size.">
+        <Section id="ds-options" title="Tiles" note="STRATA .tile-3d (3px lip). Tap to select: blue ring, the box never changes size.">
           <div className="ds-options">
             {['Sample option one', 'Sample option two', 'Sample option three, which is a longer line of text that wraps onto two lines on a phone', 'Sample option four'].map((txt, i) => (
               <Option key={i} letter={'abcd'[i]!} text={txt} state={optionStates[i]} onSelect={() => setSelected(i === selected ? null : i)} />
@@ -212,6 +258,8 @@ export function DesignSystem() {
             <Option letter="b" text="Your answer, incorrect" state="wrong" disabled />
             <Option letter="c" text="Other option" disabled />
           </div>
+          <p className="t-meta">Segmented pick (confidence tag, theme):</p>
+          <ConfidencePicker value={conf} onChange={setConf} />
         </Section>
 
         <Section id="ds-chips" title="Chips">
@@ -223,11 +271,37 @@ export function DesignSystem() {
           </div>
         </Section>
 
+        <Section id="ds-verdict" title="Verdict strips" note="Tints used by the bottom bar after an answer: verdict-ok (emerald) and verdict-no (amber). Icon and words always say the verdict too.">
+          <div className="stack">
+            <div className="ds-verdict verdict-ok">
+              <CircleCheck className="sheet-icon" size={28} strokeWidth={2.5} aria-hidden="true" style={{ color: 'var(--em-600)' }} />
+              <div className="ds-sound-text"><strong>Right</strong><span className="t-meta">verdict-ok · emerald 12% (22% dark)</span></div>
+              <span className="num sheet-marks">+2</span>
+            </div>
+            <div className="ds-verdict verdict-no">
+              <CircleX className="sheet-icon" size={28} strokeWidth={2.5} aria-hidden="true" style={{ color: 'var(--rd-600)' }} />
+              <div className="ds-sound-text"><strong>Not quite</strong><span className="t-meta">verdict-no · amber 13% (22% dark)</span></div>
+              <span className="num sheet-marks">−0.67</span>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="ds-sound" title="Sound" note="STRATA Web Audio palette, no files. Taps play on every button; correct and wrong play on the answer verdict. Sounds off in Settings mutes all of it, vibration too.">
+          <div className="ds-sound-grid">
+            {SFX_PALETTE.map(({ key, label, note }) => (
+              <button key={key} type="button" className="tile-3d ds-sound" data-silent="true" onClick={() => sfx[key]()}>
+                <Volume2 size={22} aria-hidden="true" />
+                <span className="ds-sound-text"><strong>{label}</strong><span className="t-meta">{key} · {note}</span></span>
+              </button>
+            ))}
+          </div>
+        </Section>
+
         <Section id="ds-stage" title="StageCard">
           <StageCard
             source={<>Sample source · p. <span className="num">00</span></>}
             ai
-            footer={<Button tone="accent" block>Check</Button>}
+            footer={<Button tone="ink" block>Check</Button>}
           >
             Sample card body. Real cards are at most 90 words and always cite their page. This one is placeholder text for the sandbox.
           </StageCard>
@@ -260,24 +334,24 @@ export function DesignSystem() {
             >
               <MachineNode status="built" title="Machine built" output={1} />
             </motion.div>
-            <button type="button" className="ds-replay" onClick={() => setNodeKey((k) => k + 1)}>
+            <button type="button" className="ds-replay tile-3d" onClick={() => setNodeKey((k) => k + 1)}>
               <RotateCcw size={18} aria-hidden="true" /> Replay machineBuilt
             </button>
           </div>
         </Section>
 
-        <Section id="ds-sheet" title="FeedbackSheet" note="Overlays the screen from the bottom; nothing underneath moves.">
+        <Section id="ds-sheet" title="FeedbackSheet" note="A verdict strip in a bottom bar. Overlays the screen; nothing underneath moves. Plays the correct / wrong sound.">
           <div className="ds-btn-grid ds-btn-grid-3">
-            <Button tone="running" block onClick={() => setSheet('correct')}>Correct</Button>
-            <Button tone="accent" block onClick={() => setSheet('wrong')}>Incorrect</Button>
-            <Button tone="neutral" block onClick={() => setSheet('skipped')}>Skipped</Button>
+            <Button tone="safe" block onClick={() => setSheet('correct')}>Correct</Button>
+            <Button tone="ink" block onClick={() => setSheet('wrong')}>Incorrect</Button>
+            <Button tone="ghost" block onClick={() => setSheet('skipped')}>Skipped</Button>
           </div>
         </Section>
 
         <Section id="ds-banner" title="Update banner" note="In the app it floats over the bottom of the screen when a new version is ready.">
           <div className="ds-banner-slot">
             <UpdateBannerView inline open={banner} onReload={() => setBanner(false)} onDismiss={() => setBanner(false)} />
-            {!banner && <button type="button" className="ds-replay" onClick={() => setBanner(true)}><RotateCcw size={18} aria-hidden="true" /> Show banner</button>}
+            {!banner && <button type="button" className="ds-replay tile-3d" onClick={() => setBanner(true)}><RotateCcw size={18} aria-hidden="true" /> Show banner</button>}
           </div>
         </Section>
 

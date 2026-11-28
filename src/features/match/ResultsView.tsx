@@ -87,8 +87,8 @@ export function ResultsView({ answers, ratingStart, ratingEnd, xp, onAgain, onHo
         </Card>
       </div>
       <ActionBar>
-        <Button tone="neutral" wrapClassName="btn-narrow" icon={<House size={20} aria-hidden="true" />} onClick={onHome}>Home</Button>
-        <Button tone="accent" icon={<RotateCcw size={20} aria-hidden="true" />} onClick={onAgain}>Play again</Button>
+        <Button tone="ghost" wrapClassName="btn-narrow" icon={<House size={20} aria-hidden="true" />} onClick={onHome}>Home</Button>
+        <Button tone="ink" icon={<RotateCcw size={20} aria-hidden="true" />} onClick={onAgain}>Play again</Button>
       </ActionBar>
     </Screen>
   );

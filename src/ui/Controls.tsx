@@ -14,7 +14,7 @@ export function ThemeSegment() {
     <div className="segment" role="radiogroup" aria-label="Theme">
       {THEMES.map(({ id, label, Icon }) => (
         <button key={id} type="button" role="radio" aria-checked={settings.theme === id}
-          className={`segment-btn${settings.theme === id ? ' is-on' : ''}`} onClick={() => void update({ theme: id })}>
+          className="segment-btn tile-3d" data-on={settings.theme === id} onClick={() => void update({ theme: id })}>
           <Icon size={18} aria-hidden="true" />
           {label}
         </button>
@@ -30,6 +30,17 @@ export function ReducedMotionToggle() {
       <span>Reduce motion</span>
       <input type="checkbox" role="switch" className="switch" checked={settings.reducedMotion}
         onChange={(e) => void update({ reducedMotion: e.target.checked })} />
+    </label>
+  );
+}
+
+export function SoundToggle() {
+  const { soundOn, setSoundOn } = useSettings();
+  return (
+    <label className="switch-row">
+      <span>Sounds</span>
+      <input type="checkbox" role="switch" className="switch" checked={soundOn}
+        onChange={(e) => void setSoundOn(e.target.checked)} />
     </label>
   );
 }

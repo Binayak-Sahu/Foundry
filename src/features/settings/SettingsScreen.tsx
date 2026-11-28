@@ -6,7 +6,7 @@ import { Button } from '../../ui/Button';
 import { useSettings } from '../../app/settingsContext';
 import { downloadBackup, exportBackup, importBackup } from '../../db/backup';
 import { repairApp } from '../../app/repair';
-import { ThemeSegment, ReducedMotionToggle } from '../../ui/Controls';
+import { ThemeSegment, ReducedMotionToggle, SoundToggle } from '../../ui/Controls';
 
 export function SettingsScreen() {
   const { reload } = useSettings();
@@ -47,22 +47,23 @@ export function SettingsScreen() {
     <Screen title="Settings" back="/">
       <div className="stack">
         <Card className="stack">
-          <h2 className="t-h2">Appearance</h2>
+          <h2 className="t-h2">Look and sound</h2>
           <ThemeSegment />
           <ReducedMotionToggle />
+          <SoundToggle />
         </Card>
         <Card className="stack">
           <h2 className="t-h2">Backup</h2>
           <p className="secondary">Your progress lives only on this device. Export a backup file now and then.</p>
-          <Button tone="accent" block icon={<Download size={20} aria-hidden="true" />} onClick={() => void onExport()}>Export backup</Button>
-          <Button tone="neutral" block icon={<Upload size={20} aria-hidden="true" />} onClick={() => fileRef.current?.click()}>Import backup</Button>
+          <Button tone="ink" block icon={<Download size={20} aria-hidden="true" />} onClick={() => void onExport()}>Export backup</Button>
+          <Button tone="ghost" block icon={<Upload size={20} aria-hidden="true" />} onClick={() => fileRef.current?.click()}>Import backup</Button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden data-testid="import-file"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); }} />
         </Card>
         <Card className="stack">
           <h2 className="t-h2">Repair app</h2>
           <p className="secondary">If the app looks stuck or out of date: clears the offline cache and service worker, then reloads. Your progress is not touched.</p>
-          <Button tone="neutral" block icon={<Wrench size={20} aria-hidden="true" />} onClick={() => void onRepair()}>Repair app</Button>
+          <Button tone="ghost" block icon={<Wrench size={20} aria-hidden="true" />} onClick={() => void onRepair()}>Repair app</Button>
         </Card>
         <p className="status-line t-meta" role="status" aria-live="polite">{status}</p>
       </div>

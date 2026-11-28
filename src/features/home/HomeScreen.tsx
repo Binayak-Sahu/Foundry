@@ -77,7 +77,7 @@ export function HomeScreen() {
       </div>
 
       <ActionBar>
-        <Button tone="accent" icon={<Zap size={22} aria-hidden="true" />} onClick={() => navigate('/match')}>Match</Button>
+        <Button tone="hazard" icon={<Zap size={22} aria-hidden="true" />} onClick={() => navigate('/match')}>Match</Button>
       </ActionBar>
     </Screen>
   );

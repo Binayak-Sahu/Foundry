@@ -1,23 +1,18 @@
-import { motion } from 'motion/react';
 import { Check, X } from 'lucide-react';
-import { useSettings } from '../app/settingsContext';
-import { reducedFade, tactilePress } from './motion';
 
 export type OptionState = 'idle' | 'selected' | 'correct' | 'wrong';
 type Props = { letter: string; text: string; state?: OptionState; disabled?: boolean; onSelect?: () => void };
 
-/** Answer option. Selection never changes its size: border stays 1px, the 2nd px is an inset ring. */
+/** Answer option: a STRATA .tile-3d. Selection never changes its size: border stays 1px, the ring is inset. */
 export function Option({ letter, text, state = 'idle', disabled, onSelect }: Props) {
-  const { reduced } = useSettings();
   return (
-    <motion.button
+    <button
       type="button"
-      className={`option option-${state}`}
+      className={`option tile-3d option-${state}`}
+      data-on={state === 'selected'}
       aria-pressed={state === 'selected'}
       disabled={disabled}
       onClick={onSelect}
-      whileTap={disabled ? undefined : reduced ? { opacity: 0.8 } : { scale: 0.98 }}
-      transition={reduced ? reducedFade : tactilePress}
     >
       <span className="option-letter num" aria-hidden="true">{letter}</span>
       <span className="option-text t-option">{text}</span>
@@ -26,6 +21,6 @@ export function Option({ letter, text, state = 'idle', disabled, onSelect }: Pro
         {state === 'wrong' && <X size={20} strokeWidth={2.5} />}
       </span>
       {(state === 'correct' || state === 'wrong') && <span className="sr-only">{state === 'correct' ? 'Correct answer' : 'Your answer, incorrect'}</span>}
-    </motion.button>
+    </button>
   );
 }

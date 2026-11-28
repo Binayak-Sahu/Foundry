@@ -37,9 +37,9 @@ export function QuestionView({ q, chosen, revealed, onChoose }: Props) {
       <StageCard source={source} badge={sample ? <SampleChip /> : undefined}>
         <div className="q-scroll-wrap">
         <div className="q-scroll" ref={scroller} tabIndex={0} aria-label="Question">
-          <p className="q-stem">{q.stem}</p>
+          <p className="q-stem flow-q">{q.stem}</p>
           {q.statements.length > 0 && (
-            <ol className="q-statements">
+            <ol className="q-statements flow-body">
               {q.statements.map((s, i) => <li key={i}>{s}</li>)}
             </ol>
           )}
