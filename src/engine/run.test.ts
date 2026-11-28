@@ -128,35 +128,40 @@ describe('card states across IST days', () => {
   });
 });
 
-describe('Run composition', () => {
-  it('fresh start: 8 Ore from the active topic + 2 scored PYQs, interleaved', () => {
+describe('Run composition (teach-first, 28 Nov)', () => {
+  it('fresh start: only Ore from the first topic, in chapter order; no PYQs before a topic is built', () => {
     const plan = composeRun(input());
     expect(plan.items).toHaveLength(RUN_SIZE);
-    expect(plan.items.filter((i) => i.kind === 'ore')).toHaveLength(8);
-    expect(plan.items.filter((i) => i.kind === 'pyq')).toHaveLength(2);
+    expect(plan.items.every((i) => i.kind === 'ore')).toBe(true);
     expect(plan.overtime).toBe(false);
-    // PYQs are not bunched at the end.
-    expect(ids(plan.items).slice(-2)).not.toEqual(['pyq', 'pyq']);
-    for (const it of plan.items) if (it.kind === 'pyq') expect(isScorable(it.q)).toBe(true);
-    for (const it of plan.items) if (it.kind === 'ore') expect(it.card.topicId).toBe(TOPICS[0]!.id);
-    // Ore keeps card order.
-    expect(plan.items.filter((i): i is CardItem => i.kind === 'ore').map((i) => i.card.id)).toEqual(CARDS.slice(0, 8).map((c) => c.id));
+    expect(plan.items.filter((i): i is CardItem => i.kind === 'ore').map((i) => i.card.id)).toEqual(CARDS.slice(0, 10).map((c) => c.id));
   });
 
-  it('due Maintenance comes first (max 5), then Ore, then PYQs', () => {
+  it('PYQs appear only for built topics, at most 2, never padding a short Run', () => {
+    const built = new Set(['polity.constituent-assembly']);
+    const plan = composeRun(input({ builtTopicIds: built }));
+    const pyqs = plan.items.filter((i) => i.kind === 'pyq');
+    expect(pyqs.length).toBeLessThanOrEqual(2);
+    for (const it of pyqs) if (it.kind === 'pyq') expect(it.q.topicIds.some((t) => built.has(t))).toBe(true);
+    // Nothing built and nothing to learn: an empty Run, not a wall of cold PYQs.
+    expect(composeRun(input({ activeTopicIds: [] })).items).toHaveLength(0);
+  });
+
+  it('due Maintenance comes first (max 5), then Ore', () => {
     const states = new Map<string, CardState>();
     for (const c of CARDS.slice(0, 7)) states.set(c.id, { ...answerCard(undefined, c, { correct: true, confidence: 'sure', now: T0 - DAY }), due: T0 - 1000 });
     const plan = composeRun(input({ states }));
     const kinds = ids(plan.items);
     expect(kinds.filter((k) => k === 'maintenance')).toHaveLength(5);
-    expect(kinds.filter((k) => k === 'ore')).toHaveLength(3);
-    expect(kinds.filter((k) => k === 'pyq')).toHaveLength(2);
+    expect(kinds.filter((k) => k === 'ore')).toHaveLength(3); // topic 1 has 10 cards, 7 seen
     expect(kinds.indexOf('ore')).toBeGreaterThan(kinds.lastIndexOf('maintenance'));
   });
 
-  it('Ore interleaves across up to 3 active topics', () => {
-    const ore = availableOre(CARDS, new Map(), TOPICS.slice(0, 3).map((t) => t.id));
-    expect(ore.slice(0, 3).map((c) => c.topicId)).toEqual(TOPICS.slice(0, 3).map((t) => t.id));
+  it('Ore is taught topic by topic, not interleaved', () => {
+    const ore = availableOre(CARDS, new Map(), TOPICS.slice(0, 2).map((t) => t.id));
+    const first = CARDS.filter((c) => c.topicId === TOPICS[0]!.id).length;
+    expect(ore.slice(0, first).every((c) => c.topicId === TOPICS[0]!.id)).toBe(true);
+    expect(ore[first]!.topicId).toBe(TOPICS[1]!.id);
   });
 
   it('cap: Ore is trimmed to what is left of the daily cap, then Overtime', () => {
@@ -167,11 +172,9 @@ describe('Run composition', () => {
     expect(over.overtime).toBe(true);
     expect(over.oreBlocked).toBe('cap');
     expect(over.items.filter((i) => i.kind === 'ore')).toHaveLength(0);
-    expect(over.items).toHaveLength(RUN_SIZE); // PYQ-only when nothing is due
-    expect(over.items.every((i) => i.kind === 'pyq')).toBe(true);
   });
 
-  it('Overtime with seen cards: due first, review-ahead (max 3, not reviewed today), PYQs fill', () => {
+  it('Overtime with seen cards: due first, then review-ahead (max 3, not reviewed today)', () => {
     const states = new Map<string, CardState>();
     CARDS.slice(0, 10).forEach((c, i) => {
       const s = answerCard(undefined, c, { correct: true, confidence: 'sure', now: T0 - 2 * DAY });
@@ -181,8 +184,7 @@ describe('Run composition', () => {
     const kinds = ids(plan.items);
     expect(kinds.filter((k) => k === 'maintenance')).toHaveLength(2);
     expect(kinds.filter((k) => k === 'ahead')).toHaveLength(3);
-    expect(kinds.filter((k) => k === 'pyq')).toHaveLength(5);
-    // Reviewed today → never review-ahead.
+    expect(kinds.filter((k) => k === 'pyq')).toHaveLength(0); // nothing built yet
     for (const s of states.values()) s.lastReview = T0 - 60_000;
     expect(ids(composeRun(input({ states, newToday: 50 })).items).filter((k) => k === 'ahead')).toHaveLength(0);
   });
@@ -192,20 +194,17 @@ describe('Run composition', () => {
     expect(composeRun(input({ cap: 100, newToday: 50 })).overtime).toBe(false);
   });
 
-  it('no active topic with ore: says why, still a full Run of PYQs', () => {
-    const plan = composeRun(input({ activeTopicIds: [] }));
-    expect(plan.oreBlocked).toBe('none');
-    expect(plan.items).toHaveLength(RUN_SIZE);
+  it('no active topic with ore: says why', () => {
+    expect(composeRun(input({ activeTopicIds: [] })).oreBlocked).toBe('none');
   });
 
-  it('PYQs: unseen first, built topics preferred, never missing-key', () => {
+  it('pickPyqs: only built topics, unseen first, never missing-key', () => {
     const built = new Set(['polity.constituent-assembly']);
     const picked = pickPyqs(PYQS, new Map(), built, 2, seeded());
-    expect(picked[0]!.qNo).toBe(80);
-    const seenAll = new Map(PYQS.map((q, i) => [q.id, 1000 + i]));
-    seenAll.delete('pyq-2026-gs1-q050');
-    expect(pickPyqs(PYQS, seenAll, new Set(), 1, seeded())[0]!.id).toBe('pyq-2026-gs1-q050');
-    expect(pickPyqs(PYQS, new Map(), new Set(), 200, seeded()).some((q) => q.qNo === 89)).toBe(false);
+    expect(picked.map((q) => q.qNo)).toEqual([80]);
+    expect(pickPyqs(PYQS, new Map(), new Set(), 5, seeded())).toEqual([]);
+    const all = new Set(PYQS.flatMap((q) => q.topicIds));
+    expect(pickPyqs(PYQS, new Map(), all, 200, seeded()).some((q) => q.qNo === 89)).toBe(false);
   });
 
   it('newCardsOn counts by IST introduction date', () => {
@@ -232,8 +231,9 @@ describe('in-run relearning', () => {
     expect(withRetry(after, retryAt, false)).toHaveLength(after.length);
     // Right answers and PYQs never add items.
     expect(withRetry(plan.items, first, true)).toBe(plan.items);
-    const pyqAt = plan.items.findIndex((i) => i.kind === 'pyq');
-    expect(withRetry(plan.items, pyqAt, false)).toBe(plan.items);
+    const withPyq = composeRun(input({ builtTopicIds: new Set(['polity.constituent-assembly']) }));
+    const pyqAt = withPyq.items.findIndex((i) => i.kind === 'pyq');
+    expect(withRetry(withPyq.items, pyqAt, false)).toBe(withPyq.items);
   });
   it('near the end the retry goes last', () => {
     const plan = composeRun(input());
@@ -272,6 +272,14 @@ describe('WIP and machines', () => {
     for (const c of ch) machines.set(c.machine.topicId, c.machine);
     // Cards decay later: a built machine stays built.
     expect(reconcileMachines(TOPICS, CARDS, new Map(), machines, T0 + 30 * DAY).filter((c) => c.machine.topicId === TOPICS[0]!.id)).toEqual([]);
+  });
+  it('the next topic unlocks as soon as the previous one is fully taught (same day)', () => {
+    const machines = new Map(reconcileMachines(TOPICS, CARDS, new Map(), new Map(), T0).map((c) => [c.machine.topicId, c.machine]));
+    const states = new Map<string, CardState>();
+    for (const c of CARDS.filter((x) => x.topicId === TOPICS[0]!.id)) states.set(c.id, answerCard(undefined, c, { correct: true, confidence: 'sure', now: T0 }));
+    const ch = reconcileMachines(TOPICS, CARDS, states, machines, T0);
+    expect(byId(ch)[TOPICS[1]!.id]).toBe('building');
+    expect(ch.find((c) => c.machine.topicId === TOPICS[0]!.id)).toBeUndefined(); // still building, not built yet
   });
   it('never more than 3 building, and only when requires are built', () => {
     const flat = Array.from({ length: 5 }, (_, i): Topic => ({ ...TOPICS[0]!, id: `t${i}`, requires: [] }));

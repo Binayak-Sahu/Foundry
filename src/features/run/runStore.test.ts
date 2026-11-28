@@ -32,21 +32,22 @@ async function play(db: FoundryDB, now: number, wrong: (c: CardItem) => boolean 
 }
 
 describe('a shift across IST days', () => {
-  it('day 1 assembles topic 1; day 2 reviews make it running → built → topic 2 starts', async () => {
+  it('day 1 teaches topic 1 and opens topic 2 the same day; later days build topic 1', async () => {
     const db = fresh();
     const s0 = await shiftStatus(db, content, D1);
     expect(s0.active.map((a) => a.topicId)).toEqual(['polity.constitution-functions']);
     expect(s0).toMatchObject({ newToday: 0, cap: 50, dueNow: 0, builtCount: 0 });
 
     const r1 = await play(db, D1);
-    expect(r1.plan.items.filter((i) => i.kind === 'ore')).toHaveLength(8);
-    // Second Run the same morning: 2 remaining Ore of topic 1; the 8 seen are in learning steps.
-    const r2 = await play(db, D1 + 3600_000);
-    expect(r2.plan.items.filter((i) => i.kind === 'ore')).toHaveLength(2);
+    // Teach-first: the first Run is all 10 cards of topic 1, in order, and no cold PYQs.
+    expect(r1.plan.items.filter((i) => i.kind === 'ore')).toHaveLength(10);
+    expect(r1.plan.items.some((i) => i.kind === 'pyq')).toBe(false);
     const states = await db.cardStates.toArray();
     expect(states).toHaveLength(10);
     expect(states.every((s) => s.status === 'assembled')).toBe(true);
-    expect((await shiftStatus(db, content, D1 + 3600_000)).newToday).toBe(10);
+    // Topic 1 fully taught → topic 2 opens the same day.
+    const r2 = await play(db, D1 + 3600_000);
+    expect(r2.plan.items.some((i) => i.kind === 'ore' && i.card.topicId === 'polity.constitution-authority')).toBe(true);
     expect(r1.built.concat(r2.built)).toEqual([]);
 
     // Later IST days: keep playing Runs while cards are due. A card turns running only after a right answer on a 2nd day,
@@ -55,17 +56,16 @@ describe('a shift across IST days', () => {
     let day = D1;
     for (let d = 1; d <= 10 && !built.length; d++) {
       day = D1 + d * DAY;
-      const s = await shiftStatus(db, content, day);
-      expect(s.newToday).toBe(0);
+      await shiftStatus(db, content, day);
       for (let k = 0; k < 6; k++) {
         const r = await play(db, day + k * 3600_000);
         built.push(...r.built);
         if (!r.plan.items.some((x) => x.kind === 'maintenance' || x.kind === 'ore')) break;
       }
     }
-    expect(built).toEqual(['polity.constitution-functions']);
+    expect(built[0]).toBe('polity.constitution-functions');
     expect((await db.machines.get('polity.constitution-functions'))?.status).toBe('built');
-    expect((await db.machines.get('polity.constitution-authority'))?.status).toBe('building');
+    expect((await db.machines.get('polity.constitution-authority'))?.status).not.toBe('locked');
     const after = await db.cardStates.toArray();
     expect(after.filter((s) => s.topicId === 'polity.constitution-functions' && s.status !== 'assembled').length).toBeGreaterThanOrEqual(8);
     for (const s of after) if (s.status === 'running') expect(new Set(s.correctDays).size).toBeGreaterThanOrEqual(2);

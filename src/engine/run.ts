@@ -1,4 +1,4 @@
-// The Run (PRD "v2 core loop"): 10 interleaved items. Pure; randomness is injected.
+// The Run (PRD "v2 core loop", teach-first since 28 Nov): up to 10 items. Pure; randomness is injected.
 import type { CardState } from '../db/types';
 import { isScorable, type NcertCard, type Pyq, type Topic } from './content';
 import { istDate } from './time';
@@ -63,23 +63,20 @@ export function reshuffle(prev: number[], rng: () => number): number[] {
   return [...prev.slice(1), prev[0]!]; // rotate: always different for n ≥ 2
 }
 
-/** Ore: never-shown cards from active topics, interleaved across those topics in card order. */
+/** Ore: never-shown cards, taught in chapter order: the first active topic's cards first, then the next topic's. */
 export function availableOre(cards: NcertCard[], states: Map<string, CardState>, activeTopicIds: string[]): NcertCard[] {
-  const queues = activeTopicIds.map((t) => cards.filter((c) => c.topicId === t && !c.retired && !states.has(c.id)));
-  const out: NcertCard[] = [];
-  for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (q[i]) out.push(q[i]!);
-  return out;
+  return activeTopicIds.flatMap((t) => cards.filter((c) => c.topicId === t && !c.retired && !states.has(c.id)));
 }
 
-/** Scored PYQs: unseen first, then topics already built, then least recently seen. */
+/**
+ * Scored PYQs, but only on topics already built: a past-paper question is a "boss" for something you have
+ * learned, never a cold quiz (28 Nov fix). Unseen first, then least recently seen.
+ */
 export function pickPyqs(pyqs: Pyq[], lastSeen: Map<string, number>, builtTopicIds: Set<string>, n: number, rng: () => number): Pyq[] {
-  const keyed = pyqs.filter(isScorable).map((q) => ({
-    q,
-    seen: lastSeen.get(q.id) ?? -1,
-    built: q.topicIds.some((t) => builtTopicIds.has(t)) ? 0 : 1,
-    tie: rng(),
-  }));
-  keyed.sort((a, b) => (a.seen < 0 ? 0 : 1) - (b.seen < 0 ? 0 : 1) || a.built - b.built || a.seen - b.seen || a.tie - b.tie);
+  const keyed = pyqs
+    .filter((q) => isScorable(q) && q.topicIds.some((t) => builtTopicIds.has(t)))
+    .map((q) => ({ q, seen: lastSeen.get(q.id) ?? -1, tie: rng() }));
+  keyed.sort((a, b) => (a.seen < 0 ? 0 : 1) - (b.seen < 0 ? 0 : 1) || a.seen - b.seen || a.tie - b.tie);
   return keyed.slice(0, n).map((k) => k.q);
 }
 
@@ -112,17 +109,21 @@ export function composeRun(input: RunInput): RunPlan {
     .sort((a, b) => (topicOrder.get(a.topicId) ?? 99) - (topicOrder.get(b.topicId) ?? 99) || a.due - b.due)
     .slice(0, MAX_MAINTENANCE);
 
+  // PYQs only exist for built topics; reserve slots only for those that are actually available.
+  const pyqPick = pickPyqs(input.pyqs, input.lastSeenPyq, input.builtTopicIds, PYQS_PER_RUN, rng);
+  const pyqSlots = pyqPick.length;
+
   // 2. Ore, within the daily cap.
   const capLeft = Math.max(0, input.cap - input.newToday);
   const ore = availableOre(cards, states, input.activeTopicIds);
-  const oreSlots = Math.max(0, RUN_SIZE - due.length - PYQS_PER_RUN);
+  const oreSlots = Math.max(0, RUN_SIZE - due.length - pyqSlots);
   const oreTaken = ore.slice(0, Math.min(capLeft, oreSlots));
   const overtime = capLeft === 0;
   const oreBlocked = oreTaken.length > 0 ? null : overtime ? 'cap' : ore.length === 0 ? 'none' : null;
 
   // 3. Review-ahead fills a short Run (not-yet-due cards not already reviewed today, soonest due first).
   const used = new Set([...due.map((s) => s.cardId), ...oreTaken.map((c) => c.id)]);
-  const room = RUN_SIZE - due.length - oreTaken.length - PYQS_PER_RUN;
+  const room = RUN_SIZE - due.length - oreTaken.length - pyqSlots;
   const ahead = room > 0
     ? introduced
       .filter((s) => !used.has(s.cardId) && s.due > now && (s.lastReview === undefined || istDate(s.lastReview) !== today))
@@ -136,9 +137,8 @@ export function composeRun(input: RunInput): RunPlan {
     ...ahead.map((s): CardItem => { const c = live.get(s.cardId)!; return { kind: 'ahead', card: c, order: shuffle(identity(c.check.options.length), rng), retry: false }; }),
   ];
 
-  // 4. PYQs: 2, or more to fill the Run when there are not enough cards.
-  const pyqCount = Math.max(PYQS_PER_RUN, RUN_SIZE - cardItems.length);
-  const pyqItems: PyqItem[] = pickPyqs(input.pyqs, input.lastSeenPyq, input.builtTopicIds, pyqCount, rng).map((q) => ({ kind: 'pyq', q }));
+  // 4. PYQs: up to 2, only on built topics. Never used to pad a short Run (a short Run is fine).
+  const pyqItems: PyqItem[] = pyqPick.map((q) => ({ kind: 'pyq', q }));
 
   return { items: interleave<RunItem>(cardItems, pyqItems), overtime, oreBlocked };
 }

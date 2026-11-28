@@ -6,7 +6,7 @@ import { CARD_KIND_LABEL } from './labels';
 
 type Props = { item: CardItem; topicTitle: string; chosen: number | null; revealed: boolean; onChoose: (i: number) => void };
 
-/** A card's AI-written check question, asked before the card is shown (pretesting). Options in item.order. */
+/** A card's AI-written check question. For new cards it comes right after the card is taught (teach-first). Options in item.order. */
 export function CardQuestion({ item, topicTitle, chosen, revealed, onChoose }: Props) {
   const { check } = item.card;
   const label = item.retry ? 'Try again' : CARD_KIND_LABEL[item.kind];

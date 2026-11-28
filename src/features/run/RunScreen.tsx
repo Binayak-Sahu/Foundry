@@ -19,6 +19,7 @@ import { ConfidencePicker } from '../match/ConfidencePicker';
 import { loadContent } from './content';
 import { recordCardAnswer, startRun } from './runStore';
 import { CardQuestion } from './CardQuestion';
+import { TeachCard } from './TeachCard';
 import { CardCiteChip, CardReveal, PyqReveal } from './Reveal';
 import { RunResults, type RunRecord } from './RunResults';
 
@@ -43,6 +44,7 @@ export function RunScreen() {
   const [ratingStart, setRatingStart] = useState(1000);
   const [ratingNow, setRatingNow] = useState(1000);
   const [saving, setSaving] = useState(false);
+  const [taught, setTaught] = useState(false);
   const shownAt = useRef(Date.now());
 
   const start = useCallback(async (isCancelled: () => boolean = () => false) => {
@@ -60,6 +62,7 @@ export function RunScreen() {
       setChosen(null);
       setConfidence(null);
       setRevealed(null);
+      setTaught(false);
       setRecords([]);
       setBuilt([]);
       setRatingStart(rating.value);
@@ -116,6 +119,7 @@ export function RunScreen() {
     setItems(nextItems);
     if (index + 1 < nextItems.length) {
       setIndex(index + 1);
+      setTaught(false);
       setChosen(null);
       setConfidence(null);
       setRevealed(null);
@@ -137,9 +141,14 @@ export function RunScreen() {
     );
   }
 
-  const ready = chosen !== null && confidence !== null;
+  // New cards are taught first; their question checks the card just read, so no confidence tag is needed.
+  const teaching = item?.kind === 'ore' && !item.retry && !taught;
+  const needsConfidence = item?.kind !== 'ore';
+  const ready = chosen !== null && (confidence !== null || !needsConfidence);
   const isPyq = item?.kind === 'pyq';
-  const hint = revealed ? '' : chosen === null ? (isPyq ? 'Pick an answer, or skip for 0.' : 'Guess if you must. The card follows.') : confidence === null ? 'Now tag how sure you are.' : 'Ready to submit.';
+  const hint = revealed ? '' : teaching ? 'Read it once. One quick question follows.'
+    : chosen === null ? (isPyq ? 'Pick an answer, or skip for 0.' : item?.kind === 'ore' ? 'Answer from the card you just read.' : 'What do you remember?')
+    : needsConfidence && confidence === null ? 'Now tag how sure you are.' : 'Ready to submit.';
   const topicTitle = (id: string) => content?.topics.find((t) => t.id === id)?.title ?? id;
   const last = index + 1 >= items.length && !(revealed?.kind === 'card' && !revealed.correct && item?.kind !== 'pyq' && !item?.retry);
 
@@ -157,14 +166,22 @@ export function RunScreen() {
               <span className="t-meta">Rating <span className="num">{Math.round(ratingNow)}</span></span>
             </div>
             {index === 0 && oreBlocked === 'none' && !overtime && (
-              <p className="t-meta">No new cards right now: the next topic opens when this one is built (cards right on 2 different days).</p>
+              <p className="t-meta">No new cards right now: you have read everything available. Add more chapters to keep learning.</p>
             )}
           </div>
+          {teaching ? (
+            <>
+              <div className="stack"><TeachCard item={item} topicTitle={topicTitle(item.card.topicId)} /></div>
+              <ActionBar hint={hint}>
+                <Button tone="ink" onClick={() => { setTaught(true); shownAt.current = Date.now(); window.scrollTo({ top: 0 }); }}>Got it</Button>
+              </ActionBar>
+            </>
+          ) : (<>
           <div className="stack">
             {item.kind === 'pyq'
               ? <QuestionView q={item.q} chosen={chosen} revealed={revealed !== null} onChoose={(i) => setChosen(i === chosen ? null : i)} />
               : <CardQuestion item={item} topicTitle={topicTitle(item.card.topicId)} chosen={chosen} revealed={revealed !== null} onChoose={(i) => setChosen(i === chosen ? null : i)} />}
-            <ConfidencePicker value={confidence} onChange={setConfidence} disabled={revealed !== null} />
+            {needsConfidence && <ConfidencePicker value={confidence} onChange={setConfidence} disabled={revealed !== null} />}
           </div>
           <ActionBar hint={hint}>
             {isPyq && <Button tone="ghost" wrapClassName="btn-narrow" disabled={revealed !== null || saving} onClick={() => void submit(true)}>Skip</Button>}
@@ -193,6 +210,7 @@ export function RunScreen() {
               onContinue={() => void next()}
             />
           )}
+          </>)}
         </Fragment>
       )}
     </Screen>

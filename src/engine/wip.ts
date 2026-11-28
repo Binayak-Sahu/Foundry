@@ -3,14 +3,21 @@ import type { CardState, Machine } from '../db/types';
 import type { NcertCard, Topic } from './content';
 import { isTopicBuilt } from './cards';
 
+/** Taught = every live card of the topic has been shown at least once (it has a saved state). */
+export function isTopicTaught(topicCards: NcertCard[], states: Map<string, CardState>): boolean {
+  const live = topicCards.filter((c) => !c.retired);
+  return live.length > 0 && live.every((c) => states.has(c.id));
+}
+
 export const WIP_LIMIT = 3;
 
 export type MachineChange = { machine: Machine; event: 'built' | 'available' | 'started' | 'created' };
 
 /**
  * Brings machine rows in line with card progress, in content order:
- * building → built when ≥ 80% of cards are running; locked → available when every `requires` is built;
- * then auto-starts available topics until WIP_LIMIT are building. Statuses are never downgraded.
+ * building → built when ≥ 80% of cards are running; locked → available when every `requires` is built or fully taught
+ * (28 Nov: you can keep learning the next topic the same day); then auto-starts available topics until WIP_LIMIT are
+ * being taught (building but not yet fully taught). Statuses are never downgraded.
  */
 export function reconcileMachines(
   topics: Topic[], cards: NcertCard[], states: Map<string, CardState>, machines: Map<string, Machine>, now: number,
@@ -36,14 +43,14 @@ export function reconcileMachines(
       if (m.status === 'building' && isTopicBuilt(byTopic.get(t.id) ?? [], states)) {
         set({ ...m, status: 'built', builtAt: now }, 'built');
         moved = true;
-      } else if (m.status === 'locked' && t.requires.every((r) => cur.get(r)?.status === 'built')) {
+      } else if (m.status === 'locked' && t.requires.every((r) => cur.get(r)?.status === 'built' || isTopicTaught(byTopic.get(r) ?? [], states))) {
         set({ ...m, status: 'available' }, 'available');
         moved = true;
       }
     }
     if (!moved) break;
   }
-  let building = live.filter((t) => cur.get(t.id)?.status === 'building').length;
+  let building = live.filter((t) => cur.get(t.id)?.status === 'building' && !isTopicTaught(byTopic.get(t.id) ?? [], states)).length;
   for (const t of live) {
     if (building >= WIP_LIMIT) break;
     const m = cur.get(t.id)!;

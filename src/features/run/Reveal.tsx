@@ -16,8 +16,9 @@ export function CardReveal({ item, correct, before, after }: { item: CardItem; c
   return (
     <div className="reveal">
       {!correct && <p className="reveal-answer">Answer: <strong>{answer}</strong></p>}
-      <p className="reveal-text flow-body">{full ? card.text : line}</p>
-      {!full && (
+      {/* Teach-first: a new card was just read, so a right answer doesn't repeat it. */}
+      {!(item.kind === 'ore' && correct) && <p className="reveal-text flow-body">{full ? card.text : line}</p>}
+      {!full && !(item.kind === 'ore' && correct) && (
         <button type="button" className="link-btn t-meta" onClick={() => setFull(true)}>
           <BookOpen size={16} aria-hidden="true" /> Show card
         </button>

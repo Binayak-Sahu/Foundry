@@ -3,6 +3,14 @@
 ## The problem
 Bink has 176 days (28 Nov 2026 → 23 May 2027) and a full-time job. He gets hooked by games and loses interest in plain study plans. His self-assessment: he starts fast, doesn't finish, has little patience for long reading, rushes, and is overconfident under pressure ("Am I right, or just loud?"). FOUNDRY puts Prelims prep inside the mechanics that actually hook him.
 
+## v3 fix: teach first (28 Nov 2026, evening). Supersedes the "question-first" Ore rule below
+Bink tried v2 and couldn't answer 90% of the questions: with zero background, a pretest is a coin toss, and padding Runs with cold PYQs from every subject made it an exam, not learning. Now:
+- **New card = Learn screen first** (the card text, "Got it"), then **one** question that checks only that card. No confidence tag on new cards.
+- **Cards are taught in chapter order**, one topic at a time (no interleaving on first exposure).
+- **The next topic opens as soon as the current one is fully read** (same day). "Built" (right on 2 different days) still drives the factory.
+- **PYQs appear only for topics already built**, at most 2 per Run, as a boss for what you learned. Runs are never padded with PYQs; a short Run is fine.
+- Reviews (Maintenance) stay question-first: by then, you have learned the card.
+
 ## v2 core loop: question-first (28 Nov 2026, supersedes J2 Match and J3 lessons)
 
 Bink is a complete beginner who will not read books. Every bit of knowledge enters through a question. Evidence behind this design:
