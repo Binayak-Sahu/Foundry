@@ -73,6 +73,8 @@ export const scoreTick     = { duration: 0.6, ease: [0.22, 1, 0.36, 1] };       
 - `<StageCard>`: the one card used for NCERT cards and PYQs. Header row: source chip (`--t-meta`) on the left, AI chip if any on the right. Body. Footer slot for the action.
 - `<FeedbackSheet>`: a fixed bottom sheet that **overlays** the screen; content underneath never moves. Shows the verdict, marks (`+2`, `−0.67`, `0` in mono), PYQ year chip, explanation, Continue.
 - `<Meter value max tone>`: XP, machine output, timer.
+- `<SampleChip>`: "SAMPLE DATA" with `FlaskConical`, `--text-secondary` border, bold `--text-primary` text. Shown on every sample question, its FeedbackSheet, Results and Home while sample data is in use. (Added Phase 2.)
+- `<ActionBar>`: fixed bottom bar on `--surface-canvas` with a 1px top border, holding a screen's primary actions in the thumb zone (Home: Match; Match: Skip + Submit; Results: Home + Play again). A reserved one-line hint sits above the buttons so text changes never move them. The FeedbackSheet overlays it. (Added Phase 2.)
 - `<MachineNode status>`: 72×72 on phone, 88×88 on desktop. Icon + 2-line title + output bar. The tile holds the icon and output bar; the 2-line title is an HTML label under it, clamped to 2 lines. Icons: locked `Lock`, available `Plus`, building `Hammer` + dashed border, built `Cog` (spinning), jammed `AlertTriangle` + hatch. The hatch is an SVG mask, not a CSS gradient.
 
 ## 7. Mobile rules

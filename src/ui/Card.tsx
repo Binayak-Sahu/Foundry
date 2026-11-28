@@ -6,12 +6,12 @@ export function Card({ children, className }: { children: ReactNode; className?:
 }
 
 /** The one card for NCERT cards and PYQs (DESIGN.md §6). */
-export function StageCard({ source, ai, children, footer }: { source: ReactNode; ai?: boolean; children: ReactNode; footer?: ReactNode }) {
+export function StageCard({ source, ai, badge, children, footer }: { source: ReactNode; ai?: boolean; badge?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
     <article className="card stage-card">
       <header className="stage-head">
         <span className="t-meta">{source}</span>
-        {ai && <AiChip />}
+        {(ai || badge) && <span className="stage-badges">{badge}{ai && <AiChip />}</span>}
       </header>
       <div className="stage-body t-body">{children}</div>
       {footer && <footer className="stage-foot">{footer}</footer>}

@@ -8,14 +8,15 @@ type Props = Omit<ComponentProps<typeof motion.button>, 'children'> & {
   tone?: Tone;
   icon?: ReactNode;
   block?: boolean;
+  wrapClassName?: string;
   children?: ReactNode;
 };
 
 /** Tactile 3D button (DESIGN.md §4). The 52px wrapper keeps layout fixed while the face sinks 2px. */
-export function Button({ tone = 'accent', icon, block, children, className, ...rest }: Props) {
+export function Button({ tone = 'accent', icon, block, wrapClassName, children, className, ...rest }: Props) {
   const { reduced } = useSettings();
   return (
-    <span className={`btn-wrap${block ? ' btn-block' : ''}`}>
+    <span className={`btn-wrap${block ? ' btn-block' : ''}${wrapClassName ? ` ${wrapClassName}` : ''}`}>
       <motion.button
         type="button"
         className={`btn btn-${tone}${className ? ` ${className}` : ''}`}

@@ -4,6 +4,7 @@ import { UpdateBanner } from './UpdateBanner';
 import { HomeScreen } from '../features/home/HomeScreen';
 import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { DesignSystem } from '../design-system/DesignSystem';
+import { MatchScreen } from '../features/match/MatchScreen';
 
 // HashRouter: deep links work on GitHub Pages and offline without a 404.html trick.
 export function App() {
@@ -12,6 +13,7 @@ export function App() {
       <HashRouter>
         <Routes>
           <Route path="/" element={<HomeScreen />} />
+          <Route path="/match" element={<MatchScreen />} />
           <Route path="/settings" element={<SettingsScreen />} />
           <Route path="/design-system" element={<DesignSystem />} />
           <Route path="*" element={<Navigate to="/" replace />} />

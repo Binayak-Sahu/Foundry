@@ -1,7 +1,7 @@
 // Gate 6 + browser checks. Needs `npm run preview:pages` running (default http://localhost:4173/Foundry/).
 // Usage: node scripts/screenshots.mjs [baseUrl]
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const { AxeBuilder } = await import('@axe-core/playwright');
@@ -17,11 +17,11 @@ const fail = (m) => { problems.push(m); console.log('  FAIL', m); };
 
 const browser = await chromium.launch();
 
-async function newPage(vp, theme) {
-  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, colorScheme: theme });
+async function newPage(vp, theme, extra = {}) {
+  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, colorScheme: theme, ...extra });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(`${m.type()}: ${m.text()}`); });
+  page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('blocked by Playwright')) errors.push(`${m.type()}: ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   return { ctx, page, errors };
 }
@@ -86,6 +86,101 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   if (emoji) fail(`${vp.name} ${theme}: emoji found in page text`);
 
   if (errors.length) fail(`${vp.name} ${theme}: console: ${errors.join(' || ')}`);
+  await ctx.close();
+}
+
+
+// ---------- Match flow (Phase 2) ----------
+const SAMPLE = JSON.parse(readFileSync('public/content/sample/pyq-sample.json', 'utf8'));
+const words = (t) => t.trim().split(/\s+/).length;
+const LONG = SAMPLE.filter((q) => words(q.stem) > 80);
+const SHORT = SAMPLE.filter((q) => words(q.stem) <= 80);
+
+async function axeCheck(page, label) {
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  for (const v of axe.violations) fail(`${label} axe ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')} ${v.nodes[0]?.failureSummary?.split('\n')[1] ?? ''}`);
+}
+async function overflow(page, label) {
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (over > 0) fail(`${label}: horizontal overflow ${over}px`);
+}
+
+for (const vp of VIEWPORTS) for (const theme of THEMES) for (const [kind, pool] of [['short', SHORT], ['long', LONG]]) {
+  const tag = `${vp.name}-${theme}`;
+  console.log(`== match ${kind} ${tag}`);
+  // Service workers blocked so the route stub (a 5-question pool) is what the app fetches.
+  const { ctx, page, errors } = await newPage(vp, theme, { serviceWorkers: 'block' });
+  await page.route('**/content/sample/pyq-sample.json', (r) => r.fulfill({ json: pool.slice(0, 5) }));
+  await page.goto(BASE + '#/match');
+  await page.waitForSelector('.question');
+  await settle(page);
+  await page.screenshot({ path: `${OUT}/match-${kind}-${tag}.png` });
+  if (kind === 'long') await page.screenshot({ path: `${OUT}/match-long-full-${tag}.png`, fullPage: true });
+  await overflow(page, `match ${kind} ${tag}`);
+  if (vp.name === '390x844') {
+    const fits = await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight);
+    console.log(`  question fits without page scroll: ${fits}`);
+  }
+
+  // Q1: answer, tag, submit. Nothing may move while selecting or when the sheet opens.
+  const watch = '.match-head, .stage-card, .option, .confidence';
+  const b0 = await boxes(page, watch);
+  if (await page.getByRole('button', { name: 'Submit' }).isEnabled()) fail(`${tag}: Submit enabled before answer + confidence`);
+  await page.locator('.option').nth(1).click();
+  if (await page.getByRole('button', { name: 'Submit' }).isEnabled()) fail(`${tag}: Submit enabled without confidence`);
+  await page.getByRole('radio', { name: 'Sure' }).click();
+  await page.waitForTimeout(300);
+  const b1 = await boxes(page, watch);
+  if (JSON.stringify(b0) !== JSON.stringify(b1)) fail(`${tag} ${kind}: selecting moved layout`);
+  if (kind === 'short') await axeCheck(page, `match question ${tag}`);
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.waitForSelector('.sheet');
+  await page.waitForTimeout(800);
+  const b2 = await boxes(page, watch);
+  if (JSON.stringify(b1) !== JSON.stringify(b2)) fail(`${tag} ${kind}: submit/sheet moved layout`);
+  if (kind === 'short') {
+    await page.screenshot({ path: `${OUT}/match-sheet-${tag}.png` });
+    await axeCheck(page, `match sheet ${tag}`);
+  }
+  // Q2 skip, Q3–Q5 answer with mixed confidence
+  const plan = [null, ['fifty', 0], ['guess', 2], ['sure', 3]];
+  for (const step of plan) {
+    await page.getByRole('button', { name: /Next question/ }).click();
+    await page.waitForSelector('.sheet', { state: 'detached' });
+    if (step === null) await page.getByRole('button', { name: 'Skip' }).click();
+    else {
+      await page.locator('.option').nth(step[1]).click();
+      await page.getByRole('radio', { name: { fifty: '50-50', guess: 'Guess', sure: 'Sure' }[step[0]] }).click();
+      await page.getByRole('button', { name: 'Submit' }).click();
+    }
+    await page.waitForSelector('.sheet');
+    if (step === null) {
+      const marks = await page.locator('.sheet-marks').innerText();
+      if (marks !== '0') fail(`${tag}: skip showed marks ${marks}`);
+    }
+  }
+  await page.getByRole('button', { name: 'See results' }).click();
+  await page.waitForSelector('.result-hero');
+  await settle(page);
+  if (kind === 'short') {
+    await page.screenshot({ path: `${OUT}/match-results-${tag}.png` });
+    await page.screenshot({ path: `${OUT}/match-results-full-${tag}.png`, fullPage: true });
+    await axeCheck(page, `results ${tag}`);
+    await overflow(page, `results ${tag}`);
+    // Persistence: reload Home, Rating and XP must reflect the match.
+    const net = await page.locator('.result-hero .t-hero').innerText();
+    const ratingText = await page.locator('.result-stat .t-h2').first().innerText();
+    await page.goto(BASE + '#/');
+    await page.reload();
+    await settle(page);
+    const homeRating = await page.locator('.result-stat .t-h2').first().innerText();
+    const xpText = await page.locator('.meter-value').first().innerText();
+    console.log(`  net ${net}, rating ${ratingText}, home after reload: rating ${homeRating}, xp ${xpText}`);
+    if (homeRating !== ratingText) fail(`${tag}: Rating not persisted (${homeRating} vs ${ratingText})`);
+    if (!/^1\d|^2\d/.test(xpText)) fail(`${tag}: XP after one match looks wrong: ${xpText}`);
+    await page.screenshot({ path: `${OUT}/home-after-${tag}.png` });
+  }
+  if (errors.length) fail(`match ${tag}: console: ${errors.join(' || ')}`);
   await ctx.close();
 }
 
