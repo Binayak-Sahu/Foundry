@@ -12,6 +12,7 @@ Scope: PLAN.md Phase 0 only (shell + design sandbox).
 - Settings screen with Export backup, Import backup, Repair app (clears caches + service worker, keeps IndexedDB).
 - /design-system route showing every token, type style, button, option, FeedbackSheet, MachineNode (all 4 states), Meter and every spring from DESIGN.md, in light and dark, with a theme toggle and replay buttons.
 - Add tests: backup round-trip (export → clear → import → identical).
+- Add a GitHub Actions workflow (.github/workflows/deploy.yml) that runs the gates and deploys the base-path build to GitHub Pages on every push to main.
 
 Do NOT: build Match, Factory, lessons or any content. Do not copy anything from STRATA except what CLAUDE.md allows.
 
